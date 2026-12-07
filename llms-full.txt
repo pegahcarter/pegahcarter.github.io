@@ -158,7 +158,7 @@ Consultant · Solidity, TypeScript
 Āut is an on-chain protocol for role-based membership and reputation in DAOs. Members create an ĀutID, join a community's hub with a role and a commitment level, and earn a participation score from the contributions they complete.
 - Built the scoring core of the protocol in Solidity: contribution periods, commitment levels tracked per period, and participation and performance scores computed from completed contributions, with a configurable penalty factor.
 - Built the contribution lifecycle: hub admins register tasks and create contributions, members commit to them, and admins give or revoke them, through a contribution manager with access-controlled registration.
-- Moved the contracts to upgradeable storage, added inactive-period tracking and an interaction protocol, and ran the versioned deployments from v0.1.0 in October 2024 through May 2025 (76 commits on GitHub <https://github.com/Aut-Labs/contracts>).
+- Moved the contracts to upgradeable storage, added inactive-period tracking and an interaction protocol, and ran the versioned deployments (76 commits on GitHub <https://github.com/Aut-Labs/contracts>).
 Nov 2020 – 2025
 
 #### Raid Guild
@@ -465,7 +465,7 @@ Frax Finance · Senior Software Engineer · Solidity, Rust, TypeScript, JavaScri
 - Lead engineer on a time-decay auction pricing protocol (FXB, $40M issued in 18 months); core engineer on an oracle-free lending protocol (BAMM), working with Certora on harnesses.
 - Core engineer on a payments platform (FraxNet, 20 networks) and an L2 network (Fraxtal, 39K peak monthly active addresses); ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy, and Sourcify.
 Aut Labs · Consultant · Solidity, TypeScript Jan 2024 – May 2025
-- Built the scoring core and contribution lifecycle of Āut, an on-chain protocol for DAO membership and reputation; moved it to upgradeable storage and ran its versioned deployments through May 2025.
+- Built the scoring core and contribution lifecycle of Āut, an on-chain protocol for DAO membership and reputation; moved it to upgradeable storage and ran its versioned deployments.
 Raid Guild · Smart Contract Auditor · Solidity Nov 2020 – 2025
 - Audited contracts for Raid Guild clients, including Valorem, MetaStreet, and METL.
 Velodrome · Software Engineer II · Solidity Sep 2022 – Sep 2023
