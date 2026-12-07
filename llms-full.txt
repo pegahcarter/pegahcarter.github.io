@@ -78,7 +78,6 @@ Commit history
 
 #### Shipped meTokens, then Velodrome in September
 - meTokens/meTokens-core <https://github.com/meTokens/meTokens-core> 268
-- pegahcarter/kanakytribe-contracts <https://github.com/pegahcarter/kanakytribe-contracts> 17
 2021 755 commits
 
 #### Founding engineer at meTokens, and Best Practicers reviews
