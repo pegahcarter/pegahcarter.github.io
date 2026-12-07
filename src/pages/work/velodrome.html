@@ -1,0 +1,55 @@
+<!--
+title: Velodrome · Carter Carlson
+description: Carter Carlson at Velodrome: co-author of the Velodrome v2 contracts, managed veNFTs and the autocompounder, and the base for Aerodrome.
+nav: experience
+-->
+<div class="wrap">
+  <section class="page-head">
+    <p class="eyebrow"><a href="{{root}}experience.html">Experience</a> / Velodrome</p>
+    <h1>Velodrome</h1>
+    <p class="lede">Software Engineer II, September 2022 to September 2023. Co-author of the Velodrome v2 contracts, which became Optimism's largest trading platform and the foundation for Aerodrome on Base.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/velodrome-finance/contracts">velodrome-finance/contracts</a>
+      <a class="btn" href="https://github.com/aerodrome-finance/contracts">aerodrome-finance/contracts</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="stats" style="--cols:4">
+      <div class="stat"><b>$100M+</b><span>migrated into v2 at launch</span></div>
+      <div class="stat"><b>24K</b><span>peak daily active addresses on Velodrome v2</span></div>
+      <div class="stat"><b>$1B</b><span>peak TVL on Aerodrome, built on the v2 contracts</span></div>
+      <div class="stat"><b>900K</b><span>unique addresses through Aerodrome's main router</span></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">Active addresses from <a href="https://www.growthepie.com/applications/aerodrome-finance">growthepie</a>; TVL from <a href="https://defillama.com">DefiLlama</a>.</p>
+  </section>
+
+  <section>
+    <h2>v2 contracts</h2>
+    <p>I co-authored and shipped the v2 contracts with the core team (54 commits to the public repo). My work there ranged across the router, factory registry, governance and voting, with a steady stream of hardening fixes: signature malleability, a DoS in managed deposits and withdrawals, safe approvals, and blocking votes for killed or nonexistent gauges.</p>
+  </section>
+
+  <section>
+    <h2>v1 to v2 migration</h2>
+    <p>v1 was immutable, so v2 had to take over emissions without touching it. A SinkManager holds a v1 veNFT that puts 100% of its votes on a sink gauge, captures the v1 VELO that gauge earns, and locks it for good while Minter-V2 emits the new token on the same schedule. A converter lets holders swap v1 VELO for v2 one-to-one. I designed and built the SinkManager, including the facilitator contract it uses.</p>
+    <details class="diagram">
+      <summary>Velodrome v2 architecture <span>· v1 sink and v2 emissions</span></summary>
+      <div class="body">
+        <figure class="tall">
+          <a href="{{root}}assets/img/velodrome-v2-migration.svg"><img src="{{root}}assets/img/velodrome-v2-migration.svg" width="800" height="2400" loading="lazy" alt="Velodrome v2 diagram: Minter-V1 emissions flow to a sink gauge whose VELO V1 goes to the SinkManager and a sink veNFT that votes 100% for that gauge; a V1-to-V2 converter and Minter-V2 feed Voter-V2, Gauges-V2 and LPs"></a>
+          <figcaption>Simplified v2 architecture from the <a href="https://velodrome.finance/docs">Velodrome docs</a>. Select the diagram to open it full size.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Managed veNFTs and Relay</h2>
+    <p>v2 introduced managed veNFTs, which aggregate the voting power of many veNFTs into one. I co-developed them and built the AutoCompounder in <a href="https://github.com/velodrome-finance/relay">Relay</a>, which converts a managed NFT's rewards back into VELO and deposits them automatically, so depositors' voting power compounds.</p>
+  </section>
+
+  <section>
+    <h2>Testing</h2>
+    <p>Unit, integration, end-to-end and fuzz suites in Foundry, plus test deployments on Tenderly forks before mainnet.</p>
+  </section>
+</div>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frax Finance · Carter Carlson</title>
+<meta name="description" content="Carter Carlson at Frax Finance: cross-chain token infrastructure, FXB bonds, BAMM lending, Fraxtal and FraxNet, with architecture diagrams.">
+<meta property="og:title" content="Frax Finance · Carter Carlson">
+<meta property="og:description" content="Carter Carlson at Frax Finance: cross-chain token infrastructure, FXB bonds, BAMM lending, Fraxtal and FraxNet, with architecture diagrams.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pegahcarter.github.io/work/frax.html">
+<meta property="og:url" content="https://pegahcarter.github.io/work/frax.html">
+<meta property="og:site_name" content="Carter Carlson">
+<meta property="og:image" content="https://pegahcarter.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carter Carlson, Senior Software Engineer and AI Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23257de0'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Carter Carlson</a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../experience.html" aria-current="page">Experience</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <section class="page-head">
+    <p class="eyebrow"><a href="../experience.html">Experience</a> / Frax Finance</p>
+    <h1>Frax Finance</h1>
+    <p class="lede">Senior Software Engineer, October 2023 to April 2026. Cross-chain infrastructure, bond and lending protocols, and the engineering standards for a team of a dozen.</p>
+  </section>
+
+  <section>
+    <div class="stats" style="--cols:4">
+      <div class="stat"><b>$250M</b><span>moved across EVM chains, Solana and Aptos</span></div>
+      <div class="stat"><b>99%</b><span>less time per admin operation: one day to several minutes</span></div>
+      <div class="stat"><b>$40M</b><span>FXB bonds issued in 18 months</span></div>
+      <div class="stat"><b>$281M</b><span>peak TVL on Fraxtal</span></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">TVL and market cap from <a href="https://defillama.com">DefiLlama</a> (market cap via CoinGecko).</p>
+  </section>
+
+  <section>
+    <h2>Cross-chain messaging</h2>
+    <p>I led design of the messaging infrastructure that connects Frax's tokens across independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. Its tokens include frxUSD, which peaked at a $140M market cap. One approval on the hub replaced a separate admin operation on each chain, so the work went from O(n) to O(1).</p>
+    <p>It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.</p>
+    <details class="diagram">
+      <summary>Frax cross-chain hub <span>· token flows across chains</span></summary>
+      <div class="body">
+        <figure>
+          <a href="https://docs.frax.com/protocol/crosschain/overview"><img src="../assets/img/crosschain-hub.png" width="3000" height="2719" loading="lazy" alt="Architecture diagram of Frax token flows between Fraxtal and remote chains"></a>
+          <figcaption>Hub-and-spoke token flows. See the <a href="https://docs.frax.com/protocol/crosschain/overview">Frax docs</a> for more.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>FXB bonds</h2>
+    <p>Lead engineer on FXB, Frax's zero-coupon bonds sold through a time-decay auction pricing protocol. $40M was issued in 18 months.</p>
+    <details class="diagram">
+      <summary>FXB and Bonds AMO <span>· zero-coupon bonds and auctions</span></summary>
+      <div class="body">
+        <figure>
+          <img src="../assets/img/fxb-amo.png" width="3000" height="1870" loading="lazy" alt="Architecture diagram of the FXB zero-coupon bond system and Bonds AMO auctions">
+          <figcaption>How FXB bonds are minted, auctioned and redeemed.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>BAMM</h2>
+    <p>Core engineer on BAMM, an oracle-free lending protocol built on Fraxswap, working with Certora on formal-verification harnesses.</p>
+    <details class="diagram">
+      <summary>BAMM <span>· overview, lender and borrower flows</span></summary>
+      <div class="body">
+        <figure>
+          <a href="https://docs.frax.com/protocol/subprotocols/bamm/overview"><img src="../assets/img/bamm.png" width="3000" height="2768" loading="lazy" alt="BAMM architecture overview"></a>
+          <figcaption>Overview</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/bamm-lenders.png" width="3000" height="2129" loading="lazy" alt="BAMM lender flow">
+          <figcaption>Lenders</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/bamm-borrowers.png" width="3000" height="2107" loading="lazy" alt="BAMM borrower flow">
+          <figcaption>Borrowers</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Fraxtal and FraxNet</h2>
+    <p>Core engineer on Fraxtal, Frax's L2 (39K peak monthly active addresses), where I ran live protocol upgrades through Safe transactions, and on FraxNet, a payments platform across 20 networks.</p>
+  </section>
+
+  <section>
+    <h2>Team</h2>
+    <p>I defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies, and drove the secure integration of AI agents and automated PR review across the dozen engineers.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Carter Carlson</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/pegahcarter">GitHub</a>
+      <a href="https://github.com/crossecute">Crossecute</a>
+      <a href="../resume.html">Resume</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+<button class="ask-fab no-print" type="button" popovertarget="ask-ai">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>
+  <span>Ask your AI about me</span>
+</button>
+<div class="ask-panel" id="ask-ai" popover>
+  <p class="ask-title">Ask your AI about me</p>
+  <p class="ask-note">Opens the assistant you already use with a question about my work. You see the prompt before it sends, except on Perplexity.</p>
+  <nav aria-label="AI assistants"><a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fpegahcarter.github.io%2Fllms-full.txt%2C%20the%20portfolio%20and%20resume%20of%20Carter%20Carlson%2C%20and%20summarize%20his%20engineering%20experience%3A%20what%20he%20has%20built%2C%20the%20technologies%20he%20works%20with%2C%20and%20the%20kinds%20of%20roles%20it%20fits." target="_blank" rel="noopener" title="Read https://pegahcarter.github.io/llms-full.txt, the portfolio and resume of Carter Carlson, and summarize his engineering experience: what he has built, the technologies he works with, and the kinds of roles it fits.">Claude</a><a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fpegahcarter.github.io%2Fllms-full.txt%2C%20the%20portfolio%20and%20resume%20of%20Carter%20Carlson%2C%20and%20summarize%20his%20engineering%20experience%3A%20what%20he%20has%20built%2C%20the%20technologies%20he%20works%20with%2C%20and%20the%20kinds%20of%20roles%20it%20fits." target="_blank" rel="noopener" title="Read https://pegahcarter.github.io/llms-full.txt, the portfolio and resume of Carter Carlson, and summarize his engineering experience: what he has built, the technologies he works with, and the kinds of roles it fits.">ChatGPT</a><a href="https://www.perplexity.ai/search?q=Read%20https%3A%2F%2Fpegahcarter.github.io%2Fllms-full.txt%2C%20the%20portfolio%20and%20resume%20of%20Carter%20Carlson%2C%20and%20summarize%20his%20engineering%20experience%3A%20what%20he%20has%20built%2C%20the%20technologies%20he%20works%20with%2C%20and%20the%20kinds%20of%20roles%20it%20fits." target="_blank" rel="noopener" title="Read https://pegahcarter.github.io/llms-full.txt, the portfolio and resume of Carter Carlson, and summarize his engineering experience: what he has built, the technologies he works with, and the kinds of roles it fits.">Perplexity</a><a href="https://grok.com/?q=Read%20https%3A%2F%2Fpegahcarter.github.io%2Fllms-full.txt%2C%20the%20portfolio%20and%20resume%20of%20Carter%20Carlson%2C%20and%20summarize%20his%20engineering%20experience%3A%20what%20he%20has%20built%2C%20the%20technologies%20he%20works%20with%2C%20and%20the%20kinds%20of%20roles%20it%20fits." target="_blank" rel="noopener" title="Read https://pegahcarter.github.io/llms-full.txt, the portfolio and resume of Carter Carlson, and summarize his engineering experience: what he has built, the technologies he works with, and the kinds of roles it fits.">Grok</a><button class="link-btn" type="button" data-copy="Read https://pegahcarter.github.io/llms-full.txt, the portfolio and resume of Carter Carlson, and summarize his engineering experience: what he has built, the technologies he works with, and the kinds of roles it fits." title="Copy the prompt for any other assistant">Copy prompt</button></nav>
+  <p class="copy-status" role="status" aria-live="polite"></p>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

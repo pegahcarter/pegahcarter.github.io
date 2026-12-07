@@ -1,0 +1,488 @@
+# Carter Carlson: portfolio and resume
+
+Source: https://pegahcarter.github.io/ (generated from the site's pages; the pages are canonical).
+
+---
+
+# Carter Carlson · Software Engineer
+URL: https://pegahcarter.github.io/
+
+California
+
+## Carter Carlson
+Senior Software Engineer · AI Engineer
+I build production systems where mistakes cost real money, and the agent workflows that help ship them safely. Eight years of shipping code, moving and securing hundreds of millions of dollars.
+View resume Get in touch GitHub <https://github.com/pegahcarter>
+Impact
+$1B peak TVL on Aerodrome, built on the Velodrome v2 contracts I co-authored
+900K unique addresses through Aerodrome's main router
+$250M moved across EVM, Solana and Aptos on Frax's cross-chain tokens
+$281M peak TVL on Fraxtal, the L2 where I ran live upgrades
+$40M FXB bonds issued, where I was lead engineer
+24K peak daily active addresses on Velodrome v2
+Active addresses from growthepie <https://www.growthepie.com/applications/aerodrome-finance>; TVL from DefiLlama <https://defillama.com>.
+Selected work
+2026 – present · Founder
+
+#### Crossecute
+Cross-chain governance for Safes, wallets and DAOs: approve on one chain, execute on many. Protocol, SDK and a GitHub Action that proves a Safe transaction matches its script.
+- Solidity
+- TypeScript
+- Foundry
+- Multi-agent CI
+Read more →
+2023 – 2026 · Senior Software Engineer
+
+#### Frax Finance
+Led design of the messaging layer that moved $250M across EVM chains, Solana and Aptos. Lead engineer on FXB bonds, core engineer on BAMM, FraxNet and Fraxtal.
+- Solidity
+- Rust / Anchor
+- TypeScript
+- LayerZero
+Read more →
+2022 – 2023 · Software Engineer II
+
+#### Velodrome
+Co-authored the v2 contracts of what became Optimism's largest trading platform. Aerodrome, built on the same contracts, later passed $1B in TVL.
+- Solidity
+- Foundry
+- Fuzzing
+Read more →
+Commit history
+5,408 commits I authored across 104 repositories, 2017 to 2026. Each year links to the work behind it, and each repository to its code.
+2026 1,663 commits
+
+#### Founded Crossecute: protocol, SDK and forge-attest
+- crossecute/protocol <https://github.com/crossecute/protocol> 1,012
+- crossecute/sdk <https://github.com/crossecute/sdk> 262
+- crossecute/forge-attest <https://github.com/crossecute/forge-attest> 89
+2025 130 commits
+
+#### Frax cross-chain tokens and Hop V2
+- FraxFinance/frax-oft-upgradeable <https://github.com/FraxFinance/frax-oft-upgradeable> 42
+- FraxFinance/hop-v2 <https://github.com/FraxFinance/hop-v2> 25
+- FraxFinance/frax-tokens <https://github.com/FraxFinance/frax-tokens> 17
+2024 157 commits
+
+#### Frax, plus Aut Labs consulting
+- Aut-Labs/contracts <https://github.com/Aut-Labs/contracts> 71
+- FraxFinance/frax-oft-upgradeable <https://github.com/FraxFinance/frax-oft-upgradeable> 25
+- FraxFinance/frax-template <https://github.com/FraxFinance/frax-template> 18
+2023 97 commits
+
+#### Velodrome v2 launch, then Frax in October
+- velodrome-finance/contracts <https://github.com/velodrome-finance/contracts> 54
+- velodrome-finance/relay <https://github.com/velodrome-finance/relay> 15
+- FraxFinance/frax-standard-solidity <https://github.com/FraxFinance/frax-standard-solidity> 8
+2022 331 commits
+
+#### Shipped meTokens, then Velodrome in September
+- meTokens/meTokens-core <https://github.com/meTokens/meTokens-core> 268
+- pegahcarter/kanakytribe-contracts <https://github.com/pegahcarter/kanakytribe-contracts> 17
+2021 755 commits
+
+#### Founding engineer at meTokens, and Best Practicers reviews
+- meTokens/meTokens-core <https://github.com/meTokens/meTokens-core> 625
+- best-practicers/reviews <https://github.com/best-practicers/reviews> 79
+2020 787 commits
+
+#### TokenSets strategy, TAcharts and first audits
+- pegahcarter/token-sets <https://github.com/pegahcarter/token-sets> 174
+- pegahcarter/All-Things-TA <https://github.com/pegahcarter/All-Things-TA> 131
+- pegahcarter/TAcharts <https://github.com/pegahcarter/TAcharts> 107
+2019 963 commits
+
+#### AllThingsTA! trading systems and the TAcharts library
+- pegahcarter/All-Things-TA <https://github.com/pegahcarter/All-Things-TA> 258
+- pegahcarter/rebalance <https://github.com/pegahcarter/rebalance> 95
+- pegahcarter/TAcharts <https://github.com/pegahcarter/TAcharts> 78
+2018 441 commits
+
+#### Data science: Thinkful, Walgreens and Thresholds
+- pegahcarter/crypto-simulations <https://github.com/pegahcarter/crypto-simulations> 139
+- pegahcarter/Thinkful__Data-Science <https://github.com/pegahcarter/Thinkful__Data-Science> 104
+- pegahcarter/transaction-log <https://github.com/pegahcarter/transaction-log> 55
+2017 84 commits
+
+#### Udacity full-stack web development
+- pegahcarter/Udacity__Full-Stack <https://github.com/pegahcarter/Udacity__Full-Stack> 76
+- pegahcarter/catalog-project <https://github.com/pegahcarter/catalog-project> 8
+Counts are default-branch commits in my own repositories and in team repositories at meTokens, Velodrome, Frax, Aut Labs and Crossecute; private repositories are counted but not linked. Team work from 2022 to 2025 was mostly squash-merged pull requests, so those years count fewer, larger changes.
+How I work
+
+#### Agents on every change
+Every commit, PR and issue at Crossecute runs through multi-agent workflows governed by repo rules and layered AI code review. At Frax I rolled out secure AI integration and automated PR review across a dozen engineers.
+
+#### Checkable operations
+Deterministic scripts that a CI job can re-derive and compare by hash. That is the idea behind forge-attest, and behind the scripted deploys and pinned dependencies I standardized at Frax.
+
+#### Team standards
+I defined Frax's engineering standards for code review, scripted deploys, script-driven tests and upgrade safety, with versioned releases and pinned dependencies.
+
+---
+
+# Experience · Carter Carlson
+URL: https://pegahcarter.github.io/experience.html
+
+Experience
+
+## Where I've worked
+From automating spreadsheets at Walgreens to leading cross-chain infrastructure at Frax. Roles with a deep-dive page are linked.
+Software engineering
+Apr 2026 – Present
+
+#### Crossecute
+Founder · Solidity, TypeScript, Python, Bash
+Crossecute is cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.
+- Orchestrated multi-agent workflows through every commit, PR and issue, governed by repo rules and layered AI code review.
+- Built a protocol that lets one central authority submit actions to other blockchain environments that cannot see it, using cryptographic proof of origin and replay protection, with automated execution and a trustless fallback.
+- Built forge-attest, a GitHub Action that proves a script matches a commit, securing operations through cryptography. Turned it into an agent skill that converts plain-language requests into a deterministic, verifiable script.
+- Published multi-agent Claude Code plugins and an npm SDK with TypeScript and Foundry tooling.
+- Submitted private vulnerability reports for open-source repositories.
+Crossecute deep dive →
+Oct 2023 – Apr 2026
+
+#### Frax Finance
+Senior Software Engineer · Solidity, Rust, TypeScript, JavaScript, Bash
+Frax Finance runs a family of DeFi products: the frxUSD stablecoin, frxETH liquid staking, Fraxlend, and Fraxtal, its own layer-2 chain.
+- Drove the secure integration of AI agents across an organization of a dozen engineers.
+- Defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies.
+- Led design of messaging infrastructure connecting independent networks (EVM chains, Solana, Aptos) to move $250M. One approval replaced per-system admin operations (O(n) to O(1)), cutting process time by over 99%, from one day to several minutes.
+- Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.
+- Lead engineer on FXB, a time-decay auction pricing protocol ($40M issued in 18 months). Core engineer on BAMM, an oracle-free lending protocol, working with Certora on harnesses.
+- Core engineer on FraxNet (payments, 20 networks) and Fraxtal (L2, 39K peak monthly active addresses). Ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy and Sourcify.
+Frax deep dive with architecture diagrams →
+Jan 2024 – May 2025
+
+#### Aut Labs
+Consultant · Solidity, TypeScript
+Āut is an on-chain protocol for role-based membership and reputation in DAOs. Members create an ĀutID, join a community's hub with a role and a commitment level, and earn a participation score from the contributions they complete.
+- Built the scoring core of the protocol in Solidity: contribution periods, commitment levels tracked per period, and participation and performance scores computed from completed contributions, with a configurable penalty factor.
+- Built the contribution lifecycle: hub admins register tasks and create contributions, members commit to them, and admins give or revoke them, through a contribution manager with access-controlled registration.
+- Moved the contracts to upgradeable storage, added inactive-period tracking and an interaction protocol, and ran the versioned deployments from v0.1.0 in October 2024 through May 2025 (76 commits on GitHub <https://github.com/Aut-Labs/contracts>).
+Nov 2020 – 2025
+
+#### Raid Guild
+Smart Contract Auditor and DAO member · Solidity
+Raid Guild is a DAO of web3 developers and designers who take on client projects together, governed through Moloch DAO contracts.
+- Smart contract auditing and advisory for Raid Guild clients, including Valorem, MetaStreet and METL.
+Sep 2022 – Sep 2023
+
+#### Velodrome
+Software Engineer II · Solidity
+Velodrome is a decentralized exchange on Optimism where people who lock its VELO token vote on which trading pools receive new token rewards.
+- Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M+. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.
+- Co-developed delegated-voting NFTs that bring vote aggregation into the protocol. Built unit, integration, E2E and fuzz suites.
+Velodrome deep dive →
+Feb 2021 – Sep 2022
+
+#### meTokens
+Founding Software Engineer · Solidity, TypeScript, JavaScript
+meTokens is a protocol for personal tokens: anyone can issue a token for themselves, priced on a bonding curve and backed by collateral.
+- Built a modular, upgradeable protocol from zero with the founder. Wrote the TypeScript test suites and deploy scripts and led code review.
+- The protocol uses the EIP-2535 diamond pattern and Bancor-formula bonding curves, with a subgraph for indexing. 893 commits to the core contracts.
+Jun 2020 – Oct 2020
+
+#### ConsenSys Diligence
+Security Research Intern
+ConsenSys Diligence is ConsenSys's smart contract security team, which audits Ethereum projects.
+- Wrote the ConsenSys Diligence weekly newsletter with senior security researchers, and learned formal audits from start to finish.
+Data science and teaching
+Jan 2019 – Dec 2020
+
+#### Northwestern University
+Data Science Boot Camp Teaching Assistant
+Northwestern's data science boot camp, an intensive course in programming, statistics and machine learning.
+- Taught JavaScript, Python, R, SQL and machine learning to 30+ students.
+Jul 2018 – Jul 2019
+
+#### AllThingsTA!
+Data Scientist · Python, Go, SQL
+AllThingsTA! was a paid Telegram channel for crypto trading, which shared signals and ran automated trades for its members.
+- Codified two profitable traders' discretionary strategies into an automated crypto trading algorithm. Backtested it on OHLCV data aggregated from exchange APIs and tuned it with regression and decision-tree models.
+- Built Python (pandas, NumPy) and Go pipelines and a Telegram bot executing trades for over 100 members paying 0.2 BTC each.
+Jul 2018 – Dec 2018
+
+#### Thresholds
+Data Specialist
+Thresholds is a Chicago nonprofit and the largest community-based mental health provider in Illinois, serving people with serious mental illness and substance use disorders.
+- Supported revenue cycle management with reporting, mapped current processes in SQL, and suggested back-end improvements.
+- Used JavaScript and Python to improve the internal website.
+Jan 2018 – Jul 2018
+
+#### Walgreens
+Data Analyst
+Walgreens is a national US pharmacy chain.
+- Processed product images in Python to validate borders, compare similarity and match items to Walgreens' database.
+- Automated ingredient updates for items on the Walgreens website with Selenium for the merchandising operations team.
+Education
+Dec 2018 – Feb 2019
+
+#### ConsenSys Academy
+Ethereum developer bootcamp: Solidity, Truffle, and a final dapp project
+Dec 2017 – Apr 2018
+
+#### Thinkful
+Data Science: clustering, deep learning, NLP, regression and decision trees in Python
+May 2017 – Dec 2017
+
+#### Udacity
+Full Stack Web Developer and Data Analysis: multi-user web apps with Flask and SQLAlchemy
+2013 – 2017
+
+#### Indiana University
+B.S., Management
+
+---
+
+# Crossecute · Carter Carlson
+URL: https://pegahcarter.github.io/work/crossecute.html
+
+Experience / Crossecute
+
+## Crossecute
+Founder, April 2026 to present. Approve on one chain, execute on many: cross-chain governance for Safes, wallets and DAOs, built by one engineer and a disciplined team of agents.
+github.com/crossecute <https://github.com/crossecute> @crossecute/protocol on npm <https://www.npmjs.com/package/@crossecute/protocol> @crossecute/sdk on npm <https://www.npmjs.com/package/@crossecute/sdk>
+1,663 commits across Crossecute repositories in 2026
+2 npm packages
+5 independent checks in forge-attest, each layered on the last
+
+### The problem
+A team that runs contracts on many chains usually keeps a separate admin multisig on each one. Every change means collecting signatures again on every chain, and every extra admin account is one more thing to secure. Crossecute gives the team one approval process on a home chain they choose, and carries the approved operation to every destination.
+
+### Protocol
+A transmitter on the home chain sends operations through a messaging provider to a receiver on each destination, which carries them out. Each destination settles independently.
+- One-time bootstrap per destination, which can also run its first operation.
+- Later operations go one message per destination, or as a Safe-signed Merkle root that approves many executions at once.
+- Cryptographic proof of origin and replay protection on every message, with automated execution and a trustless fallback.
+- A separate Safe guard project, built and tested with Foundry, and Solidity sources and ABIs shipped on npm.
+crossecute/protocol on GitHub → <https://github.com/crossecute/protocol>
+
+### SDK
+The SDK catches failing cross-chain operations before signers are asked to approve them. It simulates each call on its destination with Foundry, packages the calls into one Safe transaction, and ships a CLI that checks the transaction against the plan, without a wallet or RPC for the sample case.
+crossecute/sdk on GitHub → <https://github.com/crossecute/sdk>
+
+### forge-attest
+Ops teams build a Safe transaction with a Forge script, then paste the JSON into a Safe for signers. No signer can tell whether what's queued is really what the script produced. forge-attest answers that by re-deriving everything from a pinned commit and comparing hashes:
+- Source integrity: re-run the script at the pinned commit and match the output's hash.
+- Canonical integrity: fold the JSON into one canonical Safe transaction, stable across formatting.
+- Hash derivation: recompute the EIP-712 safeTxHash with cast.
+- Cross-check: recompute the same hash in Solidity, so no single implementation is trusted.
+- Live integrity: confirm the transaction actually queued in the Safe has that hash, and that nothing else is queued at that nonce.
+It runs as a GitHub Action or locally, and ships as a Claude Code plugin with two skills that turn a plain-language request into a deterministic, verifiable script. Worked examples include an Aave v4 Risk Council Safe transaction.
+crossecute/forge-attest on GitHub → <https://github.com/crossecute/forge-attest>
+
+### How it's built
+Every commit, pull request and issue goes through multi-agent workflows governed by repo rules: role-split scheduled agents with least-privilege tools that stop and report on failure, feedback loops that verify and lint each edit, and layered AI code review. The same patterns are published as agent-skills <https://github.com/pegahcarter/agent-skills>.
+Along the way I submitted private vulnerability reports to open-source repositories.
+
+---
+
+# Frax Finance · Carter Carlson
+URL: https://pegahcarter.github.io/work/frax.html
+
+Experience / Frax Finance
+
+## Frax Finance
+Senior Software Engineer, October 2023 to April 2026. Cross-chain infrastructure, bond and lending protocols, and the engineering standards for a team of a dozen.
+$250M moved across EVM chains, Solana and Aptos
+99% less time per admin operation: one day to several minutes
+$40M FXB bonds issued in 18 months
+$281M peak TVL on Fraxtal
+TVL and market cap from DefiLlama <https://defillama.com> (market cap via CoinGecko).
+
+### Cross-chain messaging
+I led design of the messaging infrastructure that connects Frax's tokens across independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. Its tokens include frxUSD, which peaked at a $140M market cap. One approval on the hub replaced a separate admin operation on each chain, so the work went from O(n) to O(1).
+It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.
+Frax cross-chain hub · token flows across chains
+[Image: Architecture diagram of Frax token flows between Fraxtal and remote chains] <https://docs.frax.com/protocol/crosschain/overview>
+Hub-and-spoke token flows. See the Frax docs <https://docs.frax.com/protocol/crosschain/overview> for more.
+
+### FXB bonds
+Lead engineer on FXB, Frax's zero-coupon bonds sold through a time-decay auction pricing protocol. $40M was issued in 18 months.
+FXB and Bonds AMO · zero-coupon bonds and auctions
+[Image: Architecture diagram of the FXB zero-coupon bond system and Bonds AMO auctions]
+How FXB bonds are minted, auctioned and redeemed.
+
+### BAMM
+Core engineer on BAMM, an oracle-free lending protocol built on Fraxswap, working with Certora on formal-verification harnesses.
+BAMM · overview, lender and borrower flows
+[Image: BAMM architecture overview] <https://docs.frax.com/protocol/subprotocols/bamm/overview>
+Overview
+[Image: BAMM lender flow]
+Lenders
+[Image: BAMM borrower flow]
+Borrowers
+
+### Fraxtal and FraxNet
+Core engineer on Fraxtal, Frax's L2 (39K peak monthly active addresses), where I ran live protocol upgrades through Safe transactions, and on FraxNet, a payments platform across 20 networks.
+
+### Team
+I defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies, and drove the secure integration of AI agents and automated PR review across the dozen engineers.
+
+---
+
+# Velodrome · Carter Carlson
+URL: https://pegahcarter.github.io/work/velodrome.html
+
+Experience / Velodrome
+
+## Velodrome
+Software Engineer II, September 2022 to September 2023. Co-author of the Velodrome v2 contracts, which became Optimism's largest trading platform and the foundation for Aerodrome on Base.
+velodrome-finance/contracts <https://github.com/velodrome-finance/contracts> aerodrome-finance/contracts <https://github.com/aerodrome-finance/contracts>
+$100M+ migrated into v2 at launch
+24K peak daily active addresses on Velodrome v2
+$1B peak TVL on Aerodrome, built on the v2 contracts
+900K unique addresses through Aerodrome's main router
+Active addresses from growthepie <https://www.growthepie.com/applications/aerodrome-finance>; TVL from DefiLlama <https://defillama.com>.
+
+### v2 contracts
+I co-authored and shipped the v2 contracts with the core team (54 commits to the public repo). My work there ranged across the router, factory registry, governance and voting, with a steady stream of hardening fixes: signature malleability, a DoS in managed deposits and withdrawals, safe approvals, and blocking votes for killed or nonexistent gauges.
+
+### v1 to v2 migration
+v1 was immutable, so v2 had to take over emissions without touching it. A SinkManager holds a v1 veNFT that puts 100% of its votes on a sink gauge, captures the v1 VELO that gauge earns, and locks it for good while Minter-V2 emits the new token on the same schedule. A converter lets holders swap v1 VELO for v2 one-to-one. I designed and built the SinkManager, including the facilitator contract it uses.
+Velodrome v2 architecture · v1 sink and v2 emissions
+[Image: Velodrome v2 diagram: Minter-V1 emissions flow to a sink gauge whose VELO V1 goes to the SinkManager and a sink veNFT that votes 100% for that gauge; a V1-to-V2 converter and Minter-V2 feed Voter-V2, Gauges-V2 and LPs]
+Simplified v2 architecture from the Velodrome docs <https://velodrome.finance/docs>. Select the diagram to open it full size.
+
+### Managed veNFTs and Relay
+v2 introduced managed veNFTs, which aggregate the voting power of many veNFTs into one. I co-developed them and built the AutoCompounder in Relay <https://github.com/velodrome-finance/relay>, which converts a managed NFT's rewards back into VELO and deposits them automatically, so depositors' voting power compounds.
+
+### Testing
+Unit, integration, end-to-end and fuzz suites in Foundry, plus test deployments on Tenderly forks before mainnet.
+
+---
+
+# Projects · Carter Carlson
+URL: https://pegahcarter.github.io/projects.html
+
+Projects
+
+## Things I've built and contributed to
+Agent tooling, upstream contributions, security reviews, and the trading and data tools that got me into software.
+
+### AI and agent tooling
+2026 · Shell, Solidity
+
+#### forge-attest
+GitHub Action and Claude Code plugin that proves a Gnosis Safe transaction is exactly the output of a pinned Forge script.
+View repo → <https://github.com/crossecute/forge-attest>
+2026 · Python
+
+#### agent-skills
+Claude skills built from real use: scheduled least-privilege agents with tested, standard-library-only Python checks. Installs as a plugin marketplace.
+View repo → <https://github.com/pegahcarter/agent-skills>
+2026 · Markdown
+
+#### Global CLAUDE.md
+The rules my coding agents follow: verification before assertion, focused commits, dependency checks after every change.
+View gist → <https://gist.github.com/pegahcarter/6db56f1b3178f0e76b2613507a9fb599>
+
+### Open-source contributions
+Merged commits to projects I depend on, fixing tooling or upstreaming fixes found at work.
+- foundry <https://github.com/foundry-rs/foundry>
+- forge-std <https://github.com/foundry-rs/forge-std>
+- foundry-zksync <https://github.com/matter-labs/foundry-zksync>
+- viem <https://github.com/wevm/viem>
+- wagmi <https://github.com/wevm/wagmi>
+- alloy-rs/chains <https://github.com/alloy-rs/chains>
+- ethereum-lists/chains <https://github.com/ethereum-lists/chains>
+- optimism <https://github.com/ethereum-optimism/optimism>
+- OP specs <https://github.com/ethereum-optimism/specs>
+- coinbase/smart-wallet <https://github.com/coinbase/smart-wallet>
+- solidity-bytes-utils <https://github.com/GNSPS/solidity-bytes-utils>
+- roll-op <https://github.com/0xFableOrg/roll-op>
+- safe-tx-hashes-util <https://github.com/pcaversaccio/safe-tx-hashes-util>
+- circom <https://github.com/iden3/circom>
+- valorem clear <https://github.com/valorem-labs-inc/clear>
+- sushiswap <https://github.com/sushi-labs/sushiswap>
+
+### Security
+- Raid Guild audits 2022 – 2023 Smart contract audits and advisory for Raid Guild clients, including Valorem, MetaStreet and METL.
+- Best Practicers <https://github.com/best-practicers/reviews> 2021 Code reviews by a group formed in Gitcoin KERNEL: swirl-protocol, ethblock.art, weiWard, NFTTrader and the KERNEL Learning Curve.
+- Independent audits <https://github.com/pegahcarter/audits> 2020 WhalerDAO (Oct 2020), LexDAO (Oct – Nov 2020) and BlockArt.
+- ConsenSys Diligence newsletter 2020 Wrote the weekly security newsletter during my internship.
+- Private vulnerability reports 2026 Responsible disclosures to open-source repositories.
+
+### Trading and data tools
+Before smart contracts I spent two years building quantitative trading and data tools in Python, Go and JavaScript.
+- TAcharts <https://github.com/pegahcarter/TAcharts> 2019 – 2023 Technical-analysis library on PyPI with 150+ GitHub stars: Chaikin Money Flow, TD Sequential, Renko, Ichimoku, Bollinger Bands and more, vectorized with NumPy.
+- rebalance <https://github.com/pegahcarter/rebalance> 2019 Rebalance and backtest a crypto portfolio, with a React front end.
+- crypto_ohlcv <https://github.com/pegahcarter/crypto_ohlcv> 2020 Save historical crypto OHLCV data locally from exchange APIs.
+- FART set <https://github.com/pegahcarter/token-sets> 2020 A TokenSets strategy I built and managed: weekly ETH/cDAI rebalancing on 50/100/200-hour moving-average signals, with backtests showing about 60% lower volatility than holding ETH.
+- automated-cdp <https://github.com/pegahcarter/automated-cdp> 2019 Automated management of a MakerDAO CDP.
+- binance-taxes <https://github.com/pegahcarter/binance-taxes> 2019 Calculated taxes from over 3,000 trades in 2018.
+- crypto-simulations <https://github.com/pegahcarter/crypto-simulations> 2018 Simulated rebalancing random five-coin baskets 250 times against holding.
+- moving-average-alert <https://github.com/pegahcarter/moving-average-alert> 2019 Text alerts when moving averages signal support or resistance.
+- telegram-bots <https://github.com/pegahcarter/telegram-bots> 2019 – 2020 Signal and trading bots for Telegram groups.
+- Funding and open interest 2020 Go pipeline loading Huobi funding and open-interest data into TimescaleDB.
+
+### Early smart contracts
+- swirl-protocol <https://github.com/pegahcarter/swirl-protocol> 2021 A simple dollar-cost-averaging protocol.
+- NFTlottery <https://github.com/pegahcarter/NFTlottery> 2020 Smart contracts for NFT giveaways.
+- ConsenSys bootcamp project <https://github.com/pegahcarter/consensys-final-project> 2019 Final dapp for the ConsenSys developer bootcamp.
+
+### Data science and web coursework
+- Thinkful projects <https://github.com/pegahcarter/Thinkful-Projects> 2018 Machine learning projects: clustering, NLP, regression and decision trees.
+- MovieLens analysis <https://github.com/pegahcarter/MovieLens-Analysis> 2018 Compared several machine-learning algorithms and parameter settings.
+- amazon-reviews <https://github.com/pegahcarter/amazon-reviews> 2018 – 2019 Scraper for Amazon product reviews and questions.
+- Udacity Full Stack <https://github.com/pegahcarter/Udacity__Full-Stack> 2017 – 2018 Multi-user web apps with Flask, SQLAlchemy and OAuth.
+
+---
+
+# Resume · Carter Carlson
+URL: https://pegahcarter.github.io/resume.html
+
+Resume
+
+## Resume
+The one-page version. Use the button to save it as a PDF; the page prints cleanly on its own.
+Full history
+
+## Carter Carlson
+Senior Software Engineer | AI Engineer · pegahcarter@gmail.com · github.com/pegahcarter <https://github.com/pegahcarter> · pegahcarter.github.io <https://pegahcarter.github.io>
+
+### Skills
+AI tooling: Claude Code, Codex, GitHub Copilot, agent rules, plugins, skills, cloud agents, LLMs
+Languages: TypeScript, Python, JavaScript, Go, Rust, Bash, SQL; also Solidity, Move, R
+Frameworks and libraries: Node.js, React, Flask, SQLAlchemy, pandas, NumPy, D3.js, viem, web3.py, Foundry, Hardhat
+Infrastructure: Distributed systems, Linux, Docker, Git, GitHub Actions, CI/CD, AWS, GCP, Vercel, GraphQL, REST APIs
+
+### AI development
+Crossecute · Founder · Solidity, TypeScript, Python, Bash Apr 2026 – Present
+- Orchestrated multi-agent workflows through every commit, PR, and issue, governed by repo rules and layered AI code review.
+- Built a protocol enabling one central authority to submit actions to other blockchain environments that cannot see it, using cryptographic proof of origin and replay protection, with automated execution and trustless fallback.
+- Built forge-attest, a GitHub Action that proves a script matches a commit to secure operations through cryptography. Turned into an agent skill to convert plain-language requests into a deterministic and verifiable script.
+- Published multi-agent Claude Code plugins: role-split scheduled agents with least-privilege tools that stop and report on failure, feedback loops that verify and lint each edit, and tested Python checks that cut token use.
+- Published an npm SDK with TypeScript and Foundry tooling.
+- Submitted private vulnerability reports for open-source repositories.
+
+### Experience
+Frax Finance · Senior Software Engineer · Solidity, Rust, TypeScript, JavaScript, Bash Oct 2023 – Apr 2026
+- Drove the secure integration of AI agents across the organization of a dozen engineers.
+- Defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies.
+- Led design of messaging infrastructure connecting independent networks (EVM chains, Solana, Aptos) to move $250M; one approval replaced per-system admin operations (O(n) to O(1)), cutting process time over 99%: one day to several minutes.
+- Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.
+- Lead engineer on a time-decay auction pricing protocol (FXB, $40M issued in 18 months); core engineer on an oracle-free lending protocol (BAMM), working with Certora on harnesses.
+- Core engineer on a payments platform (FraxNet, 20 networks) and an L2 network (Fraxtal, 39K peak monthly active addresses); ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy, and Sourcify.
+Aut Labs · Consultant · Solidity, TypeScript Jan 2024 – May 2025
+- Built the scoring core and contribution lifecycle of Āut, an on-chain protocol for DAO membership and reputation; moved it to upgradeable storage and ran its versioned deployments through May 2025.
+Raid Guild · Smart Contract Auditor · Solidity Nov 2020 – 2025
+- Audited contracts for Raid Guild clients, including Valorem, MetaStreet, and METL.
+Velodrome · Software Engineer II · Solidity Sep 2022 – Sep 2023
+- Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M+; Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.
+- Co-developed delegated-voting NFTs that bring vote aggregation into the protocol; built unit, integration, E2E, and fuzz suites.
+meTokens · Founding Software Engineer · Solidity, TypeScript, JavaScript Feb 2021 – Sep 2022
+- Built a modular, upgradeable protocol from zero with the founder; wrote the TypeScript test suites and deploy scripts and led code review.
+Northwestern University · Data Science Boot Camp TA Jan 2019 – Dec 2020
+- Taught JavaScript, Python, R, SQL, and ML to 30+ students.
+AllThingsTA! · Data Scientist · Python, Go, SQL Jul 2018 – Jul 2019
+- Codified two profitable traders' discretionary strategies into an automated crypto trading algorithm; backtested it on OHLCV data aggregated from exchange APIs and tuned it with regression and decision-tree models.
+- Built Python (pandas, NumPy) and Go pipelines and a Telegram bot executing trades for over 100 members paying 0.2 BTC each.
+
+### Projects
+TAcharts; personal apps · Python, React, Flask, TypeScript 2018 – 2023
+- Published a PyPI technical-analysis library (150+ GitHub stars); built React and Flask portfolio tools and Python trading bots.
+
+### Education
+Indiana University · B.S., Management 2013 – 2017

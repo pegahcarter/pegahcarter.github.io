@@ -1,0 +1,16 @@
+# Carter Carlson
+
+> Senior software engineer and AI engineer. Production systems where mistakes cost real money, and the agent workflows that help ship them safely.
+
+Full text of every page: https://pegahcarter.github.io/llms-full.txt
+
+## Pages
+
+- [Carter Carlson · Software Engineer](https://pegahcarter.github.io/): Senior software engineer and AI engineer. Production systems where mistakes cost real money, and the agent workflows that help ship them safely.
+- [Experience · Carter Carlson](https://pegahcarter.github.io/experience.html): Full work history of Carter Carlson, from data analysis in 2018 to founding Crossecute in 2026.
+- [Crossecute · Carter Carlson](https://pegahcarter.github.io/work/crossecute.html): Crossecute: cross-chain governance for Safes, wallets and DAOs. Protocol, SDK, forge-attest, and the multi-agent workflow that builds them.
+- [Frax Finance · Carter Carlson](https://pegahcarter.github.io/work/frax.html): Carter Carlson at Frax Finance: cross-chain token infrastructure, FXB bonds, BAMM lending, Fraxtal and FraxNet, with architecture diagrams.
+- [Velodrome · Carter Carlson](https://pegahcarter.github.io/work/velodrome.html): Carter Carlson at Velodrome: co-author of the Velodrome v2 contracts, managed veNFTs and the autocompounder, and the base for Aerodrome.
+- [Projects · Carter Carlson](https://pegahcarter.github.io/projects.html): AI tooling, open-source contributions, security reviews and early trading and data projects by Carter Carlson.
+- [Resume · Carter Carlson](https://pegahcarter.github.io/resume.html): One-page resume of Carter Carlson, Senior Software Engineer and AI Engineer. Printable and downloadable as PDF.
+- [Contact · Carter Carlson](https://pegahcarter.github.io/contact.html): Get in touch with Carter Carlson about engineering roles, consulting or collaboration.

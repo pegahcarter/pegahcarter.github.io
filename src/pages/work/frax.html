@@ -1,0 +1,83 @@
+<!--
+title: Frax Finance · Carter Carlson
+description: Carter Carlson at Frax Finance: cross-chain token infrastructure, FXB bonds, BAMM lending, Fraxtal and FraxNet, with architecture diagrams.
+nav: experience
+-->
+<div class="wrap">
+  <section class="page-head">
+    <p class="eyebrow"><a href="{{root}}experience.html">Experience</a> / Frax Finance</p>
+    <h1>Frax Finance</h1>
+    <p class="lede">Senior Software Engineer, October 2023 to April 2026. Cross-chain infrastructure, bond and lending protocols, and the engineering standards for a team of a dozen.</p>
+  </section>
+
+  <section>
+    <div class="stats" style="--cols:4">
+      <div class="stat"><b>$250M</b><span>moved across EVM chains, Solana and Aptos</span></div>
+      <div class="stat"><b>99%</b><span>less time per admin operation: one day to several minutes</span></div>
+      <div class="stat"><b>$40M</b><span>FXB bonds issued in 18 months</span></div>
+      <div class="stat"><b>$281M</b><span>peak TVL on Fraxtal</span></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">TVL and market cap from <a href="https://defillama.com">DefiLlama</a> (market cap via CoinGecko).</p>
+  </section>
+
+  <section>
+    <h2>Cross-chain messaging</h2>
+    <p>I led design of the messaging infrastructure that connects Frax's tokens across independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. Its tokens include frxUSD, which peaked at a $140M market cap. One approval on the hub replaced a separate admin operation on each chain, so the work went from O(n) to O(1).</p>
+    <p>It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.</p>
+    <details class="diagram">
+      <summary>Frax cross-chain hub <span>· token flows across chains</span></summary>
+      <div class="body">
+        <figure>
+          <a href="https://docs.frax.com/protocol/crosschain/overview"><img src="{{root}}assets/img/crosschain-hub.png" width="3000" height="2719" loading="lazy" alt="Architecture diagram of Frax token flows between Fraxtal and remote chains"></a>
+          <figcaption>Hub-and-spoke token flows. See the <a href="https://docs.frax.com/protocol/crosschain/overview">Frax docs</a> for more.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>FXB bonds</h2>
+    <p>Lead engineer on FXB, Frax's zero-coupon bonds sold through a time-decay auction pricing protocol. $40M was issued in 18 months.</p>
+    <details class="diagram">
+      <summary>FXB and Bonds AMO <span>· zero-coupon bonds and auctions</span></summary>
+      <div class="body">
+        <figure>
+          <img src="{{root}}assets/img/fxb-amo.png" width="3000" height="1870" loading="lazy" alt="Architecture diagram of the FXB zero-coupon bond system and Bonds AMO auctions">
+          <figcaption>How FXB bonds are minted, auctioned and redeemed.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>BAMM</h2>
+    <p>Core engineer on BAMM, an oracle-free lending protocol built on Fraxswap, working with Certora on formal-verification harnesses.</p>
+    <details class="diagram">
+      <summary>BAMM <span>· overview, lender and borrower flows</span></summary>
+      <div class="body">
+        <figure>
+          <a href="https://docs.frax.com/protocol/subprotocols/bamm/overview"><img src="{{root}}assets/img/bamm.png" width="3000" height="2768" loading="lazy" alt="BAMM architecture overview"></a>
+          <figcaption>Overview</figcaption>
+        </figure>
+        <figure>
+          <img src="{{root}}assets/img/bamm-lenders.png" width="3000" height="2129" loading="lazy" alt="BAMM lender flow">
+          <figcaption>Lenders</figcaption>
+        </figure>
+        <figure>
+          <img src="{{root}}assets/img/bamm-borrowers.png" width="3000" height="2107" loading="lazy" alt="BAMM borrower flow">
+          <figcaption>Borrowers</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Fraxtal and FraxNet</h2>
+    <p>Core engineer on Fraxtal, Frax's L2 (39K peak monthly active addresses), where I ran live protocol upgrades through Safe transactions, and on FraxNet, a payments platform across 20 networks.</p>
+  </section>
+
+  <section>
+    <h2>Team</h2>
+    <p>I defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies, and drove the secure integration of AI agents and automated PR review across the dozen engineers.</p>
+  </section>
+</div>
