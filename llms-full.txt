@@ -148,6 +148,7 @@ Frax Finance runs a family of DeFi products: the frxUSD stablecoin, frxETH liqui
 - Defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies.
 - Led design of messaging infrastructure connecting independent networks (EVM chains, Solana, Aptos) to move $250M. One approval replaced per-system admin operations (O(n) to O(1)), cutting process time by over 99%, from one day to several minutes.
 - Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.
+- Used AWS Secrets Manager and monitoring and alerts for on-chain maintenance and services, and GCP KMS for transaction signing and deployments.
 - Lead engineer on FXB, a time-decay auction pricing protocol ($40M issued in 18 months). Core engineer on BAMM, an oracle-free lending protocol, working with Certora on harnesses.
 - Core engineer on FraxNet (payments, 20 networks) and Fraxtal (L2, 39K peak monthly active addresses). Ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy and Sourcify.
 Frax deep dive with architecture diagrams →
@@ -445,7 +446,7 @@ Senior Software Engineer | AI Engineer · pegahcarter@gmail.com · github.com/pe
 AI tooling: Claude Code, Codex, GitHub Copilot, agent rules, plugins, skills, cloud agents, LLMs
 Languages: TypeScript, Python, JavaScript, Go, Rust, Bash, SQL; also Solidity, Move, R
 Frameworks and libraries: Node.js, React, Flask, SQLAlchemy, pandas, NumPy, D3.js, viem, web3.py, Foundry, Hardhat
-Infrastructure: Distributed systems, Linux, Docker, Git, GitHub Actions, CI/CD, AWS, GCP, Vercel, GraphQL, REST APIs
+Infrastructure: Distributed systems, Linux, Docker, Git, GitHub Actions, CI/CD, AWS (Secrets Manager, monitoring), Google Cloud (KMS, deployment), Vercel, GraphQL, REST APIs
 
 ### AI development
 Crossecute · Founder · Solidity, TypeScript, Python, Bash Apr 2026 – Present
@@ -462,6 +463,7 @@ Frax Finance · Senior Software Engineer · Solidity, Rust, TypeScript, JavaScri
 - Defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies.
 - Led design of messaging infrastructure connecting independent networks (EVM chains, Solana, Aptos) to move $250M; one approval replaced per-system admin operations (O(n) to O(1)), cutting process time over 99%: one day to several minutes.
 - Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.
+- Used AWS Secrets Manager and monitoring and alerts for on-chain maintenance and services, and GCP KMS for transaction signing and deployments.
 - Lead engineer on a time-decay auction pricing protocol (FXB, $40M issued in 18 months); core engineer on an oracle-free lending protocol (BAMM), working with Certora on harnesses.
 - Core engineer on a payments platform (FraxNet, 20 networks) and an L2 network (Fraxtal, 39K peak monthly active addresses); ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy, and Sourcify.
 Aut Labs · Consultant · Solidity, TypeScript Jan 2024 – May 2025
