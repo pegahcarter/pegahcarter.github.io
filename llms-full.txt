@@ -16,10 +16,10 @@ View resume Get in touch GitHub <https://github.com/pegahcarter>
 Impact
 $1B peak TVL on Aerodrome, built on the Velodrome v2 contracts I co-authored
 900K unique addresses through Aerodrome's main router
-$250M moved across EVM, Solana and Aptos on Frax's cross-chain tokens
+24K peak daily active addresses on Velodrome v2
 $281M peak TVL on Fraxtal, the L2 where I ran live upgrades
 $40M FXB bonds issued, where I was lead engineer
-24K peak daily active addresses on Velodrome v2
+$250M moved across EVM, Solana and Aptos on Frax's cross-chain tokens
 Active addresses from growthepie <https://www.growthepie.com/applications/aerodrome-finance>; TVL from DefiLlama <https://defillama.com>.
 Selected work
 2026 – present · Founder
