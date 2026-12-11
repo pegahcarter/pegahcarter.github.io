@@ -376,7 +376,7 @@ View repo → <https://github.com/pegahcarter/agent-skills>
 
 #### Global CLAUDE.md
 The rules my coding agents follow: verification before assertion, focused commits, dependency checks after every change.
-View file → <https://github.com/pegahcarter/dotconfig/blob/main/.claude/CLAUDE.md>
+View file → <https://github.com/pegahcarter/dotfiles/blob/main/.claude/CLAUDE.md>
 
 ### Open-source contributions
 Merged commits to projects I depend on, fixing tooling or upstreaming fixes found at work.
