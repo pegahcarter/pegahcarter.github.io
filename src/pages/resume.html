@@ -20,86 +20,67 @@ nav: resume
       <p>Senior Software Engineer | AI Engineer · <a href="mailto:pegahcarter@gmail.com">pegahcarter@gmail.com</a> · <a href="https://github.com/pegahcarter">github.com/pegahcarter</a> · <a href="https://pegahcarter.github.io">pegahcarter.github.io</a></p>
     </header>
 
-    <h2>Skills</h2>
-    <div class="skills">
-      <p><b>AI tooling:</b> Claude Code, Codex, GitHub Copilot, agent rules, plugins, skills, cloud agents, LLMs</p>
-      <p><b>Languages:</b> TypeScript, Python, JavaScript, Go, Rust, Bash, SQL; also Solidity, Move, R</p>
-      <p><b>Frameworks and libraries:</b> Node.js, React, Flask, SQLAlchemy, pandas, NumPy, D3.js, viem, web3.py, Foundry, Hardhat</p>
-      <p><b>Infrastructure:</b> Distributed systems, Linux, Docker, Git, GitHub Actions, CI/CD, AWS (Secrets Manager, monitoring), Google Cloud (KMS, deployment), Vercel, GraphQL, REST APIs</p>
-    </div>
+    <p class="summary">Nice to meet you. I’m Carter, a seasoned software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now a confident AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!</p>
 
-    <h2>AI development</h2>
+    <h2>Professional Experience</h2>
     <div class="job">
-      <div class="job-head"><span><b>Crossecute</b> · Founder <span class="stack">· Solidity, TypeScript, Python, Bash</span></span><span class="dates">Apr 2026 – Present</span></div>
+      <div class="job-head"><span><b>AI-driven Development</b> · Founder</span><span class="dates">Dec 2025 – Present</span></div>
       <ul>
-        <li>Orchestrated multi-agent workflows through every commit, PR, and issue, governed by repo rules and layered AI code review.</li>
-        <li>Built a protocol enabling one central authority to submit actions to other blockchain environments that cannot see it, using cryptographic proof of origin and replay protection, with automated execution and trustless fallback.</li>
-        <li>Built forge-attest, a GitHub Action that proves a script matches a commit to secure operations through cryptography. Turned into an agent skill to convert plain-language requests into a deterministic and verifiable script.</li>
-        <li>Published multi-agent Claude Code plugins: role-split scheduled agents with least-privilege tools that stop and report on failure, feedback loops that verify and lint each edit, and tested Python checks that cut token use.</li>
-        <li>Published an npm SDK with TypeScript and Foundry tooling.</li>
-        <li>Submitted private vulnerability reports for open-source repositories.</li>
-      </ul>
-    </div>
-
-    <h2>Experience</h2>
-    <div class="job">
-      <div class="job-head"><span><b>Frax Finance</b> · Senior Software Engineer <span class="stack">· Solidity, Rust, TypeScript, JavaScript, Bash</span></span><span class="dates">Oct 2023 – Apr 2026</span></div>
-      <ul>
-        <li>Drove the secure integration of AI agents across the organization of a dozen engineers.</li>
-        <li>Defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies.</li>
-        <li>Led design of messaging infrastructure connecting independent networks (EVM chains, Solana, Aptos) to move $250M; one approval replaced per-system admin operations (O(n) to O(1)), cutting process time over 99%: one day to several minutes.</li>
-        <li>Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.</li>
-        <li>Used AWS Secrets Manager and monitoring and alerts for on-chain maintenance and services, and GCP KMS for transaction signing and deployments.</li>
-        <li>Lead engineer on a time-decay auction pricing protocol (FXB, $40M issued in 18 months); core engineer on an oracle-free lending protocol (BAMM), working with Certora on harnesses.</li>
-        <li>Core engineer on a payments platform (FraxNet, 20 networks) and an L2 network (Fraxtal, 39K peak monthly active addresses); ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy, and Sourcify.</li>
+        <li>Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development (think OpenRouter with additional validation and integrity enforcement).</li>
+        <li>Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.</li>
+        <li>Released an npm SDK and cryptographically verifiable protocol to integrate agents while placing trust on Github Action CI/CD.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job-head"><span><b>Aut Labs</b> · Consultant <span class="stack">· Solidity, TypeScript</span></span><span class="dates">Jan 2024 – May 2025</span></div>
+      <div class="job-head"><span><b>Frax Finance</b> · Senior Software Engineer</span><span class="dates">Oct 2023 – Apr 2026</span></div>
       <ul>
-        <li>Built the scoring core and contribution lifecycle of Āut, an on-chain protocol for DAO membership and reputation; moved it to upgradeable storage and ran its versioned deployments.</li>
+        <li>Introduced AI standards to the team and integrated best practices to protect and maintain sensitive codebases.</li>
+        <li>Codified development standards across the org regarding testing, deployments, Git, and more.</li>
+        <li>Published cronjobs in Typescript to Argo (Kubernetes) to monitor on-chain contract state and alert the team when manual intervention was required.</li>
+        <li>Managed environments through AWS and deployments through GCP.</li>
+        <li>Led the deployment across two dozen networks (EVM, SVM, Aptos) to facilitate $250M in crosschain transactions. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (reducing complexity O(N^2) =&gt; O(N)). Later reduced overhead by over 90% through batching data at the source, solving an assumed multichain coordination problem (O(N)=&gt;O(1)).</li>
+        <li>Led FXBs, an on-chain RWA to capture $40M in a year through gradual dutch auctions.</li>
+        <li>Core engineer on BAMM, a novel oracle-free lending protocol with micro-liquidations, formally verified (Certora).</li>
+        <li>Shipped live upgrades to Fraxtal, a Layer 2 chain with 39k MAU.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job-head"><span><b>Raid Guild</b> · Smart Contract Auditor <span class="stack">· Solidity</span></span><span class="dates">Nov 2020 – 2025</span></div>
+      <div class="job-head"><span><b>Velodrome Finance</b> · Software Engineer</span><span class="dates">Sep 2022 – Sep 2023</span></div>
       <ul>
-        <li>Audited contracts for Raid Guild clients, including Valorem, MetaStreet, and METL.</li>
+        <li>Initially hired as a consultant to solve a mission-critical issue which, if unfixed, would bankrupt the company as cost exceeded revenue; post-fix, was hired full time as a core team member.</li>
+        <li>Utilized Jira in a globally remote team.</li>
+        <li>Directly responsible for the upgrade of a protocol with 24k DAU, securely migrating $100M, through Solidity development.</li>
+        <li>Coordinated shared cloud testing environments, modeling outcomes and infrastructure pre-production.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job-head"><span><b>Velodrome</b> · Software Engineer II <span class="stack">· Solidity</span></span><span class="dates">Sep 2022 – Sep 2023</span></div>
+      <div class="job-head"><span><b>meTokens</b> · Founding Software Engineer</span><span class="dates">Feb 2021 – Sep 2022</span></div>
       <ul>
-        <li>Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M+; Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.</li>
-        <li>Co-developed delegated-voting NFTs that bring vote aggregation into the protocol; built unit, integration, E2E, and fuzz suites.</li>
+        <li>Succeeded in getting the company 0-to-1 from ideation to production as the founding engineer, leveraging Solidity for the backend, Typescript for the frontend/testing, and GraphQL for exposing data.</li>
+        <li>Subsequently trained several colleagues to distribute workload and improve features.</li>
+        <li>Worked directly with the founder in aligning the organization to a customer-first ethos.</li>
       </ul>
     </div>
     <div class="job">
-      <div class="job-head"><span><b>meTokens</b> · Founding Software Engineer <span class="stack">· Solidity, TypeScript, JavaScript</span></span><span class="dates">Feb 2021 – Sep 2022</span></div>
+      <div class="job-head"><span><b>Northwestern University</b> · Data Science Teaching Assistant</span><span class="dates">Jan 2019 – Dec 2020</span></div>
       <ul>
-        <li>Built a modular, upgradeable protocol from zero with the founder; wrote the TypeScript test suites and deploy scripts and led code review.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <div class="job-head"><span><b>Northwestern University</b> · Data Science Boot Camp TA</span><span class="dates">Jan 2019 – Dec 2020</span></div>
-      <ul><li>Taught JavaScript, Python, R, SQL, and ML to 30+ students.</li></ul>
-    </div>
-    <div class="job">
-      <div class="job-head"><span><b>AllThingsTA!</b> · Data Scientist <span class="stack">· Python, Go, SQL</span></span><span class="dates">Jul 2018 – Jul 2019</span></div>
-      <ul>
-        <li>Codified two profitable traders' discretionary strategies into an automated crypto trading algorithm; backtested it on OHLCV data aggregated from exchange APIs and tuned it with regression and decision-tree models.</li>
-        <li>Built Python (pandas, NumPy) and Go pipelines and a Telegram bot executing trades for over 100 members paying 0.2 BTC each.</li>
+        <li>Comprehensively taught Python (pandas, ML), Javascript (D3.js, React), and Tableau to a non-technical audience for four semesters.</li>
       </ul>
     </div>
 
     <h2>Projects</h2>
     <div class="job">
-      <div class="job-head"><span><b>TAcharts; personal apps</b> <span class="stack">· Python, React, Flask, TypeScript</span></span><span class="dates">2018 – 2023</span></div>
-      <ul><li>Published a PyPI technical-analysis library (150+ GitHub stars); built React and Flask portfolio tools and Python trading bots.</li></ul>
+      <div class="job-head"><span><b><a href="https://github.com/pegahcarter/TAcharts">TACharts</a></b></span><span class="dates">2018 – Present</span></div>
+      <ul>
+        <li>Optimized Python Pandas into NumPy vectorization with Matplotlib as a technical analysis PyPI package with 150 stars.</li>
+      </ul>
     </div>
 
     <h2>Education</h2>
     <div class="job">
-      <div class="job-head"><span><b>Indiana University</b> · B.S., Management</span><span class="dates">2013 – 2017</span></div>
+      <div class="job-head"><span><b>Indiana University</b> · Bachelors of Science : Non-profit Management</span><span class="dates">Aug 2013 – May 2017</span></div>
     </div>
+
+    <p class="closing">Congratulations, you made it to the end. Want to grab my attention? Contact me about your latest gardening (I love to garden!).</p>
   </article>
 </div>
