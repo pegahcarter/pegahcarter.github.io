@@ -51,13 +51,13 @@ Co-authored the v2 contracts of what became Optimism's largest trading platform.
 Read more →
 2018 – present · Open source
 
-#### TACharts
+#### TA-Indicators
 A technical-analysis package on PyPI with 150+ GitHub stars. Optimized Python Pandas into NumPy vectorization, with Matplotlib charts.
 - Python
 - NumPy
 - Pandas
 - Matplotlib
-View on GitHub → <https://github.com/pegahcarter/TAcharts>
+View on GitHub → <https://github.com/pegahcarter/ta-indicators>
 Commit history
 5,408 commits I authored across 104 repositories, 2017 to 2026. Each year links to the work behind it, and each repository to its code.
 2026 1,663 commits
@@ -95,16 +95,16 @@ Commit history
 - best-practicers/reviews <https://github.com/best-practicers/reviews> 79
 2020 787 commits
 
-#### TokenSets strategy, TAcharts and first audits
+#### TokenSets strategy, TA-Indicators and first audits
 - pegahcarter/token-sets <https://github.com/pegahcarter/token-sets> 174
 - pegahcarter/All-Things-TA <https://github.com/pegahcarter/All-Things-TA> 131
-- pegahcarter/TAcharts <https://github.com/pegahcarter/TAcharts> 107
+- pegahcarter/ta-indicators <https://github.com/pegahcarter/ta-indicators> 107
 2019 963 commits
 
-#### AllThingsTA! trading systems and the TAcharts library
+#### AllThingsTA! trading systems and the TA-Indicators library
 - pegahcarter/All-Things-TA <https://github.com/pegahcarter/All-Things-TA> 258
 - pegahcarter/rebalance <https://github.com/pegahcarter/rebalance> 95
-- pegahcarter/TAcharts <https://github.com/pegahcarter/TAcharts> 78
+- pegahcarter/ta-indicators <https://github.com/pegahcarter/ta-indicators> 78
 2018 441 commits
 
 #### Data science: Thinkful, Walgreens and Thresholds
@@ -422,7 +422,7 @@ Merged commits to projects I depend on, fixing tooling or upstreaming fixes foun
 
 ### Trading and data tools
 Before smart contracts I spent two years building quantitative trading and data tools in Python, Go and JavaScript.
-- TAcharts <https://github.com/pegahcarter/TAcharts> 2018 – present Technical-analysis library on PyPI with 150+ GitHub stars: Chaikin Money Flow, TD Sequential, Renko, Ichimoku, Bollinger Bands and more, vectorized with NumPy.
+- TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – present Technical-analysis library on PyPI with 150+ GitHub stars: Chaikin Money Flow, TD Sequential, Renko, Ichimoku, Bollinger Bands and more, vectorized with NumPy.
 - rebalance <https://github.com/pegahcarter/rebalance> 2019 Rebalance and backtest a crypto portfolio, with a React front end.
 - crypto_ohlcv <https://github.com/pegahcarter/crypto_ohlcv> 2020 Save historical crypto OHLCV data locally from exchange APIs.
 - FART set <https://github.com/pegahcarter/token-sets> 2020 A TokenSets strategy I built and managed: weekly ETH/cDAI rebalancing on 50/100/200-hour moving-average signals, with backtests showing about 60% lower volatility than holding ETH.
@@ -486,7 +486,7 @@ Northwestern University · Data Science Teaching Assistant Jan 2019 – Dec 2020
 - Comprehensively taught Python (pandas, ML), Javascript (D3.js, React), and Tableau to a non-technical audience for four semesters.
 
 ### Projects
-TACharts <https://github.com/pegahcarter/TAcharts> 2018 – Present
+TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – Present
 - Optimized Python Pandas into NumPy vectorization with Matplotlib as a technical analysis PyPI package with 150 stars.
 
 ### Education
