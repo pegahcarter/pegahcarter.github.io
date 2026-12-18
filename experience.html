@@ -62,10 +62,10 @@
         <p class="title">Founder · Solidity, TypeScript, Python, Bash</p>
         <p class="about">Crossecute is cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.</p>
         <ul>
-          <li>Orchestrated multi-agent workflows through every commit, PR and issue, governed by repo rules and layered AI code review.</li>
+          <li>Integrated three LLMs (Claude, Codex and Copilot) with model selection for tiered development, orchestrated through every commit, PR and issue and governed by repo rules and layered AI code review.</li>
           <li>Built a protocol that lets one central authority submit actions to other blockchain environments that cannot see it, using cryptographic proof of origin and replay protection, with automated execution and a trustless fallback.</li>
           <li>Built forge-attest, a GitHub Action that proves a script matches a commit, securing operations through cryptography. Turned it into an agent skill that converts plain-language requests into a deterministic, verifiable script.</li>
-          <li>Published multi-agent Claude Code plugins and an npm SDK with TypeScript and Foundry tooling.</li>
+          <li>Published agent skills built on least-privileged access, MCP calls and idempotent checks that minimize token consumption, and an npm SDK with TypeScript and Foundry tooling.</li>
           <li>Submitted private vulnerability reports for open-source repositories.</li>
         </ul>
         <a class="deep" href="work/crossecute.html">Crossecute deep dive →</a>
@@ -78,12 +78,13 @@
         <p class="title">Senior Software Engineer · Solidity, Rust, TypeScript, JavaScript, Bash</p>
         <p class="about">Frax Finance runs a family of DeFi products: the frxUSD stablecoin, frxETH liquid staking, Fraxlend, and Fraxtal, its own layer-2 chain.</p>
         <ul>
-          <li>Drove the secure integration of AI agents across an organization of a dozen engineers.</li>
-          <li>Defined the team's engineering standards (code review, scripted deploys, script-driven tests, upgrade safety) with versioned releases and pinned dependencies.</li>
-          <li>Led design of messaging infrastructure connecting independent networks (EVM chains, Solana, Aptos) to move $250M. One approval replaced per-system admin operations (O(n) to O(1)), cutting process time by over 99%, from one day to several minutes.</li>
+          <li>Introduced AI standards to the team and drove the secure integration of AI agents, protecting and maintaining sensitive codebases across an organization of a dozen engineers.</li>
+          <li>Codified engineering standards across the org for testing, deployments, Git and code review (scripted deploys, script-driven tests, upgrade safety), with versioned releases and pinned dependencies.</li>
+          <li>Led design and deployment of messaging infrastructure across two dozen networks (EVM, SVM, Aptos) to move $250M. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (O(n²) to O(n)). One approval replaced per-system admin operations (O(n) to O(1)), cutting process time by over 90%, from several hours to several minutes.</li>
           <li>Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.</li>
+          <li>Published TypeScript cronjobs to Argo (Kubernetes) that monitor on-chain contract state and alert the team when manual intervention is required.</li>
           <li>Used AWS Secrets Manager and monitoring and alerts for on-chain maintenance and services, and GCP KMS for transaction signing and deployments.</li>
-          <li>Lead engineer on FXB, a time-decay auction pricing protocol ($40M issued in 18 months). Core engineer on BAMM, an oracle-free lending protocol, working with Certora on harnesses.</li>
+          <li>Lead engineer on FXB, an on-chain RWA bond sold through gradual Dutch auctions with time-decay pricing ($40M issued in 12 months). Core engineer on BAMM, a novel oracle-free lending protocol with micro-liquidations, formally verified (Certora).</li>
           <li>Core engineer on FraxNet (payments, 20 networks) and Fraxtal (L2, 39K peak monthly active addresses). Ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy and Sourcify.</li>
         </ul>
         <a class="deep" href="work/frax.html">Frax deep dive with architecture diagrams →</a>
@@ -120,8 +121,10 @@
         <p class="title">Software Engineer II · Solidity</p>
         <p class="about">Velodrome is a decentralized exchange on Optimism where people who lock its VELO token vote on which trading pools receive new token rewards.</p>
         <ul>
+          <li>Initially hired as a consultant to solve a mission-critical issue that, if unfixed, would have bankrupted the company as costs exceeded revenue. After the fix, hired full time as a core team member.</li>
           <li>Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M+. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.</li>
           <li>Co-developed delegated-voting NFTs that bring vote aggregation into the protocol. Built unit, integration, E2E and fuzz suites.</li>
+          <li>Worked in a globally remote team on Jira, and coordinated shared cloud testing environments, modeling outcomes and infrastructure before production.</li>
         </ul>
         <a class="deep" href="work/velodrome.html">Velodrome deep dive →</a>
       </div>
@@ -133,6 +136,8 @@
         <p class="title">Founding Software Engineer · Solidity, TypeScript, JavaScript</p>
         <p class="about">meTokens is a protocol for personal tokens: anyone can issue a token for themselves, priced on a bonding curve and backed by collateral.</p>
         <ul>
+          <li>Took the company from ideation to production as the founding engineer: Solidity for the backend, TypeScript for the frontend and testing, and GraphQL for exposing data.</li>
+          <li>Trained several colleagues to distribute workload and improve features, and worked with the founder to align the organization to a customer-first ethos.</li>
           <li>Built a modular, upgradeable protocol from zero with the founder. Wrote the TypeScript test suites and deploy scripts and led code review.</li>
           <li>The protocol uses the EIP-2535 diamond pattern and Bancor-formula bonding curves, with a subgraph for indexing. 893 commits to the core contracts.</li>
         </ul>
@@ -159,7 +164,7 @@
         <h3>Northwestern University</h3>
         <p class="title">Data Science Boot Camp Teaching Assistant</p>
         <p class="about">Northwestern's data science boot camp, an intensive course in programming, statistics and machine learning.</p>
-        <ul><li>Taught JavaScript, Python, R, SQL and machine learning to 30+ students.</li></ul>
+        <ul><li>Taught Python (pandas, ML), JavaScript (D3.js, React), R, SQL and Tableau to 30+ non-technical students over four semesters.</li></ul>
       </div>
     </li>
     <li id="allthingsta">
