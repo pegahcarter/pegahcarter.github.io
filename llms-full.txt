@@ -454,7 +454,7 @@ Resume
 Full history
 
 ## Carter Carlson
-Senior Software Engineer | AI Engineer · pegahcarter@gmail.com · github.com/pegahcarter <https://github.com/pegahcarter> · pegahcarter.github.io <https://pegahcarter.github.io>
+Senior Software Engineer | AI Engineer · github.com/pegahcarter <https://github.com/pegahcarter>
 Nice to meet you. I’m Carter, a software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
 
 ### Professional Experience
