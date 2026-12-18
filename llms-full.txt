@@ -11,8 +11,7 @@ California
 
 ## Carter Carlson
 Senior Software Engineer · AI Engineer
-I build production systems where mistakes cost real money, and the agent workflows that help ship them safely. 7+ years of shipping code, moving and securing hundreds of millions of dollars.
-Nice to meet you. I’m Carter, a seasoned software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now a confident AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
+Nice to meet you. I’m Carter, a software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
 View resume Get in touch GitHub <https://github.com/pegahcarter>
 Impact
 $1B peak TVL on Aerodrome, built on the Velodrome v2 contracts I co-authored
@@ -452,18 +451,18 @@ URL: https://pegahcarter.github.io/resume.html
 Resume
 
 ## Resume
-The one-page version. Use the button to save it as a PDF; the page prints cleanly on its own.
 Full history
 
 ## Carter Carlson
 Senior Software Engineer | AI Engineer · pegahcarter@gmail.com · github.com/pegahcarter <https://github.com/pegahcarter> · pegahcarter.github.io <https://pegahcarter.github.io>
-Nice to meet you. I’m Carter, a seasoned software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now a confident AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
+Nice to meet you. I’m Carter, a software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
 
 ### Professional Experience
-AI-driven Development · Founder Dec 2025 – Present
-- Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development (think OpenRouter with additional validation and integrity enforcement).
+Crossecute · Founder Dec 2025 – Present
+- Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development (think OpenRouter with cross-validation).
 - Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.
-- Released an npm SDK and cryptographically verifiable protocol to integrate agents while placing trust on Github Action CI/CD.
+- Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.
+- Created a universal RBAC protocol for operations across independent networks enforced through ECDSA over secp256k1.
 Frax Finance · Senior Software Engineer Oct 2023 – Apr 2026
 - Introduced AI standards to the team and integrated best practices to protect and maintain sensitive codebases.
 - Codified development standards across the org regarding testing, deployments, Git, and more.
