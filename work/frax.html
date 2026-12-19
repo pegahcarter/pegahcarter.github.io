@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://pegahcarter.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Carter Carlson, Senior Software Engineer and AI Engineer">
+<meta property="og:image:alt" content="Carter Carlson, AI Engineer and Software Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23257de0'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
@@ -56,7 +56,7 @@
   <section>
     <div class="stats" style="--cols:4">
       <div class="stat"><b>$250M</b><span>moved across EVM chains, Solana and Aptos</span></div>
-      <div class="stat"><b>90%</b><span>less time per admin operation: several hours to several minutes</span></div>
+      <div class="stat"><b>90%</b><span>less overhead through cryptographically secure batching</span></div>
       <div class="stat"><b>$40M</b><span>FXB bonds issued in 12 months</span></div>
       <div class="stat"><b>$281M</b><span>peak TVL on Fraxtal</span></div>
     </div>
@@ -65,8 +65,8 @@
 
   <section>
     <h2>Cross-chain messaging</h2>
-    <p>I led design and deployment of the messaging infrastructure that connects Frax's tokens across two dozen independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. After deployment I upgraded the live system from a mesh to this hub-and-spoke, reducing its complexity from O(n²) to O(n). Its tokens include frxUSD, which peaked at a $140M market cap. One approval on the hub replaced a separate admin operation on each chain, so the work went from O(n) to O(1).</p>
-    <p>It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.</p>
+    <p>I led the deployment of the messaging infrastructure that connects Frax's tokens across two dozen independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. After deployment I upgraded the live system from a mesh to this hub-and-spoke, reducing its complexity from O(n²) to O(n). Its tokens include frxUSD, which peaked at a $140M market cap. Later I reduced overhead by over 90% through cryptographically secure batching: one approval on the hub replaced a separate admin operation on each chain, solving an assumed multichain coordination problem (O(n) to O(1)).</p>
+    <p>It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling. I was responsible for configuring hundreds of variables across those networks, where an incorrect parameter would irreversibly cost hundreds of millions of dollars, through a standardized deployment and operational process.</p>
     <details class="diagram">
       <summary>Frax cross-chain hub <span>· token flows across chains</span></summary>
       <div class="body">
@@ -121,7 +121,7 @@
 
   <section>
     <h2>Team</h2>
-    <p>I introduced AI standards to the team and drove the secure integration of AI agents and automated PR review across the dozen engineers, to protect and maintain sensitive codebases. I codified engineering standards across the org for testing, deployments, Git and code review (scripted deploys, script-driven tests, upgrade safety), with versioned releases and pinned dependencies. I also published TypeScript cronjobs to Argo (Kubernetes) that monitor on-chain contract state and alert the team when manual intervention is required.</p>
+    <p>I introduced AI standards to the team and drove the secure integration of AI agents and automated PR review across the dozen engineers, to protect and maintain sensitive codebases. I codified engineering standards across the org for testing, deployments, Git and code review (scripted deploys, script-driven tests, upgrade safety), with versioned releases and pinned dependencies. I also orchestrated Argo CD (Kubernetes) to monitor and modify state, managed environments through AWS and deployments through GCP, and enlisted formal verification harnesses to prove protocol security.</p>
   </section>
 </div>
 </main>

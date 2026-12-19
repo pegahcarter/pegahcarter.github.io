@@ -86,7 +86,7 @@ def seo_tags(rel: str, meta: dict) -> str:
         f'<meta property="og:image" content="{SITE}{OG_IMAGE}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="Carter Carlson, Senior Software Engineer and AI Engineer">',
+        '<meta property="og:image:alt" content="Carter Carlson, AI Engineer and Software Engineer">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if rel == "index.html":
@@ -95,7 +95,7 @@ def seo_tags(rel: str, meta: dict) -> str:
             "@type": "Person",
             "name": "Carter Carlson",
             "url": SITE,
-            "jobTitle": "Senior Software Engineer",
+            "jobTitle": "Software Engineer",
             "description": meta["description"],
             "sameAs": ["https://github.com/pegahcarter"],
         }
