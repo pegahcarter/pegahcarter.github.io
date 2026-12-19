@@ -454,35 +454,34 @@ Resume
 Full history
 
 ## Carter Carlson
-Senior Software Engineer | AI Engineer · github.com/pegahcarter <https://github.com/pegahcarter>
-Nice to meet you. I’m Carter, a software engineer with 7+ years of professional experience. I’m a programming polyglot who started in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
+AI Engineer | Software Engineer · github.com/pegahcarter <https://github.com/pegahcarter>
+Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
 
-### Professional Experience
-Crossecute · Founder Dec 2025 – Present
-- Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development (think OpenRouter with cross-validation).
+### Experience
+AI Driven Development · AI Engineer Nov 2025 – Present
+- Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.
 - Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.
 - Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.
-- Created a universal RBAC protocol for operations across independent networks enforced through ECDSA over secp256k1.
+- Created a RBAC protocol for operations across independent networks enforced through ECDSA and merkle trees.
 Frax Finance · Senior Software Engineer Oct 2023 – Apr 2026
 - Introduced AI standards to the team and integrated best practices to protect and maintain sensitive codebases.
 - Codified development standards across the org regarding testing, deployments, Git, and more.
-- Published cronjobs in Typescript to Argo (Kubernetes) to monitor on-chain contract state and alert the team when manual intervention was required.
+- Orchestrated Argo CD (Kubernetes) to monitor and modify state.
 - Managed environments through AWS and deployments through GCP.
-- Led the deployment across two dozen networks (EVM, SVM, Aptos) to facilitate $250M in crosschain transactions. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (reducing complexity O(N^2) => O(N)). Later reduced overhead by over 90% through batching data at the source, solving an assumed multichain coordination problem (O(N)=>O(1)).
-- Led FXBs, an on-chain RWA to capture $40M in a year through gradual dutch auctions.
-- Core engineer on BAMM, a novel oracle-free lending protocol with micro-liquidations, formally verified (Certora).
-- Shipped live upgrades to Fraxtal, a Layer 2 chain with 39k MAU.
+- Responsible for configuring hundreds of variables over two dozen independent networks where an incorrect parameter would irreversibly cost hundreds of millions of dollars, by development of a standardized deployment and operational process.
+- Enlisted formal verification harnesses to prove protocol security.
+- Identified and reduced an assumed coordination problem (O(N^2) to O(1)) through verified hub-and-spoke batches.
 Velodrome Finance · Software Engineer Sep 2022 – Sep 2023
 - Initially hired as a consultant to solve a mission-critical issue which, if unfixed, would bankrupt the company as cost exceeded revenue; post-fix, was hired full time as a core team member.
 - Utilized Jira in a globally remote team.
-- Directly responsible for the upgrade of a protocol with 24k DAU, securely migrating $100M, through Solidity development.
-- Coordinated shared cloud testing environments, modeling outcomes and infrastructure pre-production.
-meTokens · Founding Software Engineer Feb 2021 – Sep 2022
-- Succeeded in getting the company 0-to-1 from ideation to production as the founding engineer, leveraging Solidity for the backend, Typescript for the frontend/testing, and GraphQL for exposing data.
-- Subsequently trained several colleagues to distribute workload and improve features.
-- Worked directly with the founder in aligning the organization to a customer-first ethos.
+- Responsible for the development and upgrade of a protocol with 24k DAU and securely migrated $100M.
+- Coordinated shared cloud testing environments, modeling outcomes and infrastructure.
+MeTokens · Founding Software Engineer Feb 2021 – Sep 2022
+- Succeeded in getting the company 0-to-1 from ideation to production as the founding engineer, building an algorithmic pricing mechanism based on area under the curve. Solidity for backend, Typescript for frontend/testing, GraphQL for exposing data.
 Northwestern University · Data Science Teaching Assistant Jan 2019 – Dec 2020
-- Comprehensively taught Python (pandas, ML), Javascript (D3.js, React), and Tableau to a non-technical audience for four semesters.
+- Comprehensively taught Python (pandas, ML), Javascript (D3.js, React), and Tableau for four semesters.
+AllThingsTA · Quantitative Trader Jul 2018 – Jul 2019
+- Reverse-engineered trading strategies in Python with linear regression and decision tree models to 100+ paying members.
 
 ### Projects
 TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – Present
