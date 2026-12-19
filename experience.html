@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experience · Carter Carlson</title>
-<meta name="description" content="Full work history of Carter Carlson, from data analysis in 2018 to founding Crossecute in 2026.">
+<meta name="description" content="Full work history of Carter Carlson, from data analysis in 2018 to AI-driven development today.">
 <meta property="og:title" content="Experience · Carter Carlson">
-<meta property="og:description" content="Full work history of Carter Carlson, from data analysis in 2018 to founding Crossecute in 2026.">
+<meta property="og:description" content="Full work history of Carter Carlson, from data analysis in 2018 to AI-driven development today.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://pegahcarter.github.io/experience.html">
 <meta property="og:url" content="https://pegahcarter.github.io/experience.html">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://pegahcarter.github.io/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Carter Carlson, Senior Software Engineer and AI Engineer">
+<meta property="og:image:alt" content="Carter Carlson, AI Engineer and Software Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23257de0'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
@@ -56,16 +56,17 @@
   <p class="era">Software engineering</p>
   <ol class="timeline">
     <li id="crossecute">
-      <div class="when">Apr 2026 – Present</div>
+      <div class="when">Nov 2025 – Present</div>
       <div>
-        <h3>Crossecute</h3>
-        <p class="title">Founder · Solidity, TypeScript, Python, Bash</p>
-        <p class="about">Crossecute is cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.</p>
+        <h3>AI Driven Development</h3>
+        <p class="title">AI Engineer · Solidity, TypeScript, Python, Bash</p>
+        <p class="about">The work behind Crossecute, cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.</p>
         <ul>
-          <li>Integrated three LLMs (Claude, Codex and Copilot) with model selection for tiered development, orchestrated through every commit, PR and issue and governed by repo rules and layered AI code review.</li>
-          <li>Built a protocol that lets one central authority submit actions to other blockchain environments that cannot see it, using cryptographic proof of origin and replay protection, with automated execution and a trustless fallback.</li>
+          <li>Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.</li>
+          <li>Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.</li>
+          <li>Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.</li>
+          <li>Created a RBAC protocol for operations across independent networks enforced through ECDSA and merkle trees.</li>
           <li>Built forge-attest, a GitHub Action that proves a script matches a commit, securing operations through cryptography. Turned it into an agent skill that converts plain-language requests into a deterministic, verifiable script.</li>
-          <li>Published agent skills built on least-privileged access, MCP calls and idempotent checks that minimize token consumption, and an npm SDK with TypeScript and Foundry tooling.</li>
           <li>Submitted private vulnerability reports for open-source repositories.</li>
         </ul>
         <a class="deep" href="work/crossecute.html">Crossecute deep dive →</a>
@@ -80,10 +81,12 @@
         <ul>
           <li>Introduced AI standards to the team and drove the secure integration of AI agents, protecting and maintaining sensitive codebases across an organization of a dozen engineers.</li>
           <li>Codified engineering standards across the org for testing, deployments, Git and code review (scripted deploys, script-driven tests, upgrade safety), with versioned releases and pinned dependencies.</li>
-          <li>Led design and deployment of messaging infrastructure across two dozen networks (EVM, SVM, Aptos) to move $250M. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (O(n²) to O(n)). One approval replaced per-system admin operations (O(n) to O(1)), cutting process time by over 90%, from several hours to several minutes.</li>
+          <li>Led the deployment of messaging infrastructure across two dozen networks (EVM, SVM, Aptos) to facilitate $250M in crosschain transactions. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (O(N²) to O(N)). Later reduced overhead by over 90% through cryptographically secure batching, solving an assumed multichain coordination problem (O(N) to O(1)).</li>
+          <li>Responsible for configuring hundreds of variables over two dozen independent networks, where an incorrect parameter would irreversibly cost hundreds of millions of dollars, by developing a standardized deployment and operational process.</li>
+          <li>Enlisted formal verification harnesses to prove protocol security.</li>
           <li>Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.</li>
-          <li>Published TypeScript cronjobs to Argo (Kubernetes) that monitor on-chain contract state and alert the team when manual intervention is required.</li>
-          <li>Used AWS Secrets Manager and monitoring and alerts for on-chain maintenance and services, and GCP KMS for transaction signing and deployments.</li>
+          <li>Orchestrated Argo CD (Kubernetes) to monitor and modify state.</li>
+          <li>Managed environments through AWS and deployments through GCP.</li>
           <li>Lead engineer on FXB, an on-chain RWA bond sold through gradual Dutch auctions with time-decay pricing ($40M issued in 12 months). Core engineer on BAMM, a novel oracle-free lending protocol with micro-liquidations, formally verified (Certora).</li>
           <li>Core engineer on FraxNet (payments, 20 networks) and Fraxtal (L2, 39K peak monthly active addresses). Ran live upgrades and added Fraxtal support upstream to Foundry, viem, alloy and Sourcify.</li>
         </ul>
@@ -118,11 +121,11 @@
       <div class="when">Sep 2022 – Sep 2023</div>
       <div>
         <h3>Velodrome</h3>
-        <p class="title">Software Engineer II · Solidity</p>
+        <p class="title">Software Engineer · Solidity</p>
         <p class="about">Velodrome is a decentralized exchange on Optimism where people who lock its VELO token vote on which trading pools receive new token rewards.</p>
         <ul>
           <li>Initially hired as a consultant to solve a mission-critical issue that, if unfixed, would have bankrupted the company as costs exceeded revenue. After the fix, hired full time as a core team member.</li>
-          <li>Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M+. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.</li>
+          <li>Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and securely migrated $100M. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.</li>
           <li>Co-developed delegated-voting NFTs that bring vote aggregation into the protocol. Built unit, integration, E2E and fuzz suites.</li>
           <li>Worked in a globally remote team on Jira, and coordinated shared cloud testing environments, modeling outcomes and infrastructure before production.</li>
         </ul>
@@ -132,11 +135,11 @@
     <li id="metokens">
       <div class="when">Feb 2021 – Sep 2022</div>
       <div>
-        <h3>meTokens</h3>
+        <h3>MeTokens</h3>
         <p class="title">Founding Software Engineer · Solidity, TypeScript, JavaScript</p>
-        <p class="about">meTokens is a protocol for personal tokens: anyone can issue a token for themselves, priced on a bonding curve and backed by collateral.</p>
+        <p class="about">MeTokens is a protocol for personal tokens: anyone can issue a token for themselves, priced on a bonding curve and backed by collateral.</p>
         <ul>
-          <li>Took the company from ideation to production as the founding engineer: Solidity for the backend, TypeScript for the frontend and testing, and GraphQL for exposing data.</li>
+          <li>Took the company from ideation to production as the founding engineer, building an algorithmic pricing mechanism based on area under the curve. Solidity for the backend, TypeScript for the frontend and testing, and GraphQL for exposing data.</li>
           <li>Trained several colleagues to distribute workload and improve features, and worked with the founder to align the organization to a customer-first ethos.</li>
           <li>Built a modular, upgradeable protocol from zero with the founder. Wrote the TypeScript test suites and deploy scripts and led code review.</li>
           <li>The protocol uses the EIP-2535 diamond pattern and Bancor-formula bonding curves, with a subgraph for indexing. 893 commits to the core contracts.</li>
@@ -162,19 +165,19 @@
       <div class="when">Jan 2019 – Dec 2020</div>
       <div>
         <h3>Northwestern University</h3>
-        <p class="title">Data Science Boot Camp Teaching Assistant</p>
+        <p class="title">Data Science Teaching Assistant</p>
         <p class="about">Northwestern's data science boot camp, an intensive course in programming, statistics and machine learning.</p>
-        <ul><li>Taught Python (pandas, ML), JavaScript (D3.js, React), R, SQL and Tableau to 30+ non-technical students over four semesters.</li></ul>
+        <ul><li>Comprehensively taught Python (pandas, ML), JavaScript (D3.js, React) and Tableau for four semesters.</li></ul>
       </div>
     </li>
     <li id="allthingsta">
       <div class="when">Jul 2018 – Jul 2019</div>
       <div>
-        <h3>AllThingsTA!</h3>
-        <p class="title">Data Scientist · Python, Go, SQL</p>
-        <p class="about">AllThingsTA! was a paid Telegram channel for crypto trading, which shared signals and ran automated trades for its members.</p>
+        <h3>AllThingsTA</h3>
+        <p class="title">Quantitative Trader · Python, Go, SQL</p>
+        <p class="about">AllThingsTA was a paid Telegram channel for crypto trading, which shared signals and ran automated trades for its members.</p>
         <ul>
-          <li>Codified two profitable traders' discretionary strategies into an automated crypto trading algorithm. Backtested it on OHLCV data aggregated from exchange APIs and tuned it with regression and decision-tree models.</li>
+          <li>Reverse-engineered trading strategies in Python with linear regression and decision tree models for 100+ paying members, backtesting them on OHLCV data aggregated from exchange APIs.</li>
           <li>Built Python (pandas, NumPy) and Go pipelines and a Telegram bot executing trades for over 100 members paying 0.2 BTC each.</li>
         </ul>
       </div>
@@ -220,8 +223,8 @@
       <div><h3>Udacity</h3><p class="title">Full Stack Web Developer and Data Analysis: multi-user web apps with Flask and SQLAlchemy</p></div>
     </li>
     <li>
-      <div class="when">2013 – 2017</div>
-      <div><h3>Indiana University</h3><p class="title">B.S., Management</p></div>
+      <div class="when">Aug 2013 – May 2017</div>
+      <div><h3>Indiana University</h3><p class="title">B.S., Non-profit Management</p></div>
     </li>
   </ol>
 </div>
