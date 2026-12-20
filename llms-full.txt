@@ -140,9 +140,9 @@ From automating spreadsheets at Walgreens to leading cross-chain infrastructure 
 Software engineering
 Nov 2025 – Present
 
-#### AI Driven Development
+#### Crossecute
 AI Engineer · Solidity, TypeScript, Python, Bash
-The work behind Crossecute, cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.
+Crossecute is cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.
 - Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.
 - Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.
 - Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.
@@ -259,7 +259,7 @@ URL: https://pegahcarter.github.io/work/crossecute.html
 Experience / Crossecute
 
 ## Crossecute
-AI Engineer at AI Driven Development, November 2025 to present. Approve on one chain, execute on many: cross-chain governance for Safes, wallets and DAOs, built by one engineer and a disciplined team of agents.
+AI Engineer at Crossecute, November 2025 to present. Approve on one chain, execute on many: cross-chain governance for Safes, wallets and DAOs, built by one engineer and a disciplined team of agents.
 github.com/crossecute <https://github.com/crossecute> @crossecute/protocol on npm <https://www.npmjs.com/package/@crossecute/protocol> @crossecute/sdk on npm <https://www.npmjs.com/package/@crossecute/sdk>
 1,663 commits across Crossecute repositories in 2026
 2 npm packages
@@ -461,7 +461,7 @@ AI Engineer | Software Engineer · github.com/pegahcarter <https://github.com/pe
 Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
 
 ### Experience
-AI Driven Development · AI Engineer Nov 2025 – Present
+Crossecute · AI Engineer Nov 2025 – Present
 - Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.
 - Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.
 - Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.
