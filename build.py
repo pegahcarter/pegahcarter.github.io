@@ -2,13 +2,16 @@
 """Render src/pages/**/*.html through src/layout.html into the repo root.
 
 Each page starts with a header comment of `key: value` lines (title,
-description, nav). Output paths mirror src/pages, and asset links get a
+description, nav). Pages under src/pages/articles/ also need `date` (YYYY-MM-DD) and
+`summary`; they are wrapped in the article layout and listed newest first on
+articles/index.html. Output paths mirror src/pages, and asset links get a
 relative prefix so the site works from file:// and from GitHub Pages.
 It also writes llms.txt (page index) and llms-full.txt (page text) for AI
 assistants, sitemap.xml and robots.txt, the per-page canonical and link-preview
 tags, and the "ask your AI" links, all from the same sources.
 Run: python3 build.py
 """
+from datetime import date
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -19,12 +22,18 @@ import re
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src" / "pages"
 LAYOUT = (ROOT / "src" / "layout.html").read_text()
-NAV_KEYS = ("home", "experience", "projects", "resume", "contact")
+NAV_KEYS = ("home", "experience", "projects", "articles", "resume", "contact")
 HEADER = re.compile(r"\A<!--(.*?)-->\s*", re.S)
 SITE = "https://pegahcarter.github.io/"
-# Order for llms.txt; pages missing here are appended alphabetically.
+ARTICLES_DIR = "articles/"
+ARTICLES_INDEX = ARTICLES_DIR + "index.html"
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December")
+# Order for llms.txt; pages missing here are appended alphabetically. Articles follow
+# their index, newest first (see llms_files).
 LLMS_ORDER = ("index.html", "experience.html", "work/crossecute.html", "work/frax.html",
-              "work/velodrome.html", "projects.html", "resume.html", "contact.html")
+              "work/velodrome.html", "projects.html", ARTICLES_INDEX, "resume.html",
+              "contact.html")
 LLMS_SKIP_TEXT = {"contact.html"}
 # Served by GitHub Pages for any missing path, at any depth: absolute links, kept out of
 # the sitemap and llms files, and marked noindex.
@@ -45,6 +54,58 @@ ASK_TARGETS = (
 )
 
 
+def is_article(page: Path) -> bool:
+    rel = page.relative_to(SRC).as_posix()
+    return rel.startswith(ARTICLES_DIR) and rel != ARTICLES_INDEX
+
+
+def long_date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
+
+
+def articles() -> list[tuple[Path, dict]]:
+    """Article sources with their headers, newest first (ties by path)."""
+    found = [(p, parse(p)[0]) for p in SRC.joinpath("articles").glob("*.html")
+             if is_article(p)]
+    found.sort(key=lambda pm: pm[0].as_posix())
+    return sorted(found, key=lambda pm: pm[1]["date"], reverse=True)
+
+
+def article_cards() -> str:
+    items = articles()
+    if not items:
+        return '<p class="muted">Nothing here yet. Articles will appear on this page.</p>'
+    cards = "".join(
+        f'\n    <a class="card" href="{p.name}">'
+        f'<span class="meta"><time datetime="{m["date"]}">{long_date(m["date"])}</time></span>'
+        f'<h3>{escape(heading(m))}</h3><p>{escape(m["summary"])}</p>'
+        '<span class="more">Read article →</span></a>'
+        for p, m in items)
+    return f'<div class="grid article-list">{cards}\n  </div>'
+
+
+def heading(meta: dict) -> str:
+    return meta["title"].removesuffix(" · Carter Carlson")
+
+
+def page_content(page: Path) -> tuple[dict, str]:
+    """Header and final content: articles get the article layout, the articles index
+    gets its list."""
+    meta, content = parse(page)
+    if is_article(page):
+        content = (
+            '<div class="wrap">\n  <article class="article">\n'
+            f'    <p class="eyebrow"><a href="{{{{root}}}}{ARTICLES_INDEX}">Articles</a></p>\n'
+            f'    <h1>{escape(heading(meta))}</h1>\n'
+            f'    <p class="article-date"><time datetime="{meta["date"]}">{long_date(meta["date"])}</time></p>\n'
+            f'{content}\n  </article>\n'
+            f'  <p class="article-back"><a href="{{{{root}}}}{ARTICLES_INDEX}">← All articles</a></p>\n</div>')
+    elif page.relative_to(SRC).as_posix() == ARTICLES_INDEX:
+        content = content.replace("{{article_list}}", article_cards())
+    return meta, content
+
+
 def parse(page: Path) -> tuple[dict, str]:
     text = page.read_text()
     m = HEADER.match(text)
@@ -57,6 +118,14 @@ def parse(page: Path) -> tuple[dict, str]:
     for key in ("title", "description"):
         if key not in meta:
             raise SystemExit(f"{page}: header needs '{key}'")
+    if is_article(page):
+        for key in ("date", "summary"):
+            if key not in meta:
+                raise SystemExit(f"{page}: article header needs '{key}'")
+        try:
+            date.fromisoformat(meta["date"])
+        except ValueError:
+            raise SystemExit(f"{page}: date '{meta['date']}' is not YYYY-MM-DD")
     return meta, text[m.end():].rstrip()
 
 
@@ -72,7 +141,9 @@ def ask_links() -> str:
 
 
 def page_url(rel: str) -> str:
-    return SITE + ("" if rel == "index.html" else rel)
+    if rel == "index.html":
+        return SITE
+    return SITE + (ARTICLES_DIR if rel == ARTICLES_INDEX else rel)
 
 
 def seo_tags(rel: str, meta: dict) -> str:
@@ -89,6 +160,8 @@ def seo_tags(rel: str, meta: dict) -> str:
         '<meta property="og:image:alt" content="Carter Carlson, AI Engineer and Software Engineer">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
+    if is_article(SRC / rel):
+        tags.append(f'<meta property="article:published_time" content="{meta["date"]}">')
     if rel == "index.html":
         person = {
             "@context": "https://schema.org",
@@ -106,7 +179,7 @@ def seo_tags(rel: str, meta: dict) -> str:
 
 
 def render(page: Path) -> str:
-    meta, content = parse(page)
+    meta, content = page_content(page)
     rel = page.relative_to(SRC).as_posix()
     depth = len(page.relative_to(SRC).parts) - 1
     # content goes in first so its own {{root}} links are filled by the later pass.
@@ -206,7 +279,12 @@ class TextExtractor(HTMLParser):
 
 
 def llms_files(pages: list[Path]) -> tuple[str, str]:
-    rank = {name: i for i, name in enumerate(LLMS_ORDER)}
+    order = []
+    for name in LLMS_ORDER:
+        order.append(name)
+        if name == ARTICLES_INDEX:
+            order += [p.relative_to(SRC).as_posix() for p, _ in articles()]
+    rank = {name: i for i, name in enumerate(order)}
     pages = sorted((p for p in pages if p.relative_to(SRC).as_posix() != NOT_FOUND),
                    key=lambda p: (rank.get(p.relative_to(SRC).as_posix(), len(rank)), p.as_posix()))
     home, _ = parse(SRC / "index.html")
@@ -216,14 +294,15 @@ def llms_files(pages: list[Path]) -> tuple[str, str]:
             f"Source: {SITE} (generated from the site's pages; the pages are canonical)."]
     for page in pages:
         rel = page.relative_to(SRC).as_posix()
-        meta, content = parse(page)
+        meta, content = page_content(page)
         url = page_url(rel)
         index.append(f"- [{meta['title']}]({url}): {meta['description']}")
         if rel in LLMS_SKIP_TEXT:
             continue
         ex = TextExtractor()
         ex.feed(content.replace("{{root}}", ""))
-        full += ["", "---", "", f"# {meta['title']}", f"URL: {url}", "", ex.text()]
+        when = [f"Published: {meta['date']}"] if "date" in meta else []
+        full += ["", "---", "", f"# {meta['title']}", f"URL: {url}", *when, "", ex.text()]
     return "\n".join(index) + "\n", "\n".join(full) + "\n"
 
 

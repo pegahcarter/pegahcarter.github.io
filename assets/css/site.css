@@ -398,3 +398,20 @@ details.diagram figure.tall { max-width: 520px; margin-left: auto; margin-right:
   .resume .stack { font-size: 8.5pt; }
   a { color: #000; text-decoration: none; }
 }
+
+/* Articles: single readable column, list of cards on the index. */
+.article-list { grid-template-columns: 1fr; }
+.article { max-width: 42rem; padding: 56px 0 8px; }
+.article h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.article h2 { margin-top: 1.8em; }
+.article h3 { margin-top: 1.4em; }
+.article-date { font-family: var(--mono); font-size: .8rem; color: var(--text-3); margin-bottom: 2em; }
+.article ol { padding-left: 1.4em; margin: 0 0 1em; }
+.article pre {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; overflow-x: auto; margin: 0 0 1.2em; line-height: 1.5;
+}
+.article pre code { font-size: .85rem; }
+.article :not(pre) > code { background: var(--surface-2); border-radius: 4px; padding: 1px 5px; }
+.article blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 3px solid var(--border); color: var(--text-2); }
+.article-back { max-width: 42rem; margin-top: 32px; }
