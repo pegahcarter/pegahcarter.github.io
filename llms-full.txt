@@ -448,6 +448,17 @@ Before smart contracts I spent two years building quantitative trading and data 
 
 ---
 
+# Articles · Carter Carlson
+URL: https://pegahcarter.github.io/articles/
+
+Articles
+
+## Notes from the work
+Write-ups of problems I ran into and how I fixed them, newest first.
+Nothing here yet. Articles will appear on this page.
+
+---
+
 # Resume · Carter Carlson
 URL: https://pegahcarter.github.io/resume.html
 
