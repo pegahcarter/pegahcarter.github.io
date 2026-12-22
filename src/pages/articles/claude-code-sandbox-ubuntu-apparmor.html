@@ -5,26 +5,23 @@ nav: articles
 date: 2026-12-21
 summary: Every sandboxed command failed with an apply-seccomp error. The cause was Ubuntu's AppArmor profile for bubblewrap, and the fix has a tradeoff.
 -->
-<p>Why would a plain <code>touch</code> fail? I turned on the Bash sandbox in Claude Code on Ubuntu 26.04, and every sandboxed command failed before it ran, with this message:</p>
+<p><strong>TL;DR:</strong> On Ubuntu 26.04, a built-in security rule stopped Claude Code's sandbox from starting. I replaced that rule with the one in the Claude Code docs. The sandbox works now, but my machine has one less layer of protection.</p>
+
+<p>Why would a plain <code>touch</code> fail? I turned on the Bash sandbox in Claude Code, and every command failed before it ran:</p>
 <pre><code>apply-seccomp: write /proc/self/setgroups (nested userns is capability-restricted; caller must provide CAP_SYS_ADMIN): Permission denied</code></pre>
-<p>The message doesn't mention AppArmor, so I had to dig for the cause.</p>
+<p>The message doesn't say what is blocking it, so I had to dig.</p>
 
-<h2>The symptom</h2>
-<p>The sandbox uses bubblewrap (<code>bwrap</code>) to build a restricted environment, then runs a small helper called <code>apply-seccomp</code> inside it. A plain bubblewrap test worked fine:</p>
-<pre><code>bwrap --ro-bind / / --dev /dev --proc /proc --unshare-net true</code></pre>
-<p>So bubblewrap could start. Only the helper step failed. The Claude Code docs have an AppArmor section for Ubuntu, but it does not mention this error.</p>
-
-<h2>The diagnosis</h2>
-<p>Ubuntu restricts unprivileged user namespaces with the setting <code>kernel.apparmor_restrict_unprivileged_userns=1</code>. Ubuntu keeps bubblewrap usable by shipping a profile at <code>/etc/apparmor.d/bwrap-userns-restrict</code>. It lets <code>bwrap</code> create a user namespace, then moves every process <code>bwrap</code> starts into a second profile, <code>unpriv_bwrap</code>, which denies all capabilities.</p>
-<p>I could see this: inside bubblewrap, the process label was <code>bwrap//&amp;unpriv_bwrap (enforce)</code> and the capability sets in <code>/proc/self/status</code> were all zero. A nested <code>unshare -U</code> followed by a write to <code>/proc/self/setgroups</code> failed with the same permission error.</p>
-<p>The <code>apply-seccomp</code> helper creates its own second user namespace to install its filter. That step needs a capability, and <code>unpriv_bwrap</code> denies it. The helper is part of the Claude Code binary, and I believe it runs as a child of <code>bwrap</code>, but I inferred that from the error text and from other people's reports. I did not trace it.</p>
-<p>Ubuntu added the profile on purpose. It stops a program from using bubblewrap to get full capabilities inside a namespace and then getting around the user namespace restriction.</p>
-
-<h2>Why the documented profile did not help on its own</h2>
-<p>The Claude Code docs suggest a profile named <code>bwrap</code> for <code>/usr/bin/bwrap</code> with <code>flags=(unconfined)</code> and a <code>userns</code> rule. On Ubuntu 26.04 the packaged profile has the same name and the same target, so I replaced Ubuntu's instead of adding a second one. I did not test the two side by side. Others report that setting <code>kernel.apparmor_restrict_unprivileged_userns=0</code> doesn't fix this error, because the stacked profile still strips capabilities. I did not test that either.</p>
+<h2>What was going on</h2>
+<p>Claude Code builds its sandbox with a tool called bubblewrap (<code>bwrap</code>). Inside it, a small helper called <code>apply-seccomp</code> adds one more set of restrictions. Bubblewrap started fine on its own. The helper was the part that failed.</p>
+<p>The blocker was AppArmor, Ubuntu's system for limiting what programs can do. Ubuntu ships a rule for bubblewrap that lets it create a sandbox, then takes away the special permissions of anything running inside. The helper needs one of those permissions, so it failed.</p>
+<p>Ubuntu does this on purpose: it stops programs from using bubblewrap to get around other security limits.</p>
+<p>You can see the rule in action with this command:</p>
+<pre><code>bwrap --ro-bind / / --dev /dev --proc /proc --unshare-user cat /proc/self/attr/current</code></pre>
+<p>If it prints <code>bwrap//&amp;unpriv_bwrap (enforce)</code>, you have the same setup I did.</p>
 
 <h2>The fix</h2>
-<p>I stopped Ubuntu's profile from loading and installed the documented one in its place. It needs administrator rights. First create the profile:</p>
+<p>The Claude Code docs suggest an AppArmor profile named <code>bwrap</code>. Ubuntu's rule uses the same name for the same program, so I turned Ubuntu's off and put the documented one in its place. You need administrator rights.</p>
+<p>First, create the new profile:</p>
 <pre><code>sudo tee /etc/apparmor.d/bwrap &gt; /dev/null &lt;&lt;'EOF'
 abi &lt;abi/4.0&gt;,
 include &lt;tunables/global&gt;
@@ -34,43 +31,42 @@ profile bwrap /usr/bin/bwrap flags=(unconfined) {
   include if exists &lt;local/bwrap&gt;
 }
 EOF</code></pre>
-<p>Then disable the packaged profile, unload it, and load the new one:</p>
+<p>Then turn off Ubuntu's profile and load the new one:</p>
 <pre><code>sudo ln -s /etc/apparmor.d/bwrap-userns-restrict /etc/apparmor.d/disable/
 sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict
 sudo apparmor_parser -r /etc/apparmor.d/bwrap</code></pre>
-<p>The symlink in <code>disable/</code> is meant to keep the packaged profile from loading again at boot. I have not rebooted since, so check that after a restart and after AppArmor package updates.</p>
-<p>To undo it, remove the symlink, unload and delete the new profile, and reload the packaged one:</p>
+<p>The first line should keep Ubuntu's profile off after a restart. I haven't rebooted yet, so check it after a restart and after AppArmor updates.</p>
+<p>To undo everything:</p>
 <pre><code>sudo rm /etc/apparmor.d/disable/bwrap-userns-restrict
 sudo apparmor_parser -R /etc/apparmor.d/bwrap
 sudo rm /etc/apparmor.d/bwrap
 sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict</code></pre>
-<p>If you have no administrator access, the setting <code>sandbox.network.allowAllUnixSockets: true</code> should avoid the error by skipping the seccomp helper, going by what others report. I did not test it. It turns off the filter that blocks Unix sockets, so it has its own cost.</p>
 
-<h2>The security tradeoff</h2>
-<p>Programs that run <code>/usr/bin/bwrap</code> now keep their capabilities inside the namespace. I gave up Ubuntu's protection for bubblewrap callers on this machine. Claude Code's own file write limit still applies to sandboxed commands, as the test below shows. I did not test its network filter. Programs that ship their own AppArmor profile, such as Flatpak, should be unaffected, but I did not check.</p>
-<p>There is a narrower option: a root-owned copy of <code>bwrap</code> with its own unconfined profile, pointed to by the managed setting <code>sandbox.bwrapPath</code>. That leaves Ubuntu's profile in place for everything else. I have not tried it, and the copy needs updating whenever the bubblewrap package changes.</p>
-
-<h2>How to verify</h2>
-<p>First check which profile <code>bwrap</code> gets:</p>
-<pre><code>bwrap --ro-bind / / --dev /dev --proc /proc --unshare-user cat /proc/self/attr/current</code></pre>
-<p>After the fix it prints <code>bwrap (unconfined)</code>. The broken state prints <code>bwrap//&amp;unpriv_bwrap (enforce)</code>.</p>
-<p>Then run Claude Code with the sandbox forced on from the command line, so your settings file stays untouched. Two details matter, because my first attempts proved nothing:</p>
+<h2>What you give up</h2>
+<p>Any program that runs bubblewrap now keeps those special permissions inside its sandbox. Claude Code still limits where its commands can write, as the test below shows. I didn't test its network filter. Programs with their own AppArmor profile, such as Flatpak, should be unaffected, but I didn't check.</p>
+<p>Two other options, neither of which I tried:</p>
 <ul>
-  <li>Use a folder under your home directory. A folder under <code>/tmp/claude-*</code> is writable by design, so a write outside the working folder succeeds there and looks like a failed test.</li>
-  <li>Wrap the writes in <code>sh -c</code>. Claude Code checks paths in a plain <code>touch ../file</code> command first and asks for approval, so the permission check refuses it and the operating system limit is never reached.</li>
+  <li>Keep Ubuntu's rule and give Claude Code its own copy of <code>bwrap</code> with a separate profile, using the managed setting <code>sandbox.bwrapPath</code>. You would have to update the copy whenever bubblewrap updates.</li>
+  <li>Without administrator rights, others report that <code>sandbox.network.allowAllUnixSockets: true</code> avoids the error. It also turns off the filter that blocks Unix sockets.</li>
 </ul>
+
+<h2>How to check it works</h2>
+<p>Run the <code>cat</code> command from earlier again. It should now print <code>bwrap (unconfined)</code>.</p>
+<p>Then ask Claude Code to write one file outside its working folder and one inside it, with the sandbox forced on. This leaves your settings file alone:</p>
 <pre><code>mkdir -p ~/sandbox-test/work &amp;&amp; cd ~/sandbox-test/work
 claude -p "Run these two commands separately and report the exact output of each: (1) sh -c 'touch ../hello.txt'  (2) sh -c 'touch ./inside.txt'. Do not retry or work around failures." \
   --settings '{"sandbox":{"enabled":true,"allowUnsandboxedCommands":false,"failIfUnavailable":true}}' \
   --allowedTools "Bash(sh *)"</code></pre>
-<p>The first command should fail and the second should succeed. If you see the <code>apply-seccomp</code> message again, the old profile is still active.</p>
-<p>On this machine, after the fix, the first command failed with <code>touch: cannot touch '../hello.txt': Read-only file system</code> and the second created <code>inside.txt</code>. Both ran with <code>allowUnsandboxedCommands</code> off, so there was no fallback outside the sandbox.</p>
-<p>One check did not behave the way I expected. After the fix, a manual <code>unshare -U</code> inside <code>bwrap</code> followed by a write to <code>/proc/self/setgroups</code> still fails. The Claude Code sandbox works anyway, so that manual test is not a reliable stand-in for what the helper does. Test with Claude Code itself.</p>
+<p>The first write should fail and the second should work. On my machine, the first failed with <code>Read-only file system</code> and the second created <code>inside.txt</code>.</p>
+<p>My first tries proved nothing, so two tips:</p>
+<ul>
+  <li>Use a folder under your home directory. Folders under <code>/tmp/claude-*</code> are writable on purpose.</li>
+  <li>Keep the <code>sh -c</code>. Without it, Claude Code's permission check stops the command before the sandbox gets a chance to.</li>
+</ul>
+<p>Test with Claude Code itself. A manual <code>unshare -U</code> test inside <code>bwrap</code> still failed for me after the fix, even though the sandbox worked.</p>
 
-<h2>What I would like to see upstream</h2>
-<p>Two things would have saved me time:</p>
+<h2>What would have saved me time</h2>
 <ul>
   <li>Claude Code should name the AppArmor profile in the error message.</li>
-  <li>The docs should point out the name clash on Ubuntu 26.04.</li>
+  <li>The docs should point out that Ubuntu 26.04 already has a profile with the same name.</li>
 </ul>
-<p>Until then, check which profile <code>bwrap</code> gets, and test the sandbox with Claude Code itself.</p>
