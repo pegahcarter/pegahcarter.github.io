@@ -11,7 +11,7 @@ California
 
 ## Carter Carlson
 AI Engineer · Software Engineer
-Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, moved to Python, then TypeScript and Solidity, and now tie it together with Bash scripts. I develop with AI: I've used it to build a universal data messaging protocol and agent skills, and I introduced secure AI at an engineering-heavy startup. Read on!
+Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, moved to Python, then TypeScript and Solidity, and finally tie it together with Bash scripts. Now, I'm AI-focused: I've used it to build a universal data messaging protocol, SDK, and agent skills, and I introduced secure AI at an engineering-heavy startup. Read on!
 View resume Get in touch GitHub <https://github.com/pegahcarter>
 Impact
 $1B peak TVL on Aerodrome, built on the Velodrome v2 contracts I co-authored
@@ -448,7 +448,7 @@ Full history
 
 ## Carter Carlson
 AI Engineer | Software Engineer · github.com/pegahcarter <https://github.com/pegahcarter>
-Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, moved to Python, then TypeScript and Solidity, and now tie it together with Bash scripts. I develop with AI: I've used it to build a universal data messaging protocol and agent skills, and I introduced secure AI at an engineering-heavy startup. Read on!
+Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, moved to Python, then TypeScript and Solidity, and finally tie it together with Bash scripts. Now, I'm AI-focused: I've used it to build a universal data messaging protocol, SDK, and agent skills, and I introduced secure AI at an engineering-heavy startup. Read on!
 
 ### Experience
 Crossecute · AI Engineer Nov 2025 – Present
