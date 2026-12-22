@@ -1,12 +1,12 @@
 # Carter Carlson
 
-> AI engineer and software engineer. Production systems where mistakes cost real money, and the agent workflows that help ship them safely.
+> AI engineer and software engineer. I build production systems that handle money, and agent workflows that help ship them.
 
 Full text of every page: https://pegahcarter.github.io/llms-full.txt
 
 ## Pages
 
-- [Carter Carlson · Software Engineer](https://pegahcarter.github.io/): AI engineer and software engineer. Production systems where mistakes cost real money, and the agent workflows that help ship them safely.
+- [Carter Carlson · Software Engineer](https://pegahcarter.github.io/): AI engineer and software engineer. I build production systems that handle money, and agent workflows that help ship them.
 - [Experience · Carter Carlson](https://pegahcarter.github.io/experience.html): Full work history of Carter Carlson, from data analysis in 2018 to AI-driven development today.
 - [Crossecute · Carter Carlson](https://pegahcarter.github.io/work/crossecute.html): Crossecute: cross-chain governance for Safes, wallets and DAOs. Protocol, SDK, forge-attest, and the multi-agent workflow that builds them.
 - [Frax Finance · Carter Carlson](https://pegahcarter.github.io/work/frax.html): Carter Carlson at Frax Finance: cross-chain token infrastructure, FXB bonds, BAMM lending, Fraxtal and FraxNet, with architecture diagrams.
