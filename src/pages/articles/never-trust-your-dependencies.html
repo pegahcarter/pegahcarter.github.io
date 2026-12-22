@@ -24,17 +24,15 @@ summary: A hash-checking script I vendored in forge-attest trusted the data it w
 
 <h2>The fix and who made it</h2>
 <p>I opened two pull requests upstream, and the maintainer, pcaversaccio, put a lot of work into both. Big credit there.</p>
-<p><a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65">#65</a> validates fields before they are compared, printed or passed to <code>cast</code> and <code>chisel</code>: <code>count</code> must be a non-negative integer without leading zeros, <code>operation</code> must be 0 or 1, versions must match <code>X.Y.Z</code> with an optional <code>+L2</code>, <code>data</code> must be hex, and addresses and values use the script's existing validators. The <code>count</code> and <code>operation</code> comparisons became string equality. In the thread, pcaversaccio pushed more hardening commits and asked me to test them. I ran them against a mocked service with command substitution, control sequences, newlines, wrong types and bad versions, and no command ran. I had also added calldata decoding, which pcaversaccio declined: decoding isn't the script's job, and its documented trust assumptions already cover the service. I reverted it. pcaversaccio proposed a prominent warning instead, telling signers that the method and parameters come from the service and to decode them independently. That warning is in the merged code.</p>
+<p><a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65">#65</a> validates fields before they are compared, printed or passed to <code>cast</code> and <code>chisel</code>: <code>count</code> must be a non-negative integer without leading zeros, <code>operation</code> must be 0 or 1, versions must match <code>X.Y.Z</code> with an optional <code>+L2</code>, <code>data</code> must be hex, and addresses and values use the script's existing validators. The <code>count</code> and <code>operation</code> comparisons became string equality.</p>
 <p><a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/66">#66</a> rejects a decoded <code>method</code> that is not a valid function identifier, prints decoded <code>parameters</code> with <code>jq -a</code> so non-ASCII characters become <code>\uXXXX</code> escapes, and rejects message files containing C0 controls, DEL or UTF-8 encoded C1 controls. While testing I found that a lone raw 0x9b byte passed the message-file check. pcaversaccio decided a UTF-8 terminal is a fair assumption and documented it in the README.</p>
-<p>#65 merged on 2026-11-03 and #66 on 2026-11-04. I pinned <code>80857b7</code>, pcaversaccio's commit from 2026-11-04.</p>
-<p>In forge-attest, <a href="https://github.com/crossecute/forge-attest/pull/37">PR 37</a> moved the pin from <code>e3be687</code> to <code>80857b7</code> and updated the recorded hash. The suite passed 254 checks. The same PR changed the network table: <code>polygon-zkevm</code>, <code>lens</code> and <code>codex</code> were removed, and <code>aetherium</code> and <code>botanix</code> became <code>robinhood</code> and <code>bot</code>. A claim using a removed or renamed <code>safe_network</code> now fails to resolve. A vendor update can change behavior unrelated to the reason you made it.</p>
+<p><a href="https://github.com/crossecute/forge-attest/pull/37">PR 37</a> aligned my codebase to the secure update.</p>
 <p>My own <code>propose.sh</code> was fixed under issue 22, which <a href="https://github.com/crossecute/forge-attest/pull/23">PR 23</a> closed.</p>
 
 <h2>What would have caught it sooner</h2>
 <p>Could it be as simple as reading how the script handles external input? I think so. The pin proved the file did not change, and it could never show that the file trusted its input.</p>
 <p>A test that feeds the script input it should refuse. My live-check stub returned lowercase addresses, and the stricter script rejected them, so the stub was fixed to return EIP-55 addresses like the real service (<a href="https://github.com/crossecute/forge-attest/commit/67a78c0">67a78c0</a>). My fixtures had been more lenient than the service they stood in for.</p>
-<p>Upstream tests are not in the upstream CI. In the thread on #66, pcaversaccio said he runs a local test collection for every PR and keeps it out of the repository on purpose, because the repository is copied onto signing devices and every extra file adds attack surface. I think that's a reasonable trade, and it means a consumer who vendors the script has to supply its own regression tests.</p>
-<p>A scheduled look at upstream. The pin records what I have, not what has been fixed since. forge-attest's Dependabot setup covers GitHub Actions only, so nothing tells me when upstream changes the vendored file.</p>
+<p>Upstream tests are not in the upstream CI.</p>
 
 <h2>A checklist for vendored code that feeds a security decision</h2>
 <ol>
@@ -43,6 +41,5 @@ summary: A hash-checking script I vendored in forge-attest trusted the data it w
   <li>Read the diff of each update, including data tables, not only logic.</li>
   <li>Write tests that give the dependency inputs it should refuse.</li>
   <li>Decide who watches upstream and how often.</li>
-  <li>Where the output decides what a person signs, derive it a second way. forge-attest derives the hashes with <code>cast</code> and in Solidity for this reason.</li>
 </ol>
-<p>My takeaway: a hash pin is where reviewing a dependency starts. Next time I want to find these gaps on a schedule, not while working on something else.</p>
+<p>My takeaway: recent web3 exploits regarding broken dependencies have opened up the door for evaluating how secure dependencies are. Unless you have proof that your dependency is secure (audit, formal verification, etc.), assume that it may not be.</p>

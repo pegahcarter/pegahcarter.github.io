@@ -544,17 +544,15 @@ Both had the same cause: data from a service the tool doesn't control reached an
 
 ### The fix and who made it
 I opened two pull requests upstream, and the maintainer, pcaversaccio, put a lot of work into both. Big credit there.
-#65 <https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65> validates fields before they are compared, printed or passed to cast and chisel: count must be a non-negative integer without leading zeros, operation must be 0 or 1, versions must match X.Y.Z with an optional +L2, data must be hex, and addresses and values use the script's existing validators. The count and operation comparisons became string equality. In the thread, pcaversaccio pushed more hardening commits and asked me to test them. I ran them against a mocked service with command substitution, control sequences, newlines, wrong types and bad versions, and no command ran. I had also added calldata decoding, which pcaversaccio declined: decoding isn't the script's job, and its documented trust assumptions already cover the service. I reverted it. pcaversaccio proposed a prominent warning instead, telling signers that the method and parameters come from the service and to decode them independently. That warning is in the merged code.
+#65 <https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65> validates fields before they are compared, printed or passed to cast and chisel: count must be a non-negative integer without leading zeros, operation must be 0 or 1, versions must match X.Y.Z with an optional +L2, data must be hex, and addresses and values use the script's existing validators. The count and operation comparisons became string equality.
 #66 <https://github.com/pcaversaccio/safe-tx-hashes-util/pull/66> rejects a decoded method that is not a valid function identifier, prints decoded parameters with jq -a so non-ASCII characters become \uXXXX escapes, and rejects message files containing C0 controls, DEL or UTF-8 encoded C1 controls. While testing I found that a lone raw 0x9b byte passed the message-file check. pcaversaccio decided a UTF-8 terminal is a fair assumption and documented it in the README.
-#65 merged on 2026-11-03 and #66 on 2026-11-04. I pinned 80857b7, pcaversaccio's commit from 2026-11-04.
-In forge-attest, PR 37 <https://github.com/crossecute/forge-attest/pull/37> moved the pin from e3be687 to 80857b7 and updated the recorded hash. The suite passed 254 checks. The same PR changed the network table: polygon-zkevm, lens and codex were removed, and aetherium and botanix became robinhood and bot. A claim using a removed or renamed safe_network now fails to resolve. A vendor update can change behavior unrelated to the reason you made it.
+PR 37 <https://github.com/crossecute/forge-attest/pull/37> aligned my codebase to the secure update.
 My own propose.sh was fixed under issue 22, which PR 23 <https://github.com/crossecute/forge-attest/pull/23> closed.
 
 ### What would have caught it sooner
 Could it be as simple as reading how the script handles external input? I think so. The pin proved the file did not change, and it could never show that the file trusted its input.
 A test that feeds the script input it should refuse. My live-check stub returned lowercase addresses, and the stricter script rejected them, so the stub was fixed to return EIP-55 addresses like the real service (67a78c0 <https://github.com/crossecute/forge-attest/commit/67a78c0>). My fixtures had been more lenient than the service they stood in for.
-Upstream tests are not in the upstream CI. In the thread on #66, pcaversaccio said he runs a local test collection for every PR and keeps it out of the repository on purpose, because the repository is copied onto signing devices and every extra file adds attack surface. I think that's a reasonable trade, and it means a consumer who vendors the script has to supply its own regression tests.
-A scheduled look at upstream. The pin records what I have, not what has been fixed since. forge-attest's Dependabot setup covers GitHub Actions only, so nothing tells me when upstream changes the vendored file.
+Upstream tests are not in the upstream CI.
 
 ### A checklist for vendored code that feeds a security decision
 - Pin by commit, record a hash, and check the hash in a test.
@@ -562,8 +560,7 @@ A scheduled look at upstream. The pin records what I have, not what has been fix
 - Read the diff of each update, including data tables, not only logic.
 - Write tests that give the dependency inputs it should refuse.
 - Decide who watches upstream and how often.
-- Where the output decides what a person signs, derive it a second way. forge-attest derives the hashes with cast and in Solidity for this reason.
-My takeaway: a hash pin is where reviewing a dependency starts. Next time I want to find these gaps on a schedule, not while working on something else.
+My takeaway: recent web3 exploits regarding broken dependencies have opened up the door for evaluating how secure dependencies are. Unless you have proof that your dependency is secure (audit, formal verification, etc.), assume that it may not be.
 ← All articles
 
 ---
