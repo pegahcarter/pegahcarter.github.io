@@ -608,5 +608,5 @@ TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – Present
 - Built a technical-analysis PyPI package with 150 stars, moving Pandas code to vectorized NumPy and charting with Matplotlib.
 
 ### Education
-Indiana University · Bachelors of Science: Non-profit Management Aug 2013 – May 2017
+Indiana University · Bachelor of Science: Non-profit Management Aug 2013 – May 2017
 You made it to the end. To grab my attention, tell me about your latest gardening (I love to garden!).
