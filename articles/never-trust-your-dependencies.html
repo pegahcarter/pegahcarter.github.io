@@ -53,42 +53,39 @@
     <p class="eyebrow"><a href="../articles/index.html">Articles</a></p>
     <h1>Never trust your dependencies: what vendoring safe_hashes.sh taught me</h1>
     <p class="article-date"><time datetime="2026-12-21">December 21, 2026</time></p>
+<p><strong>TL;DR:</strong> I copied a script into my project and checked that nobody could change it unnoticed. The script still trusted whatever an outside service sent it, which could have let an attacker run commands or fake what a signer sees. I helped fix it upstream. Checking that code is unchanged doesn't tell you it's safe.</p>
+
 <p>I had pinned and hashed a vendored script, so it was safe, right? Not quite.</p>
 
-<p>forge-attest checks that a Safe multisig transaction is exactly what a Forge script produces. It derives the transaction hashes itself and compares them with a hash the reviewers pinned. One part of that derivation is not my code: <code>lib/safe_hashes.sh</code>, vendored from pcaversaccio's <a href="https://github.com/pcaversaccio/safe-tx-hashes-util">safe-tx-hashes-util</a>. It fetches a transaction from the Safe Transaction Service, shows it, and computes its hashes for a signer to compare with a hardware wallet.</p>
+<p>My tool, forge-attest, checks that a Safe multisig transaction is exactly what a Forge script produces. Part of that check relies on code I didn't write: <a href="https://github.com/pcaversaccio/safe-tx-hashes-util">safe-tx-hashes-util</a> by pcaversaccio. It fetches a transaction from the Safe Transaction Service, shows it to the signer, and computes the hashes to compare with their hardware wallet.</p>
 
-<p>I found the problems below while auditing my dependencies.</p>
+<h2>What I did check</h2>
+<p>I keep a copy of the script in my repo (this is called vendoring) instead of downloading it each run. <a href="https://github.com/crossecute/forge-attest/blob/main/lib/VENDORED.md">I record</a> where it came from and its fingerprint, and <a href="https://github.com/crossecute/forge-attest/commit/fa445f9">a test</a> fails if the file ever changes.</p>
+<p>That answers one question: is this the file I reviewed? It says nothing about whether the file handles bad input safely. Naively, I had treated the first as if it covered the second. I found this out while auditing my dependencies.</p>
 
-<h2>How the dependency is held</h2>
-<p>I vendor the file instead of fetching it at run time. <a href="https://github.com/crossecute/forge-attest/blob/main/lib/VENDORED.md"><code>lib/VENDORED.md</code></a> records the source, the pinned upstream commit, the sha256, the fetch date and the licence. A shell test added in commit <a href="https://github.com/crossecute/forge-attest/commit/fa445f9">fa445f9</a> compares the file on disk with the recorded sha256. The commit message gives the reason: if a file that feeds the hash derivation changes without anyone noticing, you get a confident wrong answer instead of an error.</p>
-<p>That pin answers one question: are these the bytes I reviewed. It says nothing about whether those bytes handle their inputs safely. Naively, I had treated the first as if it covered the second.</p>
+<h2>What could go wrong</h2>
+<p>The script used the service's response without checking it first. That caused two problems:</p>
+<ul>
+  <li><strong>It could run commands on your machine.</strong> Two fields were compared as numbers in a way that lets Bash execute code hidden inside them (<a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65">PR 65</a>).</li>
+  <li><strong>It could show you something false.</strong> Hidden characters in a response could rewrite text already on screen, such as the destination address. The hash would still match your wallet, so you could approve something other than what you saw (<a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/66">PR 66</a>).</li>
+</ul>
+<p>My own code <a href="https://github.com/crossecute/forge-attest/issues/22">had the same mistake</a>. My README also claimed a bad service could only make a run refuse or discard a signature, and that was wrong.</p>
 
-<h2>What the script did with its input</h2>
-<p>The script reads a JSON response from the Safe Transaction Service and uses fields from it. The upstream pull requests I opened describe two problems with that.</p>
-<p>First, per <a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65">PR 65</a>, the <code>count</code> and <code>operation</code> fields were compared with <code>[[ ... -eq ... ]]</code>. That operator evaluates its operands arithmetically, and bash expands command substitutions placed in array subscripts during arithmetic evaluation. So a response whose <code>count</code> or <code>operation</code> held such a substitution could run commands on the machine running the script. The remaining fields (<code>version</code>, addresses, <code>data</code>, gas values) were also used without a format check.</p>
-<p>Second, per <a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/66">PR 66</a>, the decoded <code>method</code> was printed through <code>jq -r</code>, which decodes JSON escapes, and the message file was printed raw. A crafted response or message could therefore emit cursor-movement and line-clearing sequences that rewrite data already shown on screen, such as the <code>to</code> address, while the hashes were still computed from the real values. A signer would see harmless data next to a hash that matches their hardware wallet, and could approve something other than what the screen showed.</p>
-<p>forge-attest had the same pattern in its own code. <a href="https://github.com/crossecute/forge-attest/issues/22">Issue 22</a>, "propose.sh evaluates and prints unvalidated Safe Transaction Service responses", covers <code>lib/propose.sh</code>, which used a nonce from the service in a bash arithmetic comparison and printed hashes of other queued transactions to the terminal. The issue also points out that the README's threat model was wrong: it said a bad service could only make a run refuse or discard a signature.</p>
-<p>Both had the same cause: data from a service the tool doesn't control reached an arithmetic evaluation and the terminal without a check.</p>
-
-<h2>The fix and who made it</h2>
+<h2>The fix</h2>
 <p>I opened two pull requests upstream, and the maintainer, pcaversaccio, put a lot of work into both. Big credit there.</p>
-<p><a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/65">#65</a> validates fields before they are compared, printed or passed to <code>cast</code> and <code>chisel</code>: <code>count</code> must be a non-negative integer without leading zeros, <code>operation</code> must be 0 or 1, versions must match <code>X.Y.Z</code> with an optional <code>+L2</code>, <code>data</code> must be hex, and addresses and values use the script's existing validators. The <code>count</code> and <code>operation</code> comparisons became string equality.</p>
-<p><a href="https://github.com/pcaversaccio/safe-tx-hashes-util/pull/66">#66</a> rejects a decoded <code>method</code> that is not a valid function identifier, prints decoded <code>parameters</code> with <code>jq -a</code> so non-ASCII characters become <code>\uXXXX</code> escapes, and rejects message files containing C0 controls, DEL or UTF-8 encoded C1 controls. While testing I found that a lone raw 0x9b byte passed the message-file check. pcaversaccio decided a UTF-8 terminal is a fair assumption and documented it in the README.</p>
-<p><a href="https://github.com/crossecute/forge-attest/pull/37">PR 37</a> aligned my codebase to the secure update.</p>
-<p>My own <code>propose.sh</code> was fixed under issue 22, which <a href="https://github.com/crossecute/forge-attest/pull/23">PR 23</a> closed.</p>
+<p>The script now checks that each value looks the way it should before using or printing it, and it escapes or rejects hidden characters. In my project, <a href="https://github.com/crossecute/forge-attest/pull/37">PR 37</a> brought in the fixed version and <a href="https://github.com/crossecute/forge-attest/pull/23">PR 23</a> fixed my own script.</p>
 
 <h2>What would have caught it sooner</h2>
-<p>Could it be as simple as reading how the script handles external input? I think so. The pin proved the file did not change, and it could never show that the file trusted its input.</p>
-<p>A test that feeds the script input it should refuse. My live-check stub returned lowercase addresses, and the stricter script rejected them, so the stub was fixed to return EIP-55 addresses like the real service (<a href="https://github.com/crossecute/forge-attest/commit/67a78c0">67a78c0</a>). My fixtures had been more lenient than the service they stood in for.</p>
-<p>Upstream tests are not in the upstream CI, so I need my own.</p>
+<p>Could it be as simple as reading how the script handles outside input? I think so.</p>
+<p>Tests that feed it bad input would have helped too. My fake service was also more forgiving than the real one: it returned addresses in a format the stricter script rejects, so <a href="https://github.com/crossecute/forge-attest/commit/67a78c0">I fixed it</a>. The original project doesn't run its tests in CI, so I need my own.</p>
 
-<h2>A checklist for vendored code that feeds a security decision</h2>
+<h2>A checklist for copied code that affects security</h2>
 <ol>
-  <li>Pin by commit, record a hash, and check the hash in a test.</li>
-  <li>List every value the dependency reads from outside and ask what happens if each is hostile.</li>
-  <li>Read the diff of each update, including data tables, not only logic.</li>
-  <li>Write tests that give the dependency inputs it should refuse.</li>
-  <li>Decide who watches upstream and how often.</li>
+  <li>Pin the exact version and test that the file hasn't changed.</li>
+  <li>List everything it reads from outside, and ask what happens if each one is hostile.</li>
+  <li>Read the full diff of every update, including data as well as code.</li>
+  <li>Write tests with input it should refuse.</li>
+  <li>Decide who watches for upstream changes, and how often.</li>
 </ol>
 <p>My takeaway: recent exploits regarding broken dependencies have opened up the door for evaluating how secure dependencies are. Unless you have proof that your dependency is secure (audit, formal verification, etc.), assume that it may not be.</p>
   </article>
