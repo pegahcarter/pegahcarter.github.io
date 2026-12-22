@@ -38,8 +38,8 @@ def main() -> None:
     d.text((pad - 4, 228), "Carter Carlson", font=font("NotoSans-Bold.ttf", 96), fill=TEXT, anchor="ls")
     d.text((pad, 300), "AI Engineer · Software Engineer", font=font("NotoSans-Medium.ttf", 42), fill=TEXT_2, anchor="ls")
     body = font("NotoSans-Regular.ttf", 34)
-    d.text((pad, 410), "Production systems where mistakes cost real money,", font=body, fill=TEXT, anchor="ls")
-    d.text((pad, 458), "and the agent workflows that help ship them safely.", font=body, fill=TEXT, anchor="ls")
+    d.text((pad, 410), "I build production systems that handle money,", font=body, fill=TEXT, anchor="ls")
+    d.text((pad, 458), "and agent workflows that help ship them.", font=body, fill=TEXT, anchor="ls")
     d.text((pad, H - pad - 4), "Solidity · TypeScript · Rust · Python · Go", font=font("NotoSansMono-Regular.ttf", 26), fill=TEXT_2, anchor="ls")
 
     img.save(OUT, optimize=True)
