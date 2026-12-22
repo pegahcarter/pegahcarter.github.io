@@ -552,7 +552,7 @@ My own propose.sh was fixed under issue 22, which PR 23 <https://github.com/cros
 ### What would have caught it sooner
 Could it be as simple as reading how the script handles external input? I think so. The pin proved the file did not change, and it could never show that the file trusted its input.
 A test that feeds the script input it should refuse. My live-check stub returned lowercase addresses, and the stricter script rejected them, so the stub was fixed to return EIP-55 addresses like the real service (67a78c0 <https://github.com/crossecute/forge-attest/commit/67a78c0>). My fixtures had been more lenient than the service they stood in for.
-Upstream tests are not in the upstream CI.
+Upstream tests are not in the upstream CI, so I need my own.
 
 ### A checklist for vendored code that feeds a security decision
 - Pin by commit, record a hash, and check the hash in a test.

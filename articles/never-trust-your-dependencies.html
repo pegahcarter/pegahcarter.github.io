@@ -80,7 +80,7 @@
 <h2>What would have caught it sooner</h2>
 <p>Could it be as simple as reading how the script handles external input? I think so. The pin proved the file did not change, and it could never show that the file trusted its input.</p>
 <p>A test that feeds the script input it should refuse. My live-check stub returned lowercase addresses, and the stricter script rejected them, so the stub was fixed to return EIP-55 addresses like the real service (<a href="https://github.com/crossecute/forge-attest/commit/67a78c0">67a78c0</a>). My fixtures had been more lenient than the service they stood in for.</p>
-<p>Upstream tests are not in the upstream CI.</p>
+<p>Upstream tests are not in the upstream CI, so I need my own.</p>
 
 <h2>A checklist for vendored code that feeds a security decision</h2>
 <ol>
