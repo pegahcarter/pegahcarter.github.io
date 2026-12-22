@@ -56,7 +56,7 @@
   <section>
     <div class="stats" style="--cols:4">
       <div class="stat"><b>$250M</b><span>moved across EVM chains, Solana and Aptos</span></div>
-      <div class="stat"><b>90%</b><span>less overhead through cryptographically secure batching</span></div>
+      <div class="stat"><b>90%</b><span>less overhead with cryptographic batching</span></div>
       <div class="stat"><b>$40M</b><span>FXB bonds issued in 12 months</span></div>
       <div class="stat"><b>$281M</b><span>peak TVL on Fraxtal</span></div>
     </div>
@@ -65,8 +65,8 @@
 
   <section>
     <h2>Cross-chain messaging</h2>
-    <p>I led the deployment of the messaging infrastructure that connects Frax's tokens across two dozen independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. After deployment I upgraded the live system from a mesh to this hub-and-spoke, reducing its complexity from O(n²) to O(n). Its tokens include frxUSD, which peaked at a $140M market cap. Later I reduced overhead by over 90% through cryptographically secure batching: one approval on the hub replaced a separate admin operation on each chain, solving an assumed multichain coordination problem (O(n) to O(1)).</p>
-    <p>It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling. I was responsible for configuring hundreds of variables across those networks, where an incorrect parameter would irreversibly cost hundreds of millions of dollars, through a standardized deployment and operational process.</p>
+    <p>I led the deployment of the messaging infrastructure that connects Frax's tokens across two dozen independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. After deployment I upgraded the live system from a mesh to this hub-and-spoke, reducing its complexity from O(n²) to O(n). Its tokens include frxUSD, which peaked at a $140M market cap. Later I cut overhead by over 90% with cryptographic batching: one approval on the hub replaced a separate admin operation on each chain (O(n) to O(1)). We had assumed that coordination cost was unavoidable.</p>
+    <p>I shipped in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling. I configured hundreds of variables across those networks, where one wrong parameter could lose hundreds of millions of dollars for good, using a standard deployment and operations process.</p>
     <details class="diagram">
       <summary>Frax cross-chain hub <span>· token flows across chains</span></summary>
       <div class="body">

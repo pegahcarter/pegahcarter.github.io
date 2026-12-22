@@ -11,7 +11,7 @@ California
 
 ## Carter Carlson
 AI Engineer · Software Engineer
-Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
+Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, moved to Python, then TypeScript and Solidity, and finally tie it together with Bash scripts. Now, I'm AI-focused: I've used it to build a universal data messaging protocol, SDK, and agent skills, and I introduced secure AI at an engineering-heavy startup. Read on!
 View resume Get in touch GitHub <https://github.com/pegahcarter>
 Impact
 $1B peak TVL on Aerodrome, built on the Velodrome v2 contracts I co-authored
@@ -43,7 +43,7 @@ Read more →
 2022 – 2023 · Software Engineer
 
 #### Velodrome
-Co-authored the v2 contracts of what became Optimism's largest trading platform. Aerodrome, built on the same contracts, later passed $1B in TVL.
+Co-authored the v2 contracts of Optimism's largest trading platform. Aerodrome, built on the same contracts, later passed $1B in TVL.
 - Solidity
 - Foundry
 - Fuzzing
@@ -51,14 +51,14 @@ Read more →
 2018 – present · Open source
 
 #### TA-Indicators
-A technical-analysis package on PyPI with 150 GitHub stars. Optimized Python Pandas into NumPy vectorization, with Matplotlib charts.
+A technical-analysis package on PyPI with 150 GitHub stars. I moved its Pandas code to vectorized NumPy and added Matplotlib charts.
 - Python
 - NumPy
 - Pandas
 - Matplotlib
 View on GitHub → <https://github.com/pegahcarter/ta-indicators>
 Commit history
-5,408 commits I authored across 104 repositories, 2017 to 2026. Each year links to the work behind it, and each repository to its code.
+5,408 commits I authored across 104 repositories, 2017 to 2026. Select a year to see the work, or a repository to see its code.
 2026 1,663 commits
 
 #### Crossecute: protocol, SDK and forge-attest
@@ -115,18 +115,8 @@ Commit history
 #### Udacity full-stack web development
 - pegahcarter/Udacity__Full-Stack <https://github.com/pegahcarter/Udacity__Full-Stack> 76
 - pegahcarter/catalog-project <https://github.com/pegahcarter/catalog-project> 8
-Counts are default-branch commits in my own repositories and in team repositories at MeTokens, Velodrome, Frax, Aut Labs and Crossecute; private repositories are counted but not linked. Team work from 2022 to 2025 was mostly squash-merged pull requests, so those years count fewer, larger changes.
-How I work
-
-#### Agents on every change
-Every commit, PR and issue at Crossecute runs through multi-agent workflows governed by repo rules and layered AI code review. At Frax I rolled out secure AI integration and automated PR review across a dozen engineers.
-
-#### Checkable operations
-Deterministic scripts that a CI job can re-derive and compare by hash. That is the idea behind forge-attest, and behind the scripted deploys and pinned dependencies I standardized at Frax.
-
-#### Team standards
-I defined Frax's engineering standards for code review, scripted deploys, script-driven tests and upgrade safety, with versioned releases and pinned dependencies.
-Congratulations, you made it to the end. Want to grab my attention? Contact me about your latest gardening (I love to garden!).
+I count default-branch commits in my own repositories and in team repositories at MeTokens, Velodrome, Frax, Aut Labs and Crossecute, including private ones I can't link. From 2022 to 2025 our teams squash-merged most pull requests, so those years show fewer, larger commits.
+You made it to the end. To grab my attention, tell me about your latest gardening (I love to garden!).
 
 ---
 
@@ -136,7 +126,7 @@ URL: https://pegahcarter.github.io/experience.html
 Experience
 
 ## Where I've worked
-From automating spreadsheets at Walgreens to leading cross-chain infrastructure at Frax. Roles with a deep-dive page are linked.
+From automating spreadsheets at Walgreens to leading cross-chain infrastructure at Frax. I link to a deep dive where I have one.
 Software engineering
 Nov 2025 – Present
 
@@ -145,8 +135,8 @@ AI Engineer · Solidity, TypeScript, Python, Bash
 Crossecute is cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets.
 - Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.
 - Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.
-- Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.
-- Created a RBAC protocol for operations across independent networks enforced through ECDSA and merkle trees.
+- Released an npm SDK and GitHub Actions CI/CD workflow to automate and cryptographically verify agent output.
+- Created an RBAC protocol for operations across independent networks enforced through ECDSA and merkle trees.
 - Built forge-attest, a GitHub Action that proves a script matches a commit, securing operations through cryptography. Turned it into an agent skill that converts plain-language requests into a deterministic, verifiable script.
 - Submitted private vulnerability reports for open-source repositories.
 Crossecute deep dive →
@@ -157,8 +147,8 @@ Senior Software Engineer · Solidity, Rust, TypeScript, JavaScript, Bash
 Frax Finance runs a family of DeFi products: the frxUSD stablecoin, frxETH liquid staking, Fraxlend, and Fraxtal, its own layer-2 chain.
 - Introduced AI standards to the team and drove the secure integration of AI agents, protecting and maintaining sensitive codebases across an organization of a dozen engineers.
 - Codified engineering standards across the org for testing, deployments, Git and code review (scripted deploys, script-driven tests, upgrade safety), with versioned releases and pinned dependencies.
-- Led the deployment of messaging infrastructure across two dozen networks (EVM, SVM, Aptos) to facilitate $250M in crosschain transactions. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (O(N²) to O(N)). Later reduced overhead by over 90% through cryptographically secure batching, solving an assumed multichain coordination problem (O(N) to O(1)).
-- Responsible for configuring hundreds of variables over two dozen independent networks, where an incorrect parameter would irreversibly cost hundreds of millions of dollars, by developing a standardized deployment and operational process.
+- Led the deployment of messaging infrastructure across two dozen networks (EVM, SVM, Aptos) to facilitate $250M in crosschain transactions. Post-deploy, upgraded the live system from a mesh to a hub-and-spoke (O(N²) to O(N)). Later cut overhead by over 90% with cryptographic batching, solving what we had assumed was an unavoidable multichain coordination cost (O(N) to O(1)).
+- Configured hundreds of variables across two dozen independent networks, where one wrong parameter could lose hundreds of millions of dollars for good, using a standard deployment and operations process I developed.
 - Enlisted formal verification harnesses to prove protocol security.
 - Shipped across three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling.
 - Orchestrated Argo CD (Kubernetes) to monitor and modify state.
@@ -185,8 +175,8 @@ Sep 2022 – Sep 2023
 #### Velodrome
 Software Engineer · Solidity
 Velodrome is a decentralized exchange on Optimism where people who lock its VELO token vote on which trading pools receive new token rewards.
-- Initially hired as a consultant to solve a mission-critical issue that, if unfixed, would have bankrupted the company as costs exceeded revenue. After the fix, hired full time as a core team member.
-- Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and securely migrated $100M. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.
+- Hired as a consultant to fix an issue that had costs exceeding revenue and would have bankrupted the company. Joined the core team full time after the fix.
+- Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.
 - Co-developed delegated-voting NFTs that bring vote aggregation into the protocol. Built unit, integration, E2E and fuzz suites.
 - Worked in a globally remote team on Jira, and coordinated shared cloud testing environments, modeling outcomes and infrastructure before production.
 Velodrome deep dive →
@@ -211,7 +201,7 @@ Jan 2019 – Dec 2020
 #### Northwestern University
 Data Science Teaching Assistant
 Northwestern's data science boot camp, an intensive course in programming, statistics and machine learning.
-- Comprehensively taught Python (pandas, ML), JavaScript (D3.js, React) and Tableau for four semesters.
+- Taught Python (pandas, ML), JavaScript (D3.js, React) and Tableau for four semesters.
 Jul 2018 – Jul 2019
 
 #### AllThingsTA
@@ -259,17 +249,17 @@ URL: https://pegahcarter.github.io/work/crossecute.html
 Experience / Crossecute
 
 ## Crossecute
-AI Engineer at Crossecute, November 2025 to present. Approve on one chain, execute on many: cross-chain governance for Safes, wallets and DAOs, built by one engineer and a disciplined team of agents.
+AI Engineer at Crossecute, November 2025 to present. Approve on one chain, execute on many: cross-chain governance for Safes, wallets and DAOs, I'm the one engineer building it, with a team of agents.
 github.com/crossecute <https://github.com/crossecute> @crossecute/protocol on npm <https://www.npmjs.com/package/@crossecute/protocol> @crossecute/sdk on npm <https://www.npmjs.com/package/@crossecute/sdk>
 1,663 commits across Crossecute repositories in 2026
 2 npm packages
 5 independent checks in forge-attest, each layered on the last
 
 ### The problem
-A team that runs contracts on many chains usually keeps a separate admin multisig on each one. Every change means collecting signatures again on every chain, and every extra admin account is one more thing to secure. Crossecute gives the team one approval process on a home chain they choose, and carries the approved operation to every destination.
+A team that runs contracts on many chains often keeps a separate admin multisig on each one. Every change means collecting signatures again on every chain, and every extra admin account is one more thing to secure. Crossecute gives the team one approval process on a home chain they choose, and carries the approved operation to every destination.
 
 ### Protocol
-A transmitter on the home chain sends operations through a messaging provider to a receiver on each destination, which carries them out. Each destination settles independently.
+A transmitter on the home chain sends operations through a messaging provider to a receiver on each destination, which carries them out. Each destination settles on its own.
 - One-time bootstrap per destination, which can also run its first operation.
 - Later operations go one message per destination, or as a Safe-signed Merkle root that approves many executions at once.
 - Cryptographic proof of origin and replay protection on every message, with automated execution and a trustless fallback.
@@ -281,18 +271,18 @@ The SDK catches failing cross-chain operations before signers are asked to appro
 crossecute/sdk on GitHub → <https://github.com/crossecute/sdk>
 
 ### forge-attest
-Ops teams build a Safe transaction with a Forge script, then paste the JSON into a Safe for signers. No signer can tell whether what's queued is really what the script produced. forge-attest answers that by re-deriving everything from a pinned commit and comparing hashes:
+Ops teams build a Safe transaction with a Forge script, then paste the JSON into a Safe for signers. Signers can't tell whether the queued transaction matches the script's output. forge-attest re-derives it from a pinned commit and compares hashes:
 - Source integrity: re-run the script at the pinned commit and match the output's hash.
 - Canonical integrity: fold the JSON into one canonical Safe transaction, stable across formatting.
 - Hash derivation: recompute the EIP-712 safeTxHash with cast.
 - Cross-check: recompute the same hash in Solidity, so no single implementation is trusted.
-- Live integrity: confirm the transaction actually queued in the Safe has that hash, and that nothing else is queued at that nonce.
+- Live integrity: confirm the transaction queued in the Safe has that hash, and that nothing else is queued at that nonce.
 It runs as a GitHub Action or locally, and ships as a Claude Code plugin with two skills that turn a plain-language request into a deterministic, verifiable script. Worked examples include an Aave v4 Risk Council Safe transaction.
 crossecute/forge-attest on GitHub → <https://github.com/crossecute/forge-attest>
 
 ### How it's built
 Work is routed across three LLMs (Claude, Codex and Copilot) with model selection for tiered development. Every commit, pull request and issue goes through multi-agent workflows governed by repo rules: role-split scheduled agents with least-privilege tools that stop and report on failure, feedback loops that verify and lint each edit, and layered AI code review. The same patterns are published as agent-skills <https://github.com/pegahcarter/agent-skills>, built on least-privileged access, MCP calls and idempotent checks that minimize token consumption.
-Along the way I submitted private vulnerability reports to open-source repositories.
+I also submitted private vulnerability reports to open-source repositories.
 
 ---
 
@@ -304,14 +294,14 @@ Experience / Frax Finance
 ## Frax Finance
 Senior Software Engineer, October 2023 to April 2026. Cross-chain infrastructure, bond and lending protocols, and the engineering standards for a team of a dozen.
 $250M moved across EVM chains, Solana and Aptos
-90% less overhead through cryptographically secure batching
+90% less overhead with cryptographic batching
 $40M FXB bonds issued in 12 months
 $281M peak TVL on Fraxtal
 TVL and market cap from DefiLlama <https://defillama.com> (market cap via CoinGecko).
 
 ### Cross-chain messaging
-I led the deployment of the messaging infrastructure that connects Frax's tokens across two dozen independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. After deployment I upgraded the live system from a mesh to this hub-and-spoke, reducing its complexity from O(n²) to O(n). Its tokens include frxUSD, which peaked at a $140M market cap. Later I reduced overhead by over 90% through cryptographically secure batching: one approval on the hub replaced a separate admin operation on each chain, solving an assumed multichain coordination problem (O(n) to O(1)).
-It meant shipping in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling. I was responsible for configuring hundreds of variables across those networks, where an incorrect parameter would irreversibly cost hundreds of millions of dollars, through a standardized deployment and operational process.
+I led the deployment of the messaging infrastructure that connects Frax's tokens across two dozen independent networks: EVM chains, Solana and Aptos. The system is hub-and-spoke on LayerZero V2, with Fraxtal as the hub and remote contracts on every other chain, including remote admin execution. After deployment I upgraded the live system from a mesh to this hub-and-spoke, reducing its complexity from O(n²) to O(n). Its tokens include frxUSD, which peaked at a $140M market cap. Later I cut overhead by over 90% with cryptographic batching: one approval on the hub replaced a separate admin operation on each chain (O(n) to O(1)). We had assumed that coordination cost was unavoidable.
+I shipped in three runtimes: Solidity services, a Rust/Anchor program on Solana, and TypeScript deploy and ops tooling. I configured hundreds of variables across those networks, where one wrong parameter could lose hundreds of millions of dollars for good, using a standard deployment and operations process.
 Frax cross-chain hub · token flows across chains
 [Image: Architecture diagram of Frax token flows between Fraxtal and remote chains] <https://docs.frax.com/protocol/crosschain/overview>
 Hub-and-spoke token flows. See the Frax docs <https://docs.frax.com/protocol/crosschain/overview> for more.
@@ -346,7 +336,7 @@ URL: https://pegahcarter.github.io/work/velodrome.html
 Experience / Velodrome
 
 ## Velodrome
-Software Engineer, September 2022 to September 2023, first hired as a consultant to solve a mission-critical issue. Co-author of the Velodrome v2 contracts, which became Optimism's largest trading platform and the foundation for Aerodrome on Base.
+Software Engineer, September 2022 to September 2023, first hired as a consultant to fix an issue that threatened the company. Co-author of the Velodrome v2 contracts, which became Optimism's largest trading platform and the foundation for Aerodrome on Base.
 velodrome-finance/contracts <https://github.com/velodrome-finance/contracts> aerodrome-finance/contracts <https://github.com/aerodrome-finance/contracts>
 $100M migrated into v2 at launch
 24K peak daily active addresses on Velodrome v2
@@ -355,7 +345,7 @@ $1B peak TVL on Aerodrome, built on the v2 contracts
 Active addresses from growthepie <https://www.growthepie.com/applications/aerodrome-finance>; TVL from DefiLlama <https://defillama.com>.
 
 ### v2 contracts
-I co-authored and shipped the v2 contracts with the core team (54 commits to the public repo). My work there ranged across the router, factory registry, governance and voting, with a steady stream of hardening fixes: signature malleability, a DoS in managed deposits and withdrawals, safe approvals, and blocking votes for killed or nonexistent gauges.
+I co-authored and shipped the v2 contracts with the core team (54 commits to the public repo). My work there ranged across the router, factory registry, governance and voting, and I made hardening fixes for signature malleability, a DoS in managed deposits and withdrawals, safe approvals, and blocking votes for killed or nonexistent gauges.
 
 ### v1 to v2 migration
 v1 was immutable, so v2 had to take over emissions without touching it. A SinkManager holds a v1 veNFT that puts 100% of its votes on a sink gauge, captures the v1 VELO that gauge earns, and locks it for good while Minter-V2 emits the new token on the same schedule. A converter lets holders swap v1 VELO for v2 one-to-one. I designed and built the SinkManager, including the facilitator contract it uses.
@@ -364,7 +354,7 @@ Velodrome v2 architecture · v1 sink and v2 emissions
 Simplified v2 architecture from the Velodrome docs <https://velodrome.finance/docs>. Select the diagram to open it full size.
 
 ### Managed veNFTs and Relay
-v2 introduced managed veNFTs, which aggregate the voting power of many veNFTs into one. I co-developed them and built the AutoCompounder in Relay <https://github.com/velodrome-finance/relay>, which converts a managed NFT's rewards back into VELO and deposits them automatically, so depositors' voting power compounds.
+v2 introduced managed veNFTs, which aggregate the voting power of many veNFTs into one. I co-developed them and built the AutoCompounder in Relay <https://github.com/velodrome-finance/relay>, which converts a managed NFT's rewards back into VELO and deposits them, which compounds depositors' voting power.
 
 ### Testing
 Unit, integration, end-to-end and fuzz suites in Foundry, plus test deployments on Tenderly forks before mainnet. I coordinated shared cloud testing environments, modeling outcomes and infrastructure before production, in a globally remote team that worked in Jira.
@@ -436,7 +426,7 @@ Before smart contracts I spent two years building quantitative trading and data 
 - Funding and open interest 2020 Go pipeline loading Huobi funding and open-interest data into TimescaleDB.
 
 ### Early smart contracts
-- swirl-protocol <https://github.com/pegahcarter/swirl-protocol> 2021 A simple dollar-cost-averaging protocol.
+- swirl-protocol <https://github.com/pegahcarter/swirl-protocol> 2021 A dollar-cost-averaging protocol.
 - NFTlottery <https://github.com/pegahcarter/NFTlottery> 2020 Smart contracts for NFT giveaways.
 - ConsenSys bootcamp project <https://github.com/pegahcarter/consensys-final-project> 2019 Final dapp for the ConsenSys developer bootcamp.
 
@@ -458,38 +448,38 @@ Full history
 
 ## Carter Carlson
 AI Engineer | Software Engineer · github.com/pegahcarter <https://github.com/pegahcarter>
-Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, gained expertise in Python, honed that expertise in Typescript and Solidity, and finally wrapped it all together in Bash and scripts. I’m now an AI-driven developer and have built a universal data messaging protocol and agent skills through AI, introduced secure AI at an engineering-heavy startup, and more. Read on!
+Nice to meet you. I’m Carter, a software engineer with 8+ years of experience. I started my career in VBA, moved to Python, then TypeScript and Solidity, and finally tie it together with Bash scripts. Now, I'm AI-focused: I've used it to build a universal data messaging protocol, SDK, and agent skills, and I introduced secure AI at an engineering-heavy startup. Read on!
 
 ### Experience
 Crossecute · AI Engineer Nov 2025 – Present
 - Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.
 - Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.
-- Released an npm SDK and Github Actions CI/CD workflow to automate and cryptographically verify agent output.
-- Created a RBAC protocol for operations across independent networks enforced through ECDSA and merkle trees.
+- Released an npm SDK and GitHub Actions CI/CD workflow to automate and cryptographically verify agent output.
+- Created an RBAC protocol for operations across independent networks enforced through ECDSA and merkle trees.
 Frax Finance · Senior Software Engineer Oct 2023 – Apr 2026
-- Introduced AI standards to the team and integrated best practices to protect and maintain sensitive codebases.
-- Codified development standards across the org regarding testing, deployments, Git, and more.
+- Introduced AI standards to the team and added practices that protect sensitive codebases.
+- Codified development standards across the org for testing, deployments, Git and code review.
 - Orchestrated Argo CD (Kubernetes) to monitor and modify state.
 - Managed environments through AWS and deployments through GCP.
-- Responsible for configuring hundreds of variables over two dozen independent networks where an incorrect parameter would irreversibly cost hundreds of millions of dollars, by development of a standardized deployment and operational process.
+- Configured hundreds of variables across two dozen independent networks, where one wrong parameter could lose hundreds of millions of dollars for good, using a standard deployment and operations process I developed.
 - Enlisted formal verification harnesses to prove protocol security.
-- Identified and reduced an assumed coordination problem (O(N^2) to O(1)) through verified hub-and-spoke batches.
+- Cut a coordination cost we had assumed was unavoidable (O(N^2) to O(1)) with verified hub-and-spoke batches.
 Velodrome Finance · Software Engineer Sep 2022 – Sep 2023
-- Initially hired as a consultant to solve a mission-critical issue which, if unfixed, would bankrupt the company as cost exceeded revenue; post-fix, was hired full time as a core team member.
-- Utilized Jira in a globally remote team.
-- Responsible for the development and upgrade of a protocol with 24k DAU and securely migrated $100M.
+- Hired as a consultant to fix an issue that had costs exceeding revenue and would have bankrupted the company; joined the core team full time after the fix.
+- Used Jira in a globally remote team.
+- Developed and upgraded a protocol with 24k DAU and migrated $100M.
 - Coordinated shared cloud testing environments, modeling outcomes and infrastructure.
 MeTokens · Founding Software Engineer Feb 2021 – Sep 2022
-- Succeeded in getting the company 0-to-1 from ideation to production as the founding engineer, building an algorithmic pricing mechanism based on area under the curve. Solidity for backend, Typescript for frontend/testing, GraphQL for exposing data.
+- Took the company from ideation to production as the founding engineer, building an algorithmic pricing mechanism based on area under the curve. Solidity for backend, TypeScript for frontend/testing, GraphQL for exposing data.
 Northwestern University · Data Science Teaching Assistant Jan 2019 – Dec 2020
-- Comprehensively taught Python (pandas, ML), Javascript (D3.js, React), and Tableau for four semesters.
+- Taught Python (pandas, ML), JavaScript (D3.js, React), and Tableau for four semesters.
 AllThingsTA · Quantitative Trader Jul 2018 – Jul 2019
-- Reverse-engineered trading strategies in Python with linear regression and decision tree models to 100+ paying members.
+- Reverse-engineered trading strategies in Python with linear regression and decision tree models for 100+ paying members.
 
 ### Projects
 TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – Present
-- Optimized Python Pandas into NumPy vectorization with Matplotlib as a technical analysis PyPI package with 150 stars.
+- Built a technical-analysis PyPI package with 150 stars, moving Pandas code to vectorized NumPy and charting with Matplotlib.
 
 ### Education
 Indiana University · Bachelors of Science: Non-profit Management Aug 2013 – May 2017
-Congratulations, you made it to the end. Want to grab my attention? Contact me about your latest gardening (I love to garden!).
+You made it to the end. To grab my attention, tell me about your latest gardening (I love to garden!).
