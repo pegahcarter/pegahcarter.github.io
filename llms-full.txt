@@ -560,7 +560,7 @@ Upstream tests are not in the upstream CI.
 - Read the diff of each update, including data tables, not only logic.
 - Write tests that give the dependency inputs it should refuse.
 - Decide who watches upstream and how often.
-My takeaway: recent web3 exploits regarding broken dependencies have opened up the door for evaluating how secure dependencies are. Unless you have proof that your dependency is secure (audit, formal verification, etc.), assume that it may not be.
+My takeaway: recent exploits regarding broken dependencies have opened up the door for evaluating how secure dependencies are. Unless you have proof that your dependency is secure (audit, formal verification, etc.), assume that it may not be.
 ← All articles
 
 ---
