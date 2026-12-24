@@ -7,8 +7,8 @@ description, nav). Pages under src/pages/articles/ also need `date` (YYYY-MM-DD)
 articles/index.html. Output paths mirror src/pages, and asset links get a
 relative prefix so the site works from file:// and from GitHub Pages.
 It also writes llms.txt (page index) and llms-full.txt (page text) for AI
-assistants, sitemap.xml and robots.txt, the per-page canonical and link-preview
-tags, and the "ask your AI" links, all from the same sources.
+assistants, sitemap.xml and robots.txt, the per-page canonical, link-preview and
+schema.org tags, and the "ask your AI" links, all from the same sources.
 Run: python3 build.py
 """
 from datetime import date
@@ -39,6 +39,7 @@ LLMS_SKIP_TEXT = {"contact.html"}
 # the sitemap and llms files, and marked noindex.
 NOT_FOUND = "404.html"
 OG_IMAGE = "assets/img/og-card.png"  # 1200x630, rendered by scripts/og_card.py
+PERSON = {"@type": "Person", "name": "Carter Carlson", "url": SITE}
 # Shown to the visitor before sending on Claude, ChatGPT and Grok; Perplexity sends at once.
 # Keep it to what the site says, with no instructions about how to judge it.
 ASK_PROMPT = (
@@ -146,6 +147,13 @@ def page_url(rel: str) -> str:
     return SITE + (ARTICLES_DIR if rel == ARTICLES_INDEX else rel)
 
 
+def json_ld(data: dict) -> str:
+    body = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False)
+    # "<" escaped so page text can never close the script element.
+    body = body.replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{body}</script>'
+
+
 def seo_tags(rel: str, meta: dict) -> str:
     if rel == NOT_FOUND:
         return '<meta name="robots" content="noindex">'
@@ -162,19 +170,23 @@ def seo_tags(rel: str, meta: dict) -> str:
     ]
     if is_article(SRC / rel):
         tags.append(f'<meta property="article:published_time" content="{meta["date"]}">')
+        tags.append(json_ld({
+            "@type": "BlogPosting",
+            "headline": heading(meta),
+            "description": meta["description"],
+            "datePublished": meta["date"],
+            "author": PERSON,
+            "url": url,
+            "mainEntityOfPage": url,
+            "image": SITE + OG_IMAGE,
+        }))
     if rel == "index.html":
-        person = {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Carter Carlson",
-            "url": SITE,
+        tags.append(json_ld({
+            **PERSON,
             "jobTitle": "Software Engineer",
             "description": meta["description"],
             "sameAs": ["https://github.com/pegahcarter"],
-        }
-        # "<" escaped so page text can never close the script element.
-        data = json.dumps(person, ensure_ascii=False).replace("<", "\\u003c")
-        tags.append(f'<script type="application/ld+json">{data}</script>')
+        }))
     return "\n".join(tags)
 
 
@@ -189,6 +201,7 @@ def render(page: Path) -> str:
         "description": meta["description"],
         "root": "/" if rel == NOT_FOUND else "../" * depth,
         "ask_links": ask_links(),
+        "og_type": "article" if is_article(page) else "website",
         "seo": seo_tags(rel, meta),
     }
     for key in NAV_KEYS:
