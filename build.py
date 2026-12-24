@@ -81,11 +81,23 @@ def article_cards() -> str:
         return '<p class="muted">Nothing here yet. Articles will appear on this page.</p>'
     cards = "".join(
         f'\n    <a class="card" href="{p.name}">'
-        f'<span class="meta"><time datetime="{m["date"]}">{long_date(m["date"])}</time></span>'
+        f'<span class="meta">{time_tag(m["date"])}</span>'
         f'<h3>{escape(heading(m))}</h3><p>{escape(m["summary"])}</p>'
         '<span class="more">Read article →</span></a>'
         for p, m in items)
     return f'<div class="grid article-list">{cards}\n  </div>'
+
+
+def time_tag(iso: str) -> str:
+    return f'<time datetime="{iso}">{long_date(iso)}</time>'
+
+
+def article_dates(meta: dict) -> str:
+    published = time_tag(meta["date"])
+    if modified(meta) == meta["date"]:
+        return published
+    return (f'{published} · <span style="white-space:nowrap">'
+            f'Updated {time_tag(modified(meta))}</span>')
 
 
 def heading(meta: dict) -> str:
@@ -101,7 +113,7 @@ def page_content(page: Path) -> tuple[dict, str]:
             '<div class="wrap">\n  <article class="article">\n'
             f'    <p class="eyebrow"><a href="{{{{root}}}}{ARTICLES_INDEX}">Articles</a></p>\n'
             f'    <h1>{escape(heading(meta))}</h1>\n'
-            f'    <p class="article-date"><time datetime="{meta["date"]}">{long_date(meta["date"])}</time></p>\n'
+            f'    <p class="article-date">{article_dates(meta)}</p>\n'
             f'{content}\n  </article>\n'
             f'  <p class="article-back"><a href="{{{{root}}}}{ARTICLES_INDEX}">← All articles</a></p>\n</div>')
     elif page.relative_to(SRC).as_posix() == ARTICLES_INDEX:

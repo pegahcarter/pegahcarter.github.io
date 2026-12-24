@@ -471,7 +471,7 @@ Published: 2026-12-21
 Articles
 
 ## Why Claude Code's sandbox failed on Ubuntu 26.04, and what I changed
-December 21, 2026
+December 21, 2026 · Updated December 22, 2026
 TL;DR: On Ubuntu 26.04, a built-in security rule stopped Claude Code's sandbox from starting. I replaced that rule with the one in the Claude Code docs. The sandbox works now, but my machine has one less layer of protection.
 Why would a plain touch fail? I turned on the Bash sandbox in Claude Code, and every command failed before it ran:
 apply-seccomp: write /proc/self/setgroups (nested userns is capability-restricted; caller must provide CAP_SYS_ADMIN): Permission denied
@@ -525,7 +525,7 @@ Published: 2026-12-21
 Articles
 
 ## Never trust your dependencies: what vendoring safe_hashes.sh taught me
-December 21, 2026
+December 21, 2026 · Updated December 22, 2026
 TL;DR: I copied a script into my project and checked that nobody could change it unnoticed. The script still trusted whatever an outside service sent it, which could have let an attacker run commands or fake what a signer sees. I helped fix it upstream. Checking that code is unchanged doesn't tell you it's safe.
 I had pinned and hashed a vendored script, so it was safe, right? Not quite.
 My tool, forge-attest, checks that a Safe multisig transaction is exactly what a Forge script produces. Part of that check relies on code I didn't write: safe-tx-hashes-util <https://github.com/pcaversaccio/safe-tx-hashes-util> by pcaversaccio. It fetches a transaction from the Safe Transaction Service, shows it to the signer, and computes the hashes to compare with their hardware wallet.

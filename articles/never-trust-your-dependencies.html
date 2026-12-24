@@ -54,7 +54,7 @@
   <article class="article">
     <p class="eyebrow"><a href="../articles/index.html">Articles</a></p>
     <h1>Never trust your dependencies: what vendoring safe_hashes.sh taught me</h1>
-    <p class="article-date"><time datetime="2026-12-21">December 21, 2026</time></p>
+    <p class="article-date"><time datetime="2026-12-21">December 21, 2026</time> · <span style="white-space:nowrap">Updated <time datetime="2026-12-22">December 22, 2026</time></span></p>
 <p><strong>TL;DR:</strong> I copied a script into my project and checked that nobody could change it unnoticed. The script still trusted whatever an outside service sent it, which could have let an attacker run commands or fake what a signer sees. I helped fix it upstream. Checking that code is unchanged doesn't tell you it's safe.</p>
 
 <p>I had pinned and hashed a vendored script, so it was safe, right? Not quite.</p>

@@ -53,6 +53,6 @@ summary: One line shown under the title on the articles index.
 
 `date` must be `YYYY-MM-DD`; the build fails otherwise.
 
-After a meaningful edit to a published article, add `updated: YYYY-MM-DD` to its header. It has the same format and can't be earlier than `date`. It sets the article's `lastmod` in `sitemap.xml` and the modified date in its metadata; without it, both use `date`. Skip it for typo fixes. The articles index uses the newest article's `date`, and other pages have no `lastmod` because the build has no reliable date for them.
+After a meaningful edit to a published article, add `updated: YYYY-MM-DD` to its header. It has the same format and can't be earlier than `date`. It adds an "Updated" date under the article's title and sets its `lastmod` in `sitemap.xml` and the modified date in its metadata. Without it, the page shows only `date`, and the other two use `date`. Skip it for typo fixes. The articles index uses the newest article's `date`, and other pages have no `lastmod` because the build has no reliable date for them.
 
 The article heading is the `title` without the ` · Carter Carlson` suffix. Link to other pages with `{{root}}`, for example `{{root}}projects.html`.
