@@ -12,7 +12,7 @@ Personal portfolio and resume, served by GitHub Pages at https://pegahcarter.git
 | `src/pages/articles/<slug>.html` | One article each, with extra `date` and `summary` header fields and an optional `updated` |
 | `build.py` | Renders `src/pages` through the layout into the repo root, and writes `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt` |
 | `scripts/og_card.py` | Renders `assets/img/og-card.png`, the link-preview image |
-| `assets/` | CSS, JS and diagram images, served as-is |
+| `assets/` | CSS, JS, fonts and diagram images, served as-is |
 | `*.html`, `work/*.html`, `articles/*.html` | Generated output, committed so Pages serves it without a build step |
 | `llms.txt`, `llms-full.txt` | Generated page index and page text for AI assistants |
 | `sitemap.xml`, `robots.txt`, `404.html` | Generated; the 404 page uses absolute links because Pages serves it at any path |
