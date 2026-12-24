@@ -430,7 +430,7 @@ details.diagram figure.tall { max-width: 520px; margin-left: auto; margin-right:
   padding: 14px 16px; overflow-x: auto; margin: 0 0 1.2em; line-height: 1.5;
 }
 .article pre code { font-size: .85rem; }
-.article :not(pre) > code { background: var(--surface-2); border-radius: 4px; padding: 1px 5px; }
+.article :not(pre) > code { background: var(--surface-2); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
 .article blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 3px solid var(--border); color: var(--text-2); }
 .article-back { max-width: 42rem; margin-top: 32px; }
 
