@@ -3,9 +3,11 @@
 
 Each page starts with a header comment of `key: value` lines (title,
 description, nav). Pages under src/pages/articles/ also need `date` (YYYY-MM-DD) and
-`summary`; they are wrapped in the article layout and listed newest first on
-articles/index.html. Output paths mirror src/pages, and asset links get a
-relative prefix so the site works from file:// and from GitHub Pages.
+`summary`, and take an optional `updated` (YYYY-MM-DD, not before `date`) for the last
+meaningful edit; they are wrapped in the article layout and listed newest first on
+articles/index.html. Sitemap lastmod comes only from these two dates. Output paths
+mirror src/pages, and asset links get a relative prefix so the site works from file://
+and from GitHub Pages.
 It also writes llms.txt (page index) and llms-full.txt (page text) for AI
 assistants, sitemap.xml and robots.txt, the per-page canonical, link-preview and
 schema.org tags, and the "ask your AI" links, all from the same sources.
@@ -107,6 +109,21 @@ def page_content(page: Path) -> tuple[dict, str]:
     return meta, content
 
 
+def check_date(page: Path, meta: dict, key: str) -> None:
+    try:
+        # fromisoformat also takes forms like 20260131, which would break date ordering
+        # and are not valid in a sitemap.
+        ok = date.fromisoformat(meta[key]).isoformat() == meta[key]
+    except ValueError:
+        ok = False
+    if not ok:
+        raise SystemExit(f"{page}: {key} '{meta[key]}' is not YYYY-MM-DD")
+
+
+def modified(meta: dict) -> str:
+    return meta.get("updated", meta["date"])
+
+
 def parse(page: Path) -> tuple[dict, str]:
     text = page.read_text()
     m = HEADER.match(text)
@@ -123,10 +140,11 @@ def parse(page: Path) -> tuple[dict, str]:
         for key in ("date", "summary"):
             if key not in meta:
                 raise SystemExit(f"{page}: article header needs '{key}'")
-        try:
-            date.fromisoformat(meta["date"])
-        except ValueError:
-            raise SystemExit(f"{page}: date '{meta['date']}' is not YYYY-MM-DD")
+        check_date(page, meta, "date")
+        if "updated" in meta:
+            check_date(page, meta, "updated")
+            if meta["updated"] < meta["date"]:
+                raise SystemExit(f"{page}: updated '{meta['updated']}' is before date '{meta['date']}'")
     return meta, text[m.end():].rstrip()
 
 
@@ -170,11 +188,13 @@ def seo_tags(rel: str, meta: dict) -> str:
     ]
     if is_article(SRC / rel):
         tags.append(f'<meta property="article:published_time" content="{meta["date"]}">')
+        tags.append(f'<meta property="article:modified_time" content="{modified(meta)}">')
         tags.append(json_ld({
             "@type": "BlogPosting",
             "headline": heading(meta),
             "description": meta["description"],
             "datePublished": meta["date"],
+            "dateModified": modified(meta),
             "author": PERSON,
             "url": url,
             "mainEntityOfPage": url,
@@ -320,8 +340,17 @@ def llms_files(pages: list[Path]) -> tuple[str, str]:
 
 
 def sitemap(pages: list[Path]) -> str:
-    rels = sorted(p.relative_to(SRC).as_posix() for p in pages)
-    urls = "".join(f"  <url><loc>{page_url(r)}</loc></url>\n" for r in rels if r != NOT_FOUND)
+    # Pages without a known date get no lastmod: search engines ignore the field on sites
+    # where it is wrong. The index last changed when its newest article was added.
+    lastmod = {p.relative_to(SRC).as_posix(): modified(m) for p, m in articles()}
+    if lastmod:
+        lastmod[ARTICLES_INDEX] = articles()[0][1]["date"]
+    urls = ""
+    for rel in sorted(p.relative_to(SRC).as_posix() for p in pages):
+        if rel == NOT_FOUND:
+            continue
+        mod = f"<lastmod>{lastmod[rel]}</lastmod>" if rel in lastmod else ""
+        urls += f"  <url><loc>{page_url(rel)}</loc>{mod}</url>\n"
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"{urls}</urlset>\n")

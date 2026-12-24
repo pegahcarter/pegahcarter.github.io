@@ -9,7 +9,7 @@ Personal portfolio and resume, served by GitHub Pages at https://pegahcarter.git
 | `src/layout.html` | Shared page shell: head, header, nav, footer |
 | `src/pages/**/*.html` | Page content, each with a `title` / `description` / `nav` header comment |
 | `src/pages/articles/index.html` | The articles index; `build.py` fills its list from the article sources, newest first |
-| `src/pages/articles/<slug>.html` | One article each, with extra `date` and `summary` header fields |
+| `src/pages/articles/<slug>.html` | One article each, with extra `date` and `summary` header fields and an optional `updated` |
 | `build.py` | Renders `src/pages` through the layout into the repo root, and writes `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt` |
 | `scripts/og_card.py` | Renders `assets/img/og-card.png`, the link-preview image |
 | `assets/` | CSS, JS and diagram images, served as-is |
@@ -51,4 +51,8 @@ summary: One line shown under the title on the articles index.
 <blockquote><p>Quotes work too.</p></blockquote>
 ```
 
-`date` must be `YYYY-MM-DD`; the build fails otherwise. The article heading is the `title` without the ` · Carter Carlson` suffix. Link to other pages with `{{root}}`, for example `{{root}}projects.html`.
+`date` must be `YYYY-MM-DD`; the build fails otherwise.
+
+After a meaningful edit to a published article, add `updated: YYYY-MM-DD` to its header. It has the same format and can't be earlier than `date`. It sets the article's `lastmod` in `sitemap.xml` and the modified date in its metadata; without it, both use `date`. Skip it for typo fixes. The articles index uses the newest article's `date`, and other pages have no `lastmod` because the build has no reliable date for them.
+
+The article heading is the `title` without the ` · Carter Carlson` suffix. Link to other pages with `{{root}}`, for example `{{root}}projects.html`.
