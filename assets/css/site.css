@@ -1,5 +1,6 @@
 /* Theme tokens. Dark values are declared twice: the media query follows the OS,
-   the data-theme scope follows the toggle and wins in both directions. */
+   the data-theme scope follows the toggle and wins in both directions.
+   --text-3 colors small text: keep it at 4.5:1 or more on --bg, --surface and --surface-2. */
 :root {
   color-scheme: light;
   --bg: #fbfaf8;
@@ -8,7 +9,7 @@
   --border: #e4e0d9;
   --text: #1b1a18;
   --text-2: #5d5a55;
-  --text-3: #8a8680;
+  --text-3: #706c66;
   --accent: #257de0;
   --accent-ink: #1a62b8;
   --accent-soft: #e6f0fc;
@@ -30,7 +31,7 @@
     --border: #33322f;
     --text: #efede9;
     --text-2: #b0aca5;
-    --text-3: #85817a;
+    --text-3: #8f8b84;
     --accent: #4d9bf0;
     --accent-ink: #7ab4f5;
     --accent-soft: #17283d;
@@ -48,7 +49,7 @@
   --border: #33322f;
   --text: #efede9;
   --text-2: #b0aca5;
-  --text-3: #85817a;
+  --text-3: #8f8b84;
   --accent: #4d9bf0;
   --accent-ink: #7ab4f5;
   --accent-soft: #17283d;
@@ -348,7 +349,9 @@ details.diagram figure.tall { max-width: 520px; margin-left: auto; margin-right:
 .ask-panel .copy-status { margin: 6px 0 0; font-size: .82rem; color: var(--text-3); }
 .ask-panel .copy-status:empty { display: none; }
 @media (max-width: 640px) {
-  .ask-fab { right: 14px; bottom: 14px; }
+  .ask-fab { right: 14px; bottom: 14px; width: 48px; padding: 0; justify-content: center; }
+  /* Icon only, but the text stays in the accessibility tree as the button's name. */
+  .ask-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ask-panel { inset: auto 14px 72px auto; width: calc(100vw - 28px); }
 }
 
@@ -415,3 +418,12 @@ details.diagram figure.tall { max-width: 520px; margin-left: auto; margin-right:
 .article :not(pre) > code { background: var(--surface-2); border-radius: 4px; padding: 1px 5px; }
 .article blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 3px solid var(--border); color: var(--text-2); }
 .article-back { max-width: 42rem; margin-top: 32px; }
+
+/* Tap targets: links that stand alone are at least 24px tall (WCAG 2.5.8). Vertical
+   padding on an inline link does not move the layout; the negative margin cancels it
+   for the footer links, which are flex items. */
+@media screen {
+  .eyebrow a, .repo-link a, .article-back a, .timeline .deep, .timeline.years h3 a,
+  .items li > :first-child a, .repos a, .tags a, .resume header a, .resume .job-head a,
+  .site-footer nav a { padding-block: 5px; margin-block: -5px; }
+}
