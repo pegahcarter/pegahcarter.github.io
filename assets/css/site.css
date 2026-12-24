@@ -418,3 +418,12 @@ details.diagram figure.tall { max-width: 520px; margin-left: auto; margin-right:
 .article :not(pre) > code { background: var(--surface-2); border-radius: 4px; padding: 1px 5px; }
 .article blockquote { margin: 0 0 1em; padding-left: 16px; border-left: 3px solid var(--border); color: var(--text-2); }
 .article-back { max-width: 42rem; margin-top: 32px; }
+
+/* Tap targets: links that stand alone are at least 24px tall (WCAG 2.5.8). Vertical
+   padding on an inline link does not move the layout; the negative margin cancels it
+   for the footer links, which are flex items. */
+@media screen {
+  .eyebrow a, .repo-link a, .article-back a, .timeline .deep, .timeline.years h3 a,
+  .items li > :first-child a, .repos a, .tags a, .resume header a, .resume .job-head a,
+  .site-footer nav a { padding-block: 5px; margin-block: -5px; }
+}
