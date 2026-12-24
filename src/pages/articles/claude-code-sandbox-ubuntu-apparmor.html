@@ -3,6 +3,7 @@ title: Why Claude Code's sandbox failed on Ubuntu 26.04, and what I changed · C
 description: Every sandboxed command failed with an apply-seccomp error. The cause was Ubuntu's own AppArmor profile for bubblewrap. The fix, the tradeoff, and a test that shows the sandbox is really enforcing.
 nav: articles
 date: 2026-12-21
+updated: 2026-12-22
 summary: Every sandboxed command failed with an apply-seccomp error. The cause was Ubuntu's AppArmor profile for bubblewrap, and the fix has a tradeoff.
 -->
 <p><strong>TL;DR:</strong> On Ubuntu 26.04, a built-in security rule stopped Claude Code's sandbox from starting. I replaced that rule with the one in the Claude Code docs. The sandbox works now, but my machine has one less layer of protection.</p>

@@ -3,6 +3,7 @@ title: Never trust your dependencies: what vendoring safe_hashes.sh taught me ·
 description: A hash-checking script vendored in forge-attest trusted the data it was given. What changed in the copy, upstream, and in my own process.
 nav: articles
 date: 2026-12-21
+updated: 2026-12-22
 summary: A hash-checking script I vendored in forge-attest trusted the data it was given. What I changed in the copy, upstream, and in my own process.
 -->
 <p><strong>TL;DR:</strong> I copied a script into my project and checked that nobody could change it unnoticed. The script still trusted whatever an outside service sent it, which could have let an attacker run commands or fake what a signer sees. I helped fix it upstream. Checking that code is unchanged doesn't tell you it's safe.</p>

@@ -7,7 +7,7 @@
 <meta name="description" content="A hash-checking script vendored in forge-attest trusted the data it was given. What changed in the copy, upstream, and in my own process.">
 <meta property="og:title" content="Never trust your dependencies: what vendoring safe_hashes.sh taught me · Carter Carlson">
 <meta property="og:description" content="A hash-checking script vendored in forge-attest trusted the data it was given. What changed in the copy, upstream, and in my own process.">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <link rel="canonical" href="https://pegahcarter.github.io/articles/never-trust-your-dependencies.html">
 <meta property="og:url" content="https://pegahcarter.github.io/articles/never-trust-your-dependencies.html">
 <meta property="og:site_name" content="Carter Carlson">
@@ -17,6 +17,8 @@
 <meta property="og:image:alt" content="Carter Carlson, AI Engineer and Software Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-22">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Never trust your dependencies: what vendoring safe_hashes.sh taught me", "description": "A hash-checking script vendored in forge-attest trusted the data it was given. What changed in the copy, upstream, and in my own process.", "datePublished": "2026-12-21", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Carter Carlson", "url": "https://pegahcarter.github.io/"}, "url": "https://pegahcarter.github.io/articles/never-trust-your-dependencies.html", "mainEntityOfPage": "https://pegahcarter.github.io/articles/never-trust-your-dependencies.html", "image": "https://pegahcarter.github.io/assets/img/og-card.png"}</script>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23257de0'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -52,7 +54,7 @@
   <article class="article">
     <p class="eyebrow"><a href="../articles/index.html">Articles</a></p>
     <h1>Never trust your dependencies: what vendoring safe_hashes.sh taught me</h1>
-    <p class="article-date"><time datetime="2026-12-21">December 21, 2026</time></p>
+    <p class="article-date"><time datetime="2026-12-21">December 21, 2026</time> · <span style="white-space:nowrap">Updated <time datetime="2026-12-22">December 22, 2026</time></span></p>
 <p><strong>TL;DR:</strong> I copied a script into my project and checked that nobody could change it unnoticed. The script still trusted whatever an outside service sent it, which could have let an attacker run commands or fake what a signer sees. I helped fix it upstream. Checking that code is unchanged doesn't tell you it's safe.</p>
 
 <p>I had pinned and hashed a vendored script, so it was safe, right? Not quite.</p>

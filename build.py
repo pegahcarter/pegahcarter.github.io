@@ -3,12 +3,14 @@
 
 Each page starts with a header comment of `key: value` lines (title,
 description, nav). Pages under src/pages/articles/ also need `date` (YYYY-MM-DD) and
-`summary`; they are wrapped in the article layout and listed newest first on
-articles/index.html. Output paths mirror src/pages, and asset links get a
-relative prefix so the site works from file:// and from GitHub Pages.
+`summary`, and take an optional `updated` (YYYY-MM-DD, not before `date`) for the last
+meaningful edit; they are wrapped in the article layout and listed newest first on
+articles/index.html. Sitemap lastmod comes only from these two dates. Output paths
+mirror src/pages, and asset links get a relative prefix so the site works from file://
+and from GitHub Pages.
 It also writes llms.txt (page index) and llms-full.txt (page text) for AI
-assistants, sitemap.xml and robots.txt, the per-page canonical and link-preview
-tags, and the "ask your AI" links, all from the same sources.
+assistants, sitemap.xml and robots.txt, the per-page canonical, link-preview and
+schema.org tags, and the "ask your AI" links, all from the same sources.
 Run: python3 build.py
 """
 from datetime import date
@@ -39,6 +41,7 @@ LLMS_SKIP_TEXT = {"contact.html"}
 # the sitemap and llms files, and marked noindex.
 NOT_FOUND = "404.html"
 OG_IMAGE = "assets/img/og-card.png"  # 1200x630, rendered by scripts/og_card.py
+PERSON = {"@type": "Person", "name": "Carter Carlson", "url": SITE}
 # Shown to the visitor before sending on Claude, ChatGPT and Grok; Perplexity sends at once.
 # Keep it to what the site says, with no instructions about how to judge it.
 ASK_PROMPT = (
@@ -78,11 +81,23 @@ def article_cards() -> str:
         return '<p class="muted">Nothing here yet. Articles will appear on this page.</p>'
     cards = "".join(
         f'\n    <a class="card" href="{p.name}">'
-        f'<span class="meta"><time datetime="{m["date"]}">{long_date(m["date"])}</time></span>'
+        f'<span class="meta">{time_tag(m["date"])}</span>'
         f'<h3>{escape(heading(m))}</h3><p>{escape(m["summary"])}</p>'
         '<span class="more">Read article →</span></a>'
         for p, m in items)
     return f'<div class="grid article-list">{cards}\n  </div>'
+
+
+def time_tag(iso: str) -> str:
+    return f'<time datetime="{iso}">{long_date(iso)}</time>'
+
+
+def article_dates(meta: dict) -> str:
+    published = time_tag(meta["date"])
+    if modified(meta) == meta["date"]:
+        return published
+    return (f'{published} · <span style="white-space:nowrap">'
+            f'Updated {time_tag(modified(meta))}</span>')
 
 
 def heading(meta: dict) -> str:
@@ -98,12 +113,27 @@ def page_content(page: Path) -> tuple[dict, str]:
             '<div class="wrap">\n  <article class="article">\n'
             f'    <p class="eyebrow"><a href="{{{{root}}}}{ARTICLES_INDEX}">Articles</a></p>\n'
             f'    <h1>{escape(heading(meta))}</h1>\n'
-            f'    <p class="article-date"><time datetime="{meta["date"]}">{long_date(meta["date"])}</time></p>\n'
+            f'    <p class="article-date">{article_dates(meta)}</p>\n'
             f'{content}\n  </article>\n'
             f'  <p class="article-back"><a href="{{{{root}}}}{ARTICLES_INDEX}">← All articles</a></p>\n</div>')
     elif page.relative_to(SRC).as_posix() == ARTICLES_INDEX:
         content = content.replace("{{article_list}}", article_cards())
     return meta, content
+
+
+def check_date(page: Path, meta: dict, key: str) -> None:
+    try:
+        # fromisoformat also takes forms like 20260131, which would break date ordering
+        # and are not valid in a sitemap.
+        ok = date.fromisoformat(meta[key]).isoformat() == meta[key]
+    except ValueError:
+        ok = False
+    if not ok:
+        raise SystemExit(f"{page}: {key} '{meta[key]}' is not YYYY-MM-DD")
+
+
+def modified(meta: dict) -> str:
+    return meta.get("updated", meta["date"])
 
 
 def parse(page: Path) -> tuple[dict, str]:
@@ -122,10 +152,11 @@ def parse(page: Path) -> tuple[dict, str]:
         for key in ("date", "summary"):
             if key not in meta:
                 raise SystemExit(f"{page}: article header needs '{key}'")
-        try:
-            date.fromisoformat(meta["date"])
-        except ValueError:
-            raise SystemExit(f"{page}: date '{meta['date']}' is not YYYY-MM-DD")
+        check_date(page, meta, "date")
+        if "updated" in meta:
+            check_date(page, meta, "updated")
+            if meta["updated"] < meta["date"]:
+                raise SystemExit(f"{page}: updated '{meta['updated']}' is before date '{meta['date']}'")
     return meta, text[m.end():].rstrip()
 
 
@@ -146,6 +177,13 @@ def page_url(rel: str) -> str:
     return SITE + (ARTICLES_DIR if rel == ARTICLES_INDEX else rel)
 
 
+def json_ld(data: dict) -> str:
+    body = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False)
+    # "<" escaped so page text can never close the script element.
+    body = body.replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{body}</script>'
+
+
 def seo_tags(rel: str, meta: dict) -> str:
     if rel == NOT_FOUND:
         return '<meta name="robots" content="noindex">'
@@ -162,19 +200,25 @@ def seo_tags(rel: str, meta: dict) -> str:
     ]
     if is_article(SRC / rel):
         tags.append(f'<meta property="article:published_time" content="{meta["date"]}">')
+        tags.append(f'<meta property="article:modified_time" content="{modified(meta)}">')
+        tags.append(json_ld({
+            "@type": "BlogPosting",
+            "headline": heading(meta),
+            "description": meta["description"],
+            "datePublished": meta["date"],
+            "dateModified": modified(meta),
+            "author": PERSON,
+            "url": url,
+            "mainEntityOfPage": url,
+            "image": SITE + OG_IMAGE,
+        }))
     if rel == "index.html":
-        person = {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Carter Carlson",
-            "url": SITE,
+        tags.append(json_ld({
+            **PERSON,
             "jobTitle": "Software Engineer",
             "description": meta["description"],
             "sameAs": ["https://github.com/pegahcarter"],
-        }
-        # "<" escaped so page text can never close the script element.
-        data = json.dumps(person, ensure_ascii=False).replace("<", "\\u003c")
-        tags.append(f'<script type="application/ld+json">{data}</script>')
+        }))
     return "\n".join(tags)
 
 
@@ -189,6 +233,7 @@ def render(page: Path) -> str:
         "description": meta["description"],
         "root": "/" if rel == NOT_FOUND else "../" * depth,
         "ask_links": ask_links(),
+        "og_type": "article" if is_article(page) else "website",
         "seo": seo_tags(rel, meta),
     }
     for key in NAV_KEYS:
@@ -307,8 +352,17 @@ def llms_files(pages: list[Path]) -> tuple[str, str]:
 
 
 def sitemap(pages: list[Path]) -> str:
-    rels = sorted(p.relative_to(SRC).as_posix() for p in pages)
-    urls = "".join(f"  <url><loc>{page_url(r)}</loc></url>\n" for r in rels if r != NOT_FOUND)
+    # Pages without a known date get no lastmod: search engines ignore the field on sites
+    # where it is wrong. The index last changed when its newest article was added.
+    lastmod = {p.relative_to(SRC).as_posix(): modified(m) for p, m in articles()}
+    if lastmod:
+        lastmod[ARTICLES_INDEX] = articles()[0][1]["date"]
+    urls = ""
+    for rel in sorted(p.relative_to(SRC).as_posix() for p in pages):
+        if rel == NOT_FOUND:
+            continue
+        mod = f"<lastmod>{lastmod[rel]}</lastmod>" if rel in lastmod else ""
+        urls += f"  <url><loc>{page_url(rel)}</loc>{mod}</url>\n"
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"{urls}</urlset>\n")
