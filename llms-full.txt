@@ -380,6 +380,11 @@ View repo → <https://github.com/crossecute/forge-attest>
 #### agent-skills
 Claude skills built from real use: scheduled least-privilege agents with tested, standard-library-only Python checks. Installs as a plugin marketplace.
 View repo → <https://github.com/pegahcarter/agent-skills>
+2026 · JavaScript
+
+#### Claude and Google MCP setup guide
+How to connect Claude to Gmail, Google Tasks, Calendar, Drive and more through Google's MCP servers. Pick your services and copy the APIs, scopes and server URLs.
+Open guide → <https://pegahcarter.github.io/claude-google-mcp-guide/>
 2026 · Markdown
 
 #### Global CLAUDE.md
@@ -414,7 +419,8 @@ Merged commits to projects I depend on, fixing tooling or upstreaming fixes foun
 
 ### Trading and data tools
 Before smart contracts I spent two years building quantitative trading and data tools in Python, Go and JavaScript.
-- TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – present Technical-analysis library on PyPI with 150 GitHub stars: Chaikin Money Flow, TD Sequential, Renko, Ichimoku, Bollinger Bands and more, vectorized with NumPy.
+- TA-Indicators <https://github.com/pegahcarter/ta-indicators> 2018 – present Technical-analysis library on PyPI with 150 GitHub stars: Chaikin Money Flow, TD Sequential, Renko, Ichimoku, Bollinger Bands and more, vectorized with NumPy. See the TA-Indicators docs <https://pegahcarter.github.io/ta-indicators/>.
+- Intro to Technical Analysis <https://pegahcarter.github.io/technical-analysis-intro/> 2026 An interactive introduction to reading price charts, for people who trade on the news. The lessons use real prices and mark where each rule would have bought and sold.
 - rebalance <https://github.com/pegahcarter/rebalance> 2019 Rebalance and backtest a crypto portfolio, with a React front end.
 - crypto_ohlcv <https://github.com/pegahcarter/crypto_ohlcv> 2020 Save historical crypto OHLCV data locally from exchange APIs.
 - FART set <https://github.com/pegahcarter/token-sets> 2020 A TokenSets strategy I built and managed: weekly ETH/cDAI rebalancing on 50/100/200-hour moving-average signals, with backtests showing about 60% lower volatility than holding ETH.
