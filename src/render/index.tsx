@@ -3,7 +3,7 @@ import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { App } from "../App";
 import type { ArticleMeta, PageMeta, SiteConfig } from "../types";
 import { byDate, parseArticle } from "./articles";
-import { Document, type Assets, type PageData } from "./document";
+import { Document, Redirect, type Assets, type PageData } from "./document";
 import { ORIGIN } from "./origin";
 import { htmlToText } from "./text";
 
@@ -87,19 +87,10 @@ export function renderPage(page: Page, assets: Assets): string {
   ) + "\n";
 }
 
-/** Sends an old URL to its new one, keeping the query and hash. */
-function renderRedirect(to: string): string {
+function renderRedirect(page: Page): string {
+  const { site, meta, article } = page;
   return "<!doctype html>\n" + renderToStaticMarkup(
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <title>Page moved</title>
-        <link rel="canonical" href={ORIGIN + to} />
-        <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(to)}+location.search+location.hash)` }} />
-        <meta httpEquiv="refresh" content={`0; url=${to}`} />
-      </head>
-      <body><a href={to}>This page moved.</a></body>
-    </html>,
+    <Redirect to={pagePath(page)} site={site} url={pageUrl(page)} meta={meta} article={article} />,
   ) + "\n";
 }
 
@@ -152,9 +143,7 @@ export function supportFiles(): Record<string, string> {
     for (const path of site.oldPaths ?? []) {
       const target = own.find((page) => page.path === folder(path.replace(/\.html$/, "")));
       if (!target) throw new Error(`oldPaths: no page for ${path}`);
-      files[`/${path}`] = renderRedirect(pagePath(target));
-      // An index.html under the base is the page itself.
-      if (site.base + path !== `${pagePath(target)}index.html`) files[site.base + path] = files[`/${path}`]!;
+      files[`/${path}`] = renderRedirect(target);
     }
   }
   return files;
