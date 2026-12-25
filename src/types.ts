@@ -29,8 +29,8 @@ export interface SiteConfig {
     /** Pages listed in llms.txt whose text is left out of llms-full.txt. */
     skipText: string[];
   };
-  /** `.html` files that pages were once served from, at the domain root and later under
-      `base`. Both addresses redirect to the page's current one. */
+  /** `.html` files at the domain root that pages were once served from. Each redirects to
+      the page's current address. */
   oldPaths?: string[];
 }
 

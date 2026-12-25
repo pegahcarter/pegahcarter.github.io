@@ -16,7 +16,7 @@ Personal sites built from shared React components, served by GitHub Pages. Carte
 | `scripts/og_card.py` | Renders `assets/img/og-card.png`, the link-preview image |
 | `assets/css`, `assets/fonts`, `assets/img` | Served as-is and shared by every site |
 | `assets/build/`, `carter/` | Generated output, committed so Pages serves it without a build step. Each build replaces both directories |
-| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the old addresses in `oldPaths` to the pages under `/carter/`. The build doesn't delete these, so when you remove a path from the list, delete its file too. `carter/` has the same redirects for the `.html` addresses under it |
+| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the old addresses in `oldPaths` to the pages under `/carter/`. The build doesn't delete these, so when you remove a path from the list, delete its file too |
 | `sitemap.xml`, `robots.txt` | Generated; crawlers read them only at the domain root |
 
 ## Editing
@@ -33,7 +33,7 @@ pnpm build
 
 `pnpm preview` serves the built files.
 
-Each page is written as a folder's `index.html`, so `/carter/projects` and `/carter/projects/` both load it. Links between pages start with the site's `base` and end in a slash, for example `` `${base}projects/` ``. The build fails on a link that isn't a page's address.
+Each page is written as a folder's `index.html`, so `/carter/projects` and `/carter/projects/` both load it. Don't put a `projects.html` beside the folder: Pages would serve that file at `/carter/projects`. Links between pages start with the site's `base` and end in a slash, for example `` `${base}projects/` ``. The build fails on a link that isn't a page's address.
 
 ## Adding a site
 

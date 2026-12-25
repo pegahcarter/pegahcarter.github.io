@@ -45,7 +45,9 @@ function Font({ name }: { name: string }) {
   return <link rel="preload" href={`/assets/fonts/${name}.woff2`} as="font" type="font/woff2" crossOrigin="" />;
 }
 
-function StructuredData({ site, url, meta, article }: Pick<Props, "site" | "url" | "meta" | "article">): ReactNode {
+type AboutPage = Pick<Props, "site" | "url" | "meta" | "article">;
+
+function StructuredData({ site, url, meta, article }: AboutPage): ReactNode {
   const home = ORIGIN + site.base;
   const person = { "@type": "Person", name: site.name, url: home };
   if (article) {
@@ -75,25 +77,51 @@ function StructuredData({ site, url, meta, article }: Pick<Props, "site" | "url"
   return null;
 }
 
+/** What browser tabs, search results and link previews show for a page. */
+function Preview({ site, url, meta, article }: AboutPage) {
+  return (
+    <>
+      <title>{meta.title}</title>
+      <meta name="description" content={meta.description} />
+      <meta property="og:title" content={meta.title} />
+      <meta property="og:description" content={meta.description} />
+      <meta property="og:type" content={article ? "article" : "website"} />
+      <link rel="canonical" href={url} />
+      <meta property="og:url" content={url} />
+      <meta property="og:site_name" content={site.name} />
+      <meta property="og:image" content={ORIGIN + site.ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={site.ogImageAlt} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  );
+}
+
+/** Sends an old URL to `to`, keeping the query and hash. It has the page's own title and
+    preview tags and an empty body, so the visitor and link previews see only the page. */
+export function Redirect({ to, ...page }: AboutPage & { to: string }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(to)}+location.search+location.hash)` }} />
+        <meta httpEquiv="refresh" content={`0; url=${to}`} />
+        <Preview {...page} />
+        <meta name="color-scheme" content="light dark" />
+      </head>
+      <body><noscript><a href={to}>{page.meta.title}</a></noscript></body>
+    </html>
+  );
+}
+
 export function Document({ site, url, meta, article, data, assets, body }: Props) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{meta.title}</title>
-        <meta name="description" content={meta.description} />
-        <meta property="og:title" content={meta.title} />
-        <meta property="og:description" content={meta.description} />
-        <meta property="og:type" content={article ? "article" : "website"} />
-        <link rel="canonical" href={url} />
-        <meta property="og:url" content={url} />
-        <meta property="og:site_name" content={site.name} />
-        <meta property="og:image" content={ORIGIN + site.ogImage} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={site.ogImageAlt} />
-        <meta name="twitter:card" content="summary_large_image" />
+        <Preview site={site} url={url} meta={meta} article={article} />
         <StructuredData site={site} url={url} meta={meta} article={article} />
         <meta name="color-scheme" content="light dark" />
         <link rel="icon" href={favicon(site.initials)} />
