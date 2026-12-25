@@ -1,34 +1,47 @@
 # pegahcarter.github.io
 
-Personal portfolio and resume, served by GitHub Pages at https://pegahcarter.github.io.
+Personal sites built from shared React components, served by GitHub Pages. Carter's portfolio and resume is at https://pegahcarter.github.io/carter/. Nothing is served at the domain root or at `/pegah`.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `src/layout.html` | Shared page shell: head, header, nav, footer |
-| `src/pages/**/*.html` | Page content, each with a `title` / `description` / `nav` header comment |
-| `src/pages/articles/index.html` | The articles index; `build.py` fills its list from the article sources, newest first |
-| `src/pages/articles/<slug>.html` | One article each, with extra `date` and `summary` header fields and an optional `updated` |
-| `build.py` | Renders `src/pages` through the layout into the repo root, and writes `llms.txt`, `llms-full.txt`, `sitemap.xml` and `robots.txt` |
+| `src/components/`, `src/hooks/` | Shared components and their behavior. They hold no personal content; it comes in through props and the site config |
+| `src/sites/<person>/site.ts` | One person's config: base path, name, nav, footer links, link-preview image, "ask your AI" prompt |
+| `src/sites/<person>/pages/**/*.tsx` | Pages. Each exports `meta` (title, description, nav key) and a default component |
+| `src/sites/<person>/articles/<slug>.html` | One article each: a header comment, then the body |
+| `src/render/` | Renders pages to HTML, with SEO tags, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt` and redirects |
+| `src/client.tsx` | Hydrates the page in the browser |
+| `build.ts` | Bundles the browser code and writes every generated file |
 | `scripts/og_card.py` | Renders `assets/img/og-card.png`, the link-preview image |
-| `assets/` | CSS, JS, fonts and diagram images, served as-is |
-| `*.html`, `work/*.html`, `articles/*.html` | Generated output, committed so Pages serves it without a build step |
-| `llms.txt`, `llms-full.txt` | Generated page index and page text for AI assistants |
-| `sitemap.xml`, `robots.txt`, `404.html` | Generated; the 404 page uses absolute links because Pages serves it at any path |
+| `assets/css`, `assets/fonts`, `assets/img` | Served as-is and shared by every site |
+| `assets/build/`, `carter/` | Generated output, committed so Pages serves it without a build step. Each build replaces both directories |
+| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the root paths in `movedFromRoot` to the same pages under `/carter/` |
+| `sitemap.xml`, `robots.txt` | Generated; crawlers read them only at the domain root |
 
 ## Editing
 
-Edit files under `src/`, then rebuild and commit the generated pages with them:
-
 ```bash
-python3 build.py
+pnpm install --frozen-lockfile
 ```
 
+`pnpm dev` serves the pages at http://localhost:5173/carter/ and reloads on edits. Before committing, rebuild and commit the generated files with the source:
+
+```bash
+pnpm build
+```
+
+`pnpm preview` serves the built files.
+
+Links between pages start with the site's `base`, for example `` `${base}projects.html` ``.
+
+## Adding a site
+
+Create `src/sites/<person>/site.ts` exporting `site: SiteConfig`, and `src/sites/<person>/pages/index.tsx`. The build picks up the directory and writes the pages under the config's `base`. For articles, add `pages/articles/index.tsx` and `pages/articles/[slug].tsx` as in `src/sites/carter`. `ContactForm` needs that person's own Web3Forms access key, because the key decides which inbox gets the message.
 
 ## Articles
 
-To add one, copy the template below to `src/pages/articles/<slug>.html`, fill it in, and run `python3 build.py`. The build adds the article to `/articles/`, `llms.txt`, `llms-full.txt` and `sitemap.xml`. Commit the source and the generated files together.
+To add one, copy the template below to `src/sites/carter/articles/<slug>.html`, fill it in, and run `pnpm build`. The build adds the article to `/carter/articles/`, `llms.txt`, `llms-full.txt` and `sitemap.xml`. Commit the source and the generated files together.
 
 Template (the header comment is required; everything after it is the article body):
 

@@ -246,8 +246,8 @@ a.card:hover .more { text-decoration: underline; }
 .repos a { text-decoration: none; }
 .repos a:hover { text-decoration: underline; }
 .repos span { color: var(--text-3); margin-left: 4px; }
-/* Timeline rails (desktop): a track, a fill whose height site.js sets from scroll
-   position (--fill), and a dot per entry that site.js marks .lit once passed.
+/* Timeline rails (desktop): a track, a fill whose height useTimelineFill sets
+   from scroll position (--fill), and a dot per entry that it marks .lit once passed.
    --rail-x is the rail's center measured from the timeline's left edge. */
 @media (min-width: 641px) {
   .timeline { --rail-x: 170px; --dot-y: 28px; }
@@ -271,7 +271,7 @@ a.card:hover .more { text-decoration: underline; }
   :root:not(.js) .timeline > li::before { background: var(--bar); border-color: var(--bar); }
 }
 
-/* Scroll reveals. site.js adds .reveal only to elements that start below the fold,
+/* Scroll reveals. useReveal adds .reveal only to elements that start below the fold,
    so nothing visible at first paint is hidden, and nothing is hidden without JS. */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .45s ease-out, transform .45s ease-out; transition-delay: var(--delay, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
