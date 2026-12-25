@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime-Q76f5ou7.js";var e=t();function n({eyebrow:t,title:n,lede:r,children:i}){return e.jsxs(`section`,{className:`page-head`,children:[e.jsx(`p`,{className:`eyebrow`,children:t}),e.jsx(`h1`,{children:n}),r&&e.jsx(`p`,{className:`lede`,children:r}),i]})}export{n as t};

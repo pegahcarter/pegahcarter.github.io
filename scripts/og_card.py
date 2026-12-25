@@ -34,7 +34,7 @@ def main() -> None:
     d.rounded_rectangle((x0, y0, x0 + m, y0 + m), radius=22, fill="#257de0")
     d.text((x0 + m / 2, y0 + m / 2 + 2), "CC", font=font("NotoSans-Bold.ttf", 44), fill="white", anchor="mm")
 
-    d.text((pad, pad + 6), "pegahcarter.github.io", font=font("NotoSansMono-Medium.ttf", 28), fill=ACCENT)
+    d.text((pad, pad + 6), "pegahcarter.github.io/carter", font=font("NotoSansMono-Medium.ttf", 28), fill=ACCENT)
     d.text((pad - 4, 228), "Carter Carlson", font=font("NotoSans-Bold.ttf", 96), fill=TEXT, anchor="ls")
     d.text((pad, 300), "AI Engineer · Software Engineer", font=font("NotoSans-Medium.ttf", 42), fill=TEXT_2, anchor="ls")
     body = font("NotoSans-Regular.ttf", 34)
