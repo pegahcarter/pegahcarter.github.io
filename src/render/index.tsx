@@ -15,7 +15,7 @@ interface PageModule {
 export interface Page {
   siteId: string;
   site: SiteConfig;
-  /** Output path under the site's base, such as "work/frax.html". */
+  /** Folder under the site's base, such as "work/frax/"; empty for the home page. */
   path: string;
   /** Module path under the site's pages directory, without the extension. */
   module: string;
@@ -33,6 +33,9 @@ export interface Page {
 
 const ARTICLE_MODULE = "articles/[slug]";
 const ARTICLES_INDEX = "articles/index";
+
+/** "work/frax" is served from "work/frax/", and "articles/index" from "articles/". */
+const folder = (name: string) => `${name}/`.replace(/(^|\/)index\/$/, "$1");
 
 const siteModules = import.meta.glob<SiteConfig>("../sites/*/site.ts", { eager: true, import: "site" });
 const pageModules = import.meta.glob<PageModule>("../sites/*/pages/**/*.tsx", { eager: true });
@@ -52,11 +55,11 @@ function sitePages(siteId: string, site: SiteConfig): Page[] {
       const shared = { siteId, site, module, Component };
       if (module === ARTICLE_MODULE) {
         return articles.map(({ article, meta, html }) => ({
-          ...shared, path: `articles/${article.slug}.html`, meta, props: { article }, article, html, lastmod: article.modified,
+          ...shared, path: folder(`articles/${article.slug}`), meta, props: { article }, article, html, lastmod: article.modified,
         }));
       }
       if (!meta) throw new Error(`${file}: page needs a 'meta' export`);
-      const page: Page = { ...shared, path: `${module}.html`, meta, props: {} };
+      const page: Page = { ...shared, path: folder(module), meta, props: {} };
       if (module === ARTICLES_INDEX) {
         page.props = { articles: articles.map(({ article }) => article) };
         page.lastmod = articles[0]?.article.date;
@@ -67,10 +70,9 @@ function sitePages(siteId: string, site: SiteConfig): Page[] {
 
 export const pages: Page[] = Object.entries(siteModules).flatMap(([file, site]) => sitePages(file.split("/")[2]!, site));
 
-/** Root-relative URL; a directory's index page is the directory itself. */
-export function pagePath({ site, path }: Page): string {
-  return site.base + path.replace(/(^|\/)index\.html$/, "$1");
-}
+/** Root-relative URL. It ends in a slash because each page is a folder's index.html, which
+    lets GitHub Pages answer with or without the slash. */
+export const pagePath = ({ site, path }: Page) => site.base + path;
 
 const pageUrl = (page: Page) => ORIGIN + pagePath(page);
 
@@ -104,11 +106,11 @@ function renderRedirect(to: string): string {
 function llmsFiles(site: SiteConfig, sitePages: Page[]): Record<string, string> {
   // Articles follow their index, newest first, which is the order sitePages has them in.
   const order = site.llms.order.flatMap((path) =>
-    path === `${ARTICLES_INDEX}.html` ? [path, ...sitePages.filter((p) => p.article).map((p) => p.path)] : [path]);
+    path === folder(ARTICLES_INDEX) ? [path, ...sitePages.filter((p) => p.article).map((p) => p.path)] : [path]);
   const rank = (page: Page) => (order.includes(page.path) ? order.indexOf(page.path) : order.length);
   const sorted = sitePages.toSorted((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path));
 
-  const home = sitePages.find((page) => page.path === "index.html")!;
+  const home = sitePages.find((page) => page.path === "")!;
   const index = [
     `# ${site.name}`, "", `> ${home.meta.description}`, "",
     `Full text of every page: ${ORIGIN}${site.base}llms-full.txt`, "", "## Pages", "",
@@ -147,10 +149,12 @@ export function supportFiles(): Record<string, string> {
   for (const site of Object.values(siteModules)) {
     const own = pages.filter((page) => page.site === site);
     Object.assign(files, llmsFiles(site, own));
-    for (const path of site.movedFromRoot ?? []) {
-      const target = own.find((page) => page.path === path);
-      if (!target) throw new Error(`movedFromRoot: no page at ${site.base}${path}`);
+    for (const path of site.oldPaths ?? []) {
+      const target = own.find((page) => page.path === folder(path.replace(/\.html$/, "")));
+      if (!target) throw new Error(`oldPaths: no page for ${path}`);
       files[`/${path}`] = renderRedirect(pagePath(target));
+      // An index.html under the base is the page itself.
+      if (site.base + path !== `${pagePath(target)}index.html`) files[site.base + path] = files[`/${path}`]!;
     }
   }
   return files;

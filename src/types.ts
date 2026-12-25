@@ -23,14 +23,15 @@ export interface SiteConfig {
   askPrompt: string;
   llms: {
     fullTitle: string;
-    /** Page order in llms.txt; pages missing here follow alphabetically. */
+    /** Page order in llms.txt, as paths under `base` ("" is the home page). Pages missing
+        here follow alphabetically. */
     order: string[];
     /** Pages listed in llms.txt whose text is left out of llms-full.txt. */
     skipText: string[];
   };
-  /** Paths served at the domain root before the site had its own base path. Each gets a
-      redirect to the same path under `base`. */
-  movedFromRoot?: string[];
+  /** `.html` files that pages were once served from, at the domain root and later under
+      `base`. Both addresses redirect to the page's current one. */
+  oldPaths?: string[];
 }
 
 export interface PageMeta {

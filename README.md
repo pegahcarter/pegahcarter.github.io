@@ -16,7 +16,7 @@ Personal sites built from shared React components, served by GitHub Pages. Carte
 | `scripts/og_card.py` | Renders `assets/img/og-card.png`, the link-preview image |
 | `assets/css`, `assets/fonts`, `assets/img` | Served as-is and shared by every site |
 | `assets/build/`, `carter/` | Generated output, committed so Pages serves it without a build step. Each build replaces both directories |
-| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the root paths in `movedFromRoot` to the same pages under `/carter/`. The build doesn't delete these, so when you remove a path from the list, delete its file too |
+| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the old addresses in `oldPaths` to the pages under `/carter/`. The build doesn't delete these, so when you remove a path from the list, delete its file too. `carter/` has the same redirects for the `.html` addresses under it |
 | `sitemap.xml`, `robots.txt` | Generated; crawlers read them only at the domain root |
 
 ## Editing
@@ -33,7 +33,7 @@ pnpm build
 
 `pnpm preview` serves the built files.
 
-Links between pages start with the site's `base`, for example `` `${base}projects.html` ``.
+Each page is written as a folder's `index.html`, so `/carter/projects` and `/carter/projects/` both load it. Links between pages start with the site's `base` and end in a slash, for example `` `${base}projects/` ``. The build fails on a link that isn't a page's address.
 
 ## Adding a site
 
@@ -68,4 +68,4 @@ summary: One line shown under the title on the articles index.
 
 After a meaningful edit to a published article, add `updated: YYYY-MM-DD` to its header. It has the same format and can't be earlier than `date`. It adds an "Updated" date under the article's title and sets its `lastmod` in `sitemap.xml` and the modified date in its metadata. Without it, the page shows only `date`, and the other two use `date`. Skip it for typo fixes. The articles index uses the newest article's `date`, and other pages have no `lastmod` because the build has no reliable date for them.
 
-The article heading is the `title` without the ` · Carter Carlson` suffix. Link to other pages with `{{root}}`, for example `{{root}}projects.html`.
+The article heading is the `title` without the ` · Carter Carlson` suffix. Link to other pages with `{{root}}`, for example `{{root}}projects/`.

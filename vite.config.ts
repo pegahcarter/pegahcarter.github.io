@@ -10,7 +10,8 @@ function renderPages(): Plugin {
         try {
           const path = new URL(req.url ?? "/", "http://localhost").pathname;
           const render = (await server.ssrLoadModule("/src/render/index.tsx")) as typeof import("./src/render/index.tsx");
-          const page = render.pages.find((p) => path === render.pagePath(p) || path === p.site.base + p.path);
+          const address = path.replace(/index\.html$/, "").replace(/\/?$/, "/");
+          const page = render.pages.find((p) => address === render.pagePath(p));
           if (!page) return next();
           const html = render.renderPage(page, { script: "/src/client.tsx", preload: [] });
           res.setHeader("Content-Type", "text/html");

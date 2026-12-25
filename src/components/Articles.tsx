@@ -14,7 +14,7 @@ export function ArticleList({ articles, base }: { articles: ArticleMeta[]; base:
       {articles.map((article) => (
         <Card
           key={article.slug}
-          href={`${base}articles/${article.slug}.html`}
+          href={`${base}articles/${article.slug}/`}
           meta={<Time iso={article.date} />}
           title={article.heading}
           more="Read article"

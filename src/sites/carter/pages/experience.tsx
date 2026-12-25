@@ -26,7 +26,7 @@ export default function Experience() {
           title="Crossecute"
           subtitle="AI Engineer · Solidity, TypeScript, Python, Bash"
           about="Crossecute is cross-chain governance for Safes, wallets and DAOs: approve an operation once on a home chain, and it executes on every other chain it targets."
-          deep={{ href: `${base}work/crossecute.html`, label: "Crossecute deep dive" }}
+          deep={{ href: `${base}work/crossecute/`, label: "Crossecute deep dive" }}
         >
           <li>Integrated three LLMs (Claude, Codex, Copilot) with model selection for tiered development and integrity enforcement.</li>
           <li>Published agent skills based on least-privileged access, MCP calls, and idempotent checks to minimize token consumption.</li>
@@ -41,7 +41,7 @@ export default function Experience() {
           title="Frax Finance"
           subtitle="Senior Software Engineer · Solidity, Rust, TypeScript, JavaScript, Bash"
           about="Frax Finance runs a family of DeFi products: the frxUSD stablecoin, frxETH liquid staking, Fraxlend, and Fraxtal, its own layer-2 chain."
-          deep={{ href: `${base}work/frax.html`, label: "Frax deep dive with architecture diagrams" }}
+          deep={{ href: `${base}work/frax/`, label: "Frax deep dive with architecture diagrams" }}
         >
           <li>Introduced AI standards to the team and drove the secure integration of AI agents, protecting and maintaining sensitive codebases across an organization of a dozen engineers.</li>
           <li>Codified engineering standards across the org for testing, deployments, Git and code review (scripted deploys, script-driven tests, upgrade safety), with versioned releases and pinned dependencies.</li>
@@ -80,7 +80,7 @@ export default function Experience() {
           title="Velodrome"
           subtitle="Software Engineer · Solidity"
           about="Velodrome is a decentralized exchange on Optimism where people who lock its VELO token vote on which trading pools receive new token rewards."
-          deep={{ href: `${base}work/velodrome.html`, label: "Velodrome deep dive" }}
+          deep={{ href: `${base}work/velodrome/`, label: "Velodrome deep dive" }}
         >
           <li>Hired as a consultant to fix an issue that had costs exceeding revenue and would have bankrupted the company. Joined the core team full time after the fix.</li>
           <li>Co-authored and shipped a trading platform that became its network's largest (24K peak daily active addresses) and migrated $100M. Aerodrome, built on its v2 contracts, later held over $1B at peak and reached 900K unique addresses.</li>
