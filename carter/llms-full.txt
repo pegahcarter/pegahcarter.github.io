@@ -121,7 +121,7 @@ You made it to the end. To grab my attention, tell me about your latest gardenin
 ---
 
 # Experience · Carter Carlson
-URL: https://pegahcarter.github.io/carter/experience.html
+URL: https://pegahcarter.github.io/carter/experience/
 
 Experience
 
@@ -244,7 +244,7 @@ B.S., Non-profit Management
 ---
 
 # Crossecute · Carter Carlson
-URL: https://pegahcarter.github.io/carter/work/crossecute.html
+URL: https://pegahcarter.github.io/carter/work/crossecute/
 
 Experience / Crossecute
 
@@ -287,7 +287,7 @@ I also submitted private vulnerability reports to open-source repositories.
 ---
 
 # Frax Finance · Carter Carlson
-URL: https://pegahcarter.github.io/carter/work/frax.html
+URL: https://pegahcarter.github.io/carter/work/frax/
 
 Experience / Frax Finance
 
@@ -331,7 +331,7 @@ I introduced AI standards to the team and drove the secure integration of AI age
 ---
 
 # Velodrome · Carter Carlson
-URL: https://pegahcarter.github.io/carter/work/velodrome.html
+URL: https://pegahcarter.github.io/carter/work/velodrome/
 
 Experience / Velodrome
 
@@ -362,7 +362,7 @@ Unit, integration, end-to-end and fuzz suites in Foundry, plus test deployments 
 ---
 
 # Projects · Carter Carlson
-URL: https://pegahcarter.github.io/carter/projects.html
+URL: https://pegahcarter.github.io/carter/projects/
 
 Projects
 
@@ -465,7 +465,7 @@ Read article →
 ---
 
 # Why Claude Code's sandbox failed on Ubuntu 26.04, and what I changed · Carter Carlson
-URL: https://pegahcarter.github.io/carter/articles/claude-code-sandbox-ubuntu-apparmor.html
+URL: https://pegahcarter.github.io/carter/articles/claude-code-sandbox-ubuntu-apparmor/
 Published: 2026-12-21
 
 Articles
@@ -519,7 +519,7 @@ Test with Claude Code itself. A manual unshare -U test inside bwrap still failed
 ---
 
 # Never trust your dependencies: what vendoring safe_hashes.sh taught me · Carter Carlson
-URL: https://pegahcarter.github.io/carter/articles/never-trust-your-dependencies.html
+URL: https://pegahcarter.github.io/carter/articles/never-trust-your-dependencies/
 Published: 2026-12-21
 
 Articles
@@ -560,7 +560,7 @@ My takeaway: recent exploits regarding broken dependencies have opened up the do
 ---
 
 # Resume · Carter Carlson
-URL: https://pegahcarter.github.io/carter/resume.html
+URL: https://pegahcarter.github.io/carter/resume/
 
 Resume
 

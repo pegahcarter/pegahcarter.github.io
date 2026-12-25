@@ -1,0 +1,1 @@
+import{t}from"./Articles-BTibZbyG.js";import{i}from"./site-Dn_MAB1r.js";import{t as n}from"./jsx-runtime-Q76f5ou7.js";var r=n();function e({article:n,html:e}){return r.jsx(t,{article:n,html:e,base:i})}export{e as default};

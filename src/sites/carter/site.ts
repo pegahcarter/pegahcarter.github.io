@@ -17,17 +17,17 @@ export const site: SiteConfig = {
   jobTitle: "Software Engineer",
   nav: [
     { key: "home", label: "Home", href: base },
-    { key: "experience", label: "Experience", href: `${base}experience.html` },
-    { key: "projects", label: "Projects", href: `${base}projects.html` },
+    { key: "experience", label: "Experience", href: `${base}experience/` },
+    { key: "projects", label: "Projects", href: `${base}projects/` },
     { key: "articles", label: "Articles", href: `${base}articles/` },
-    { key: "resume", label: "Resume", href: `${base}resume.html` },
-    { key: "contact", label: "Contact", href: `${base}contact.html` },
+    { key: "resume", label: "Resume", href: `${base}resume/` },
+    { key: "contact", label: "Contact", href: `${base}contact/` },
   ],
   footerLinks: [
     { label: "GitHub", href: GITHUB },
     { label: "Crossecute", href: "https://github.com/crossecute" },
-    { label: "Resume", href: `${base}resume.html` },
-    { label: "Contact", href: `${base}contact.html` },
+    { label: "Resume", href: `${base}resume/` },
+    { label: "Contact", href: `${base}contact/` },
   ],
   ogImage: "/assets/img/og-card.png",
   ogImageAlt: "Carter Carlson, AI Engineer and Software Engineer",
@@ -39,12 +39,12 @@ export const site: SiteConfig = {
   llms: {
     fullTitle: "Carter Carlson: portfolio and resume",
     order: [
-      "index.html", "experience.html", "work/crossecute.html", "work/frax.html", "work/velodrome.html",
-      "projects.html", "articles/index.html", "resume.html", "contact.html",
+      "", "experience/", "work/crossecute/", "work/frax/", "work/velodrome/",
+      "projects/", "articles/", "resume/", "contact/",
     ],
-    skipText: ["contact.html"],
+    skipText: ["contact/"],
   },
-  movedFromRoot: [
+  oldPaths: [
     "index.html", "experience.html", "projects.html", "resume.html", "contact.html",
     "work/crossecute.html", "work/frax.html", "work/velodrome.html",
     "articles/index.html", "articles/claude-code-sandbox-ubuntu-apparmor.html",

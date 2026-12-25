@@ -18,8 +18,8 @@ export default function Home() {
     <>
       <Hero eyebrow="California" name="Carter Carlson" role="AI Engineer · Software Engineer" intro={INTRO}>
         <Buttons>
-          <ButtonLink href={`${base}resume.html`} primary>View resume</ButtonLink>
-          <ButtonLink href={`${base}contact.html`}>Get in touch</ButtonLink>
+          <ButtonLink href={`${base}resume/`} primary>View resume</ButtonLink>
+          <ButtonLink href={`${base}contact/`}>Get in touch</ButtonLink>
           <ButtonLink href="https://github.com/pegahcarter">GitHub</ButtonLink>
         </Buttons>
       </Hero>
@@ -39,7 +39,7 @@ export default function Home() {
       <LabelledSection id="work" label="Selected work">
         <CardGrid>
           <Card
-            href={`${base}work/crossecute.html`}
+            href={`${base}work/crossecute/`}
             meta="2025 – present · AI Engineer"
             title="Crossecute"
             tags={["Solidity", "TypeScript", "Foundry", "Multi-agent CI"]}
@@ -48,7 +48,7 @@ export default function Home() {
             Cross-chain governance for Safes, wallets and DAOs: approve on one chain, execute on many. Protocol, SDK and a GitHub Action that proves a Safe transaction matches its script.
           </Card>
           <Card
-            href={`${base}work/frax.html`}
+            href={`${base}work/frax/`}
             meta="2023 – 2026 · Senior Software Engineer"
             title="Frax Finance"
             tags={["Solidity", "Rust / Anchor", "TypeScript", "LayerZero"]}
@@ -57,7 +57,7 @@ export default function Home() {
             Led the deployment of the messaging layer that moved $250M across two dozen networks, including EVM chains, Solana and Aptos. Lead engineer on FXB bonds, core engineer on BAMM, FraxNet and Fraxtal.
           </Card>
           <Card
-            href={`${base}work/velodrome.html`}
+            href={`${base}work/velodrome/`}
             meta="2022 – 2023 · Software Engineer"
             title="Velodrome"
             tags={["Solidity", "Foundry", "Fuzzing"]}
@@ -85,7 +85,7 @@ export default function Home() {
             year={2026}
             commits="1,663"
             title="Crossecute: protocol, SDK and forge-attest"
-            href={`${base}work/crossecute.html`}
+            href={`${base}work/crossecute/`}
             repos={[
               ["crossecute/protocol", "1,012"],
               ["crossecute/sdk", "262"],
@@ -96,7 +96,7 @@ export default function Home() {
             year={2025}
             commits="130"
             title="Frax cross-chain tokens and Hop V2"
-            href={`${base}work/frax.html`}
+            href={`${base}work/frax/`}
             repos={[
               ["FraxFinance/frax-oft-upgradeable", "42"],
               ["FraxFinance/hop-v2", "25"],
@@ -107,7 +107,7 @@ export default function Home() {
             year={2024}
             commits="157"
             title="Frax, plus Aut Labs consulting"
-            href={`${base}experience.html#aut-labs`}
+            href={`${base}experience/#aut-labs`}
             repos={[
               ["Aut-Labs/contracts", "71"],
               ["FraxFinance/frax-oft-upgradeable", "25"],
@@ -118,7 +118,7 @@ export default function Home() {
             year={2023}
             commits="97"
             title="Velodrome v2 launch, then Frax in October"
-            href={`${base}work/velodrome.html`}
+            href={`${base}work/velodrome/`}
             repos={[
               ["velodrome-finance/contracts", "54"],
               ["velodrome-finance/relay", "15"],
@@ -129,7 +129,7 @@ export default function Home() {
             year={2022}
             commits="331"
             title="Shipped MeTokens, then Velodrome in September"
-            href={`${base}experience.html#metokens`}
+            href={`${base}experience/#metokens`}
             repos={[
               ["meTokens/meTokens-core", "268"],
             ]}
@@ -138,7 +138,7 @@ export default function Home() {
             year={2021}
             commits="755"
             title="Founding engineer at MeTokens, and Best Practicers reviews"
-            href={`${base}experience.html#metokens`}
+            href={`${base}experience/#metokens`}
             repos={[
               ["meTokens/meTokens-core", "625"],
               ["best-practicers/reviews", "79"],
@@ -148,7 +148,7 @@ export default function Home() {
             year={2020}
             commits="787"
             title="TokenSets strategy, TA-Indicators and first audits"
-            href={`${base}projects.html#trading`}
+            href={`${base}projects/#trading`}
             repos={[
               ["pegahcarter/token-sets", "174"],
               ["pegahcarter/All-Things-TA", "131"],
@@ -159,7 +159,7 @@ export default function Home() {
             year={2019}
             commits="963"
             title="AllThingsTA trading systems and the TA-Indicators library"
-            href={`${base}experience.html#allthingsta`}
+            href={`${base}experience/#allthingsta`}
             repos={[
               ["pegahcarter/All-Things-TA", "258"],
               ["pegahcarter/rebalance", "95"],
@@ -170,7 +170,7 @@ export default function Home() {
             year={2018}
             commits="441"
             title="Data science: Thinkful, Walgreens and Thresholds"
-            href={`${base}experience.html#walgreens`}
+            href={`${base}experience/#walgreens`}
             repos={[
               ["pegahcarter/crypto-simulations", "139"],
               ["pegahcarter/Thinkful__Data-Science", "104"],
@@ -181,7 +181,7 @@ export default function Home() {
             year={2017}
             commits="84"
             title="Udacity full-stack web development"
-            href={`${base}experience.html#education`}
+            href={`${base}experience/#education`}
             repos={[
               ["pegahcarter/Udacity__Full-Stack", "76"],
               ["pegahcarter/catalog-project", "8"],

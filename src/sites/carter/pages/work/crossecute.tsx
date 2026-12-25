@@ -14,7 +14,7 @@ export default function Crossecute() {
   return (
     <>
       <PageHead
-        eyebrow={<><a href={`${base}experience.html`}>Experience</a> / Crossecute</>}
+        eyebrow={<><a href={`${base}experience/`}>Experience</a> / Crossecute</>}
         title="Crossecute"
         lede="AI Engineer at Crossecute, November 2025 to present. Approve on one chain, execute on many: cross-chain governance for Safes, wallets and DAOs, I'm the one engineer building it, with a team of agents."
       >

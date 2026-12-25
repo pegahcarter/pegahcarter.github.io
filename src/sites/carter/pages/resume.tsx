@@ -19,7 +19,7 @@ export default function ResumePage() {
       >
         <Buttons noPrint>
           <PrintButton primary>Download PDF</PrintButton>
-          <ButtonLink href={`${base}experience.html`}>Full history</ButtonLink>
+          <ButtonLink href={`${base}experience/`}>Full history</ButtonLink>
         </Buttons>
       </PageHead>
 

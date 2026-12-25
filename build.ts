@@ -45,10 +45,17 @@ try {
     const needed = [chunkFor(`${site}/site.ts`), chunkFor(`${site}/pages/${page.module}.tsx`)];
     const preload = new Set(needed.flatMap((chunk) => [chunk.fileName, ...chunk.imports]));
     preload.delete(entry.fileName);
-    files[page.site.base + page.path] = render.renderPage(page, {
+    files[`${render.pagePath(page)}index.html`] = render.renderPage(page, {
       script: BUNDLE + entry.fileName,
       preload: [...preload].map((name) => BUNDLE + name),
     });
+  }
+  for (const page of render.pages) {
+    const path = render.pagePath(page);
+    for (const [, href] of files[`${path}index.html`]!.matchAll(/href="(\/[^"#?]*)/g)) {
+      if (!render.siteBases.some((base) => href!.startsWith(base)) || href!.endsWith(".txt")) continue;
+      if (!href!.endsWith("/") || !files[`${href}index.html`]) throw new Error(`${path}: ${href} is not a page address`);
+    }
   }
   for (const base of render.siteBases) await rm(join(ROOT, base), { recursive: true, force: true });
   for (const [path, contents] of Object.entries(files)) await write(path, contents);

@@ -15,7 +15,7 @@ export default function Velodrome() {
   return (
     <>
       <PageHead
-        eyebrow={<><a href={`${base}experience.html`}>Experience</a> / Velodrome</>}
+        eyebrow={<><a href={`${base}experience/`}>Experience</a> / Velodrome</>}
         title="Velodrome"
         lede="Software Engineer, September 2022 to September 2023, first hired as a consultant to fix an issue that threatened the company. Co-author of the Velodrome v2 contracts, which became Optimism's largest trading platform and the foundation for Aerodrome on Base."
       >

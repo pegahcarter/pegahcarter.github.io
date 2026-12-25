@@ -14,7 +14,7 @@ export default function Frax() {
   return (
     <>
       <PageHead
-        eyebrow={<><a href={`${base}experience.html`}>Experience</a> / Frax Finance</>}
+        eyebrow={<><a href={`${base}experience/`}>Experience</a> / Frax Finance</>}
         title="Frax Finance"
         lede="Senior Software Engineer, October 2023 to April 2026. Cross-chain infrastructure, bond and lending protocols, and the engineering standards for a team of a dozen."
       />
