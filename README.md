@@ -1,6 +1,6 @@
 # pegahcarter.github.io
 
-Personal sites built from shared React components, served by GitHub Pages. Carter's portfolio and resume is at https://pegahcarter.github.io/carter/. Nothing is served at the domain root or at `/pegah`.
+Personal sites built from shared React components, served by GitHub Pages. Carter's portfolio and resume is at https://pegahcarter.github.io/carter/. The domain root redirects there until a shared landing page replaces it. Nothing is served at `/pegah`.
 
 ## Layout
 
@@ -16,7 +16,7 @@ Personal sites built from shared React components, served by GitHub Pages. Carte
 | `scripts/og_card.py` | Renders `assets/img/og-card.png`, the link-preview image |
 | `assets/css`, `assets/fonts`, `assets/img` | Served as-is and shared by every site |
 | `assets/build/`, `carter/` | Generated output, committed so Pages serves it without a build step. Each build replaces both directories |
-| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the root paths in `movedFromRoot` to the same pages under `/carter/` |
+| `*.html`, `work/*.html`, `articles/*.html` | Generated redirects from the root paths in `movedFromRoot` to the same pages under `/carter/`. The build doesn't delete these, so when you remove a path from the list, delete its file too |
 | `sitemap.xml`, `robots.txt` | Generated; crawlers read them only at the domain root |
 
 ## Editing

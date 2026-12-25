@@ -45,7 +45,7 @@ export const site: SiteConfig = {
     skipText: ["contact.html"],
   },
   movedFromRoot: [
-    "experience.html", "projects.html", "resume.html", "contact.html",
+    "index.html", "experience.html", "projects.html", "resume.html", "contact.html",
     "work/crossecute.html", "work/frax.html", "work/velodrome.html",
     "articles/index.html", "articles/claude-code-sandbox-ubuntu-apparmor.html",
     "articles/never-trust-your-dependencies.html",
