@@ -451,6 +451,11 @@ Articles
 
 ## Notes from the work
 Write-ups of problems I ran into and how I fixed them, newest first.
+December 28, 2026
+
+#### What changed when I let AI write all the code
+I built a protocol where AI wrote every line. How I planned it, turned AI failures into rules, and checked the work.
+Read article →
 December 21, 2026
 
 #### Why Claude Code's sandbox failed on Ubuntu 26.04, and what I changed
@@ -461,6 +466,77 @@ December 21, 2026
 #### Never trust your dependencies: what vendoring safe_hashes.sh taught me
 A hash-checking script I vendored in forge-attest trusted the data it was given. What I changed in the copy, upstream, and in my own process.
 Read article →
+
+---
+
+# What changed when I let AI write all the code · Carter Carlson
+URL: https://pegahcarter.github.io/carter/articles/letting-ai-write-all-the-code/
+Published: 2026-12-28
+
+Articles
+
+## What changed when I let AI write all the code
+December 28, 2026
+TL;DR: I used to write my own code and let AI help. This year I built a protocol where AI wrote every line.
+Would you let AI write code that controls other people's money? Until this summer, I didn't. I wrote my code by hand and used AI to troubleshoot, or to write small scripts I could review before running.
+Since then I've built Crossecute <https://github.com/crossecute/protocol>, which lets one multisig (a wallet that needs several people to approve) control smart contracts on many chains. AI wrote every line, comment and doc. It isn't in production yet, and this article is less about the protocol than it is about my experience with AI.
+
+### Trust started with AI checking people
+The first thing I let AI build was a guardrail for humans. At Frax, I worked on an upgrade <https://github.com/FraxFinance/frax-oft-upgradeable/pull/101> that sat in our multisigs for about a week while we reviewed each chain by hand. That led to forge-attest <https://github.com/crossecute/forge-attest>, which proves that a queued transaction is exactly what a script produced.
+A person still wrote the script and chose what to sign. The tool enforced that choice, so the point of failure was on the human. That was my baseline for trusting AI with core code.
+The protocol turned this around. Now AI was making the thing, and I was the guardrail.
+
+### My planning grew with the risk
+A small tool got one prompt. The forge-attest plan started with a single message. The first commit landed 83 minutes later.
+A bigger feature got phases. In September I connected the protocol to five messaging providers. I used one master PR <https://github.com/crossecute/protocol/pull/5> as the task list and gave each provider its own PR. The pieces they all needed came first, and nothing reached the main branch until every provider was done.
+The riskiest part got questions before code. In November I wanted other chains to check the multisig owners' signatures themselves, instead of trusting whoever delivered the message. If that was wrong, someone could forge a transaction. I split it into three parts, each depending on the one before:
+- Capture the signatures <https://github.com/crossecute/protocol/issues/107> when the owners approve.
+- Verify them <https://github.com/crossecute/protocol/issues/108> on every other chain.
+- Keep up <https://github.com/crossecute/protocol/issues/109> when the owners change.
+I worked through part 1 for about three days, and the decisions went into the design PR <https://github.com/crossecute/protocol/pull/112>.
+When the questions ran out, I had Claude open a fresh PR <https://github.com/crossecute/protocol/pull/117> with a task list for me to review. I approved it and Claude started on the code. A couple hours later I was back with Codex, answering the questions for part 2.
+That became the pattern: I worked on the next set of decisions while AI wrote the code for the ones I'd already made. By part 3, I asked for a document listing "every possible decision, design choice, and edge case" before any code was written.
+It wasn't a clean process, though. I started building part 2 with some of its questions still open, and later answers kept changing earlier parts:
+- Part 2 needed three things that part 1 didn't have. They went into part 1's branch, then forwarded into part 2.
+- Part 3 showed that owner changes shouldn't affect a contract's address. That undid a decision <https://github.com/crossecute/protocol/issues/148> in part 2. The fix went into part 2 first, then forwarded into part 3.
+If you're building a protocol from scratch, this is the order I'd use:
+- Write down what must never happen. Mine was that a message or an owner change "cannot be forged".
+- Split the work by dependency. Each part should make sense without the next one.
+- Answer the questions before the code. Have the AI ask them one at a time, with pros and cons.
+- Review the task list. For part 3, I told Claude to "stop after you submit the task plan".
+- Plan the next part while this one is built.
+- Fix problems where they started, then carry the fix forward.
+
+### AI failures became the rules
+Before this, my CLAUDE.md (the file that tells Claude how to work) was close to empty. The work I gave AI was small enough that it didn't matter.
+That changed once it was writing core code. In September I asked Claude if it was following my rule on code comments. It wasn't, so I had it add the rule to the repo as well. Two days later I asked, "what exactly did you miss in the last two cycles that you needed to fix?" and had it turn the answer into a general rule.
+Most of my rules started that way. The clearest example is docs and code drifting apart, which happened often. The rule now says that when a fact changes, find every place that states it and fix them all.
+Rules don't guarantee anything, and Claude has broken ones that were already written down. But when a mistake repeats, I can improve the rule instead of correcting the same thing in every chat.
+They now live in my dotfiles <https://github.com/pegahcarter/dotfiles>, which sync whenever I change them. A setup script copies the same file into my cloud environment, so local and cloud sessions follow the same rules. I worked this out on my own project, and I'm grateful I could do that without burdening a team.
+
+### Passing tests weren't enough
+AI also wrote the tests, so it was grading its own work. Some of the most useful checks came from somewhere else:
+- Real chains. Free read-only calls to live contracts showed four problems our mocks had hidden.
+- An outside reviewer. KupiaSec's review <https://github.com/crossecute/protocol/pull/64> found three real bugs. One of our tests had treated the wrong behavior as correct.
+- A second model. Codex reviewed Claude's part 1 code the day it was written. It found a signature problem, which we fixed that day.
+I still read core Solidity myself.
+
+### The tools changed too
+I started with only the Claude CLI. In October I moved to the desktop app, then added the ChatGPT app and used Codex heavily in November. Both were on the basic paid subscriptions.
+ChatGPT was faster and Claude was more thorough. I liked having one write critical code and the other review it. The downside was context: each kept its own memory of our conversations, so some of it was lost whenever I switched.
+I'm sticking with Claude's desktop app. The interface is better, and the rules and permissions are clearer. I've also been moving from my local machine to sandboxed cloud environments, because the isolation is safer. (Getting the sandbox to work locally was its own adventure.)
+
+### What I'd do differently
+- Spend more time on research and design, and less on building. I had to redo working code when a later answer changed the design.
+- Set the documentation rules on day one, before there's anything to drift.
+- Keep decisions in the repo, where any model can read them.
+
+### My takeaway
+- How much I trust AI depends on what I put around it.
+- Plan more when more can go wrong.
+- Write a rule when it fails, and look for silent failures often.
+- Have something other than the author check the work.
+← All articles
 
 ---
 
