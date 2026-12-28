@@ -45,7 +45,7 @@ summary: Where the idea for one multisig across every chain came from, what I ch
 <p>There are about 2.5 lines of tests for every line of source. That sounds good, but it doesn't tell you much when the same AI wrote both. Here are my sanity checks:</p>
 <ul>
   <li><strong>One spec for every provider.</strong> All five messaging providers have to pass <a href="https://github.com/crossecute/protocol/pull/11">the same set of tests</a>, so none of them gets its own definition of correct.</li>
-  <li><strong>Reading the source.</strong> AI wrote a table of how four messaging systems behave. When it was checked against their production code, <a href="https://github.com/crossecute/protocol/commit/2228c9a">two of the four rows were wrong</a>.</li>
+  <li><strong>Reading the source.</strong> AI wrote a table of how four messaging systems behave. When it was checked against their source code, <a href="https://github.com/crossecute/protocol/commit/2228c9a">two of the four rows were wrong</a>.</li>
   <li><strong>Calling real chains.</strong> Our LayerZero messages used default settings that passed against our mocks. On the real contracts, <a href="https://github.com/crossecute/protocol/issues/50">they failed on all 20 routes we tried</a>. Tests now run against real provider contracts on <a href="https://github.com/crossecute/protocol/pull/185">every PR</a>.</li>
   <li><strong>Someone else's eyes.</strong> <a href="https://github.com/crossecute/protocol/pull/64">KupiaSec's review</a> found three real bugs, including one that our own test had marked as correct.</li>
   <li><strong>Another look after it's "done".</strong> In December, with every test passing, a review found <a href="https://github.com/crossecute/protocol/pull/204">a way around the signed setup check</a>.</li>
@@ -58,3 +58,6 @@ summary: Where the idea for one multisig across every chain came from, what I ch
 <h2>My takeaway</h2>
 <p>AI wrote the code. My part was deciding what it should do and steering the ship.</p>
 <p>The real weight is behind the ease of writing and refactoring with AI. You spend less time perfecting a theorized spec and quickly shift while code is on the floor. Before, the design and formulation of a protocol used to take the most amount of time in a build; now, it's the validation.</p>
+
+<h2>Call to action</h2>
+<p>Crossecute is sitting in the pre-production stage until there's funding or demand for it. If you are in either of those categories, contact me via my <a href="{{root}}contact/">contact form</a>. Otherwise, run your agents wild on the codebase and contribute where you like. This is and will always be fully open-source.</p>

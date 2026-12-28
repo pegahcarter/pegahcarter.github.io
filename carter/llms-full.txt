@@ -518,7 +518,7 @@ The original plan was to put every signed message in a Merkle tree, which lets o
 ### How I judged the code
 There are about 2.5 lines of tests for every line of source. That sounds good, but it doesn't tell you much when the same AI wrote both. Here are my sanity checks:
 - One spec for every provider. All five messaging providers have to pass the same set of tests <https://github.com/crossecute/protocol/pull/11>, so none of them gets its own definition of correct.
-- Reading the source. AI wrote a table of how four messaging systems behave. When it was checked against their production code, two of the four rows were wrong <https://github.com/crossecute/protocol/commit/2228c9a>.
+- Reading the source. AI wrote a table of how four messaging systems behave. When it was checked against their source code, two of the four rows were wrong <https://github.com/crossecute/protocol/commit/2228c9a>.
 - Calling real chains. Our LayerZero messages used default settings that passed against our mocks. On the real contracts, they failed on all 20 routes we tried <https://github.com/crossecute/protocol/issues/50>. Tests now run against real provider contracts on every PR <https://github.com/crossecute/protocol/pull/185>.
 - Someone else's eyes. KupiaSec's review <https://github.com/crossecute/protocol/pull/64> found three real bugs, including one that our own test had marked as correct.
 - Another look after it's "done". In December, with every test passing, a review found a way around the signed setup check <https://github.com/crossecute/protocol/pull/204>.
@@ -530,6 +530,9 @@ Look harder at what already exists. I'd heard of LayerZero's OneSig when I start
 ### My takeaway
 AI wrote the code. My part was deciding what it should do and steering the ship.
 The real weight is behind the ease of writing and refactoring with AI. You spend less time perfecting a theorized spec and quickly shift while code is on the floor. Before, the design and formulation of a protocol used to take the most amount of time in a build; now, it's the validation.
+
+### Call to action
+Crossecute is sitting in the pre-production stage until there's funding or demand for it. If you are in either of those categories, contact me via my contact form. Otherwise, run your agents wild on the codebase and contribute where you like. This is and will always be fully open-source.
 ← All articles
 
 ---
