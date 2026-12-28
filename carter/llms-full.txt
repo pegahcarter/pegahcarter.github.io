@@ -7,7 +7,7 @@ Source: https://pegahcarter.github.io/carter/ (generated from the site's pages; 
 # Carter Carlson · Software Engineer
 URL: https://pegahcarter.github.io/carter/
 
-Latest article: What changed when I let AI write all the code →
+Latest article: The story behind Crossecute →
 California
 
 ## Carter Carlson
@@ -454,6 +454,11 @@ Articles
 Write-ups of problems I ran into and how I fixed them, newest first.
 December 28, 2026
 
+#### The story behind Crossecute
+Where the idea for one multisig across every chain came from, what I changed my mind about, and how I judged the code.
+Read article →
+December 28, 2026
+
 #### What changed when I let AI write all the code
 I built a protocol where AI wrote every line. How I planned it, turned AI failures into rules, and checked the work.
 Read article →
@@ -467,6 +472,65 @@ December 21, 2026
 #### Never trust your dependencies: what vendoring safe_hashes.sh taught me
 A hash-checking script I vendored in forge-attest trusted the data it was given. What I changed in the copy, upstream, and in my own process.
 Read article →
+
+---
+
+# The story behind Crossecute · Carter Carlson
+URL: https://pegahcarter.github.io/carter/articles/crossecute-story/
+Published: 2026-12-28
+
+Articles
+
+## The story behind Crossecute
+December 28, 2026
+TL;DR: I wanted a single multisig to execute whatever it wants on every chain.
+Why should a team have to approve the same change on every chain it uses?
+That question is why I built Crossecute <https://github.com/crossecute/protocol>. You approve on one chain with the multisig you already have. A messaging provider carries the instructions, and a contract you control on each destination carries them out.
+I've already written about letting AI write all the code. This one is about what the code is.
+
+### It started at Frax
+I ran into this problem first hand at Frax. I ran the repo for our cross-chain tokens <https://github.com/FraxFinance/frax-oft-upgradeable>, so I'd seen what it takes to manage the same contracts on many chains.
+Two things stuck with me:
+- Every chain repeated the work. One upgrade <https://github.com/FraxFinance/frax-oft-upgradeable/pull/101> sat in our multisigs for about a week while the team reviewed each chain by hand and repeated the same checks.
+- Not every chain had the same tools. When Blast dropped its Safe integration <https://crypto.news/layer-2-blockchain-blast-ends-safe-integration-over-third-party-risk-concerns/>, multisig work there needed its own process.
+I built a company-specific fix called RemoteAdmin <https://github.com/FraxFinance/hop-v2/blob/HEAD/src/contracts/RemoteAdmin.sol>. It lets one multisig on Fraxtal change settings on our contracts on other chains. It worked for those contracts and those settings. Could the same idea work for any contract, for any team, without weakening their security?
+
+### The principles behind my answers
+Building this meant answering a lot of design questions. Decisions were driven by several principles:
+Copy what's proven. Before inventing anything I'd refer to existing solutions. Messages run in strict order like in OneSig. Multisig owners are stored like in Safe.
+Don't enforce opinions. Setting policy caps or restrictions should be at the discretion of the user. We could have enforced a minimum amount of gas for each delivery. But the sender knows what their call needs, and running short costs a retry, never the message <https://github.com/crossecute/protocol/pull/87>. So the sender decides.
+Don't add anyone new to trust. I ruled out designs where a third party vouches for a message, and I didn't want a service for me to host. I also didn't want a second signature ceremony. Owners should sign once, in the Safe interface they already use.
+Keep one address everywhere. Your contract should have the same address on every standard EVM chain.
+
+### What I changed my mind about
+
+#### One home chain became any chain
+The first version had one home chain that sent messages, and every other chain only received them. Supporting a second home meant deploying everything again.
+On October 1, I asked what would happen if Crossecute "operated on all chains from the start". The issue <https://github.com/crossecute/protocol/issues/23> listed what that would break before we wrote any code. The redesign <https://github.com/crossecute/protocol/pull/34> merged four days later. It did more with over 1,000 fewer lines, because the home and destination versions of the main contract became one.
+
+#### Some work didn't need to exist
+In late October we were adding a way for teams to send messages through their own LayerZero token. The token's messaging was already in place, so why build another path beside it?
+The new message type built by AI was gone that evening <https://github.com/crossecute/protocol/commit/f4bb666>. The next morning I asked if any other provider moved tokens with its messages. None did, so that went too <https://github.com/crossecute/protocol/commit/1feab11>.
+
+#### More than just batch transactions
+The original plan was to put every signed message in a Merkle tree, which lets one signature cover many actions. A couple days in, I asked if a single message could work without one. It could, so now only batches use a tree.
+
+### How I judged the code
+There are about 2.5 lines of tests for every line of source. That sounds good, but it doesn't tell you much when the same AI wrote both. Here are my sanity checks:
+- One spec for every provider. All five messaging providers have to pass the same set of tests <https://github.com/crossecute/protocol/pull/11>, so none of them gets its own definition of correct.
+- Reading the source. AI wrote a table of how four messaging systems behave. When it was checked against their production code, two of the four rows were wrong <https://github.com/crossecute/protocol/commit/2228c9a>.
+- Calling real chains. Our LayerZero messages used default settings that passed against our mocks. On the real contracts, they failed on all 20 routes we tried <https://github.com/crossecute/protocol/issues/50>. Tests now run against real provider contracts on every PR <https://github.com/crossecute/protocol/pull/185>.
+- Someone else's eyes. KupiaSec's review <https://github.com/crossecute/protocol/pull/64> found three real bugs, including one that our own test had marked as correct.
+- Another look after it's "done". In December, with every test passing, a review found a way around the signed setup check <https://github.com/crossecute/protocol/pull/204>.
+- Tiered AI development. Greenfield code and research were done with Claude, while quick brainstorming, TODOs, and features were managed with Codex. I would then apply the opposite agent on drafted code, and finally have Copilot review the PR when it was ready.
+
+### What I'd do differently
+Look harder at what already exists. I'd heard of LayerZero's OneSig when I started. I didn't know about Candide <https://docs.candide.dev/> or Chainlink's version <https://github.com/smartcontractkit/ccip-owner-contracts>. I only compared Crossecute with Candide in November, more than three months after the first commit. If I'd known, I would have considered building on one of them instead of starting from scratch.
+
+### My takeaway
+AI wrote the code. My part was deciding what it should do and steering the ship.
+The real weight is behind the ease of writing and refactoring with AI. You spend less time perfecting a theorized spec and quickly shift while code is on the floor. Before, the design and formulation of a protocol used to take the most amount of time in a build; now, it's the validation.
+← All articles
 
 ---
 
