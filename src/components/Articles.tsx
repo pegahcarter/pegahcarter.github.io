@@ -26,6 +26,18 @@ export function ArticleList({ articles, base }: { articles: ArticleMeta[]; base:
   );
 }
 
+/** Link to the newest article, for the top of a home page. Renders nothing without one. */
+export function LatestArticle({ article, base }: { article?: ArticleMeta; base: string }) {
+  if (!article) return null;
+  return (
+    <p className="latest-article">
+      <a href={`${base}articles/${article.slug}/`}>
+        <span className="label">Latest article:</span> <span className="title">{article.heading} →</span>
+      </a>
+    </p>
+  );
+}
+
 /** `html` is the article body. The build renders it from the repo's own files, so it is trusted. */
 export function Article({ article, html, base }: { article: ArticleMeta; html: string; base: string }) {
   const index = `${base}articles/`;

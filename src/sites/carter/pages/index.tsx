@@ -1,10 +1,11 @@
+import { LatestArticle } from "../../../components/Articles";
 import { ButtonLink, Buttons } from "../../../components/Buttons";
 import { Card, CardGrid } from "../../../components/Card";
 import { Hero } from "../../../components/Hero";
 import { LabelledSection } from "../../../components/Section";
 import { Stat, Stats } from "../../../components/Stats";
 import { CommitYear, Timeline } from "../../../components/Timeline";
-import type { PageMeta } from "../../../types";
+import type { ArticleMeta, PageMeta } from "../../../types";
 import { CLOSING, INTRO, base } from "../site";
 
 export const meta: PageMeta = {
@@ -13,10 +14,16 @@ export const meta: PageMeta = {
   nav: "home",
 };
 
-export default function Home() {
+export default function Home({ latest }: { latest?: ArticleMeta }) {
   return (
     <>
-      <Hero eyebrow="California" name="Carter Carlson" role="AI Engineer · Software Engineer" intro={INTRO}>
+      <Hero
+        notice={<LatestArticle article={latest} base={base} />}
+        eyebrow="California"
+        name="Carter Carlson"
+        role="AI Engineer · Software Engineer"
+        intro={INTRO}
+      >
         <Buttons>
           <ButtonLink href={`${base}resume/`} primary>View resume</ButtonLink>
           <ButtonLink href={`${base}contact/`}>Get in touch</ButtonLink>

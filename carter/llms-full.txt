@@ -7,6 +7,7 @@ Source: https://pegahcarter.github.io/carter/ (generated from the site's pages; 
 # Carter Carlson · Software Engineer
 URL: https://pegahcarter.github.io/carter/
 
+Latest article: What changed when I let AI write all the code →
 California
 
 ## Carter Carlson

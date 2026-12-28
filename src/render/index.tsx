@@ -33,6 +33,7 @@ export interface Page {
 
 const ARTICLE_MODULE = "articles/[slug]";
 const ARTICLES_INDEX = "articles/index";
+const HOME = "index";
 
 /** "work/frax" is served from "work/frax/", and "articles/index" from "articles/". */
 const folder = (name: string) => `${name}/`.replace(/(^|\/)index\/$/, "$1");
@@ -64,6 +65,7 @@ function sitePages(siteId: string, site: SiteConfig): Page[] {
         page.props = { articles: articles.map(({ article }) => article) };
         page.lastmod = articles[0]?.article.date;
       }
+      if (module === HOME) page.props = { latest: articles[0]?.article };
       return [page];
     });
 }
