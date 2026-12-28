@@ -163,6 +163,15 @@ section { padding: 48px 0 8px; }
 
 .hero { padding: 72px 0 24px; }
 .hero .role { font-size: 1.2rem; color: var(--text-2); font-weight: 500; margin-bottom: 18px; }
+.latest-article { margin: 0 0 28px; }
+.latest-article a {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: .93rem; font-weight: 550; text-decoration: none;
+}
+.latest-article a:hover { border-color: var(--text-3); }
+.latest-article a:hover .title { text-decoration: underline; }
+.latest-article .label { font-family: var(--mono); font-size: .76rem; font-weight: 400; color: var(--text-3); }
 .page-head { padding: 56px 0 8px; }
 .page-head h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
 

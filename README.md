@@ -41,7 +41,7 @@ Create `src/sites/<person>/site.ts` exporting `site: SiteConfig`, and `src/sites
 
 ## Articles
 
-To add one, copy the template below to `src/sites/carter/articles/<slug>.html`, fill it in, and run `pnpm build`. The build adds the article to `/carter/articles/`, `llms.txt`, `llms-full.txt` and `sitemap.xml`. Commit the source and the generated files together.
+To add one, copy the template below to `src/sites/carter/articles/<slug>.html`, fill it in, and run `pnpm build`. The build adds the article to `/carter/articles/`, `llms.txt`, `llms-full.txt` and `sitemap.xml`, and the home page links to the newest one by `date`. Commit the source and the generated files together.
 
 Template (the header comment is required; everything after it is the article body):
 
