@@ -488,7 +488,10 @@ Articles
 
 ## Enforcing agent rules
 December 30, 2026
-TL;DR: Without explicit and precise wording, agents will inevitably circumvent your rules.
+TL;DR:
+- Put preferences in the agent config file. How to write a commit, communication style, when to ask a question.
+- Put security-critical requirements in settings. Force-pushing, reading SSH keys, listing secrets.
+- Put long procedures in skills. A skill is a set of instructions the agent opens when a task calls for it.
 I wrote recently about turning AI failures into rules. This article covers the rules themselves, starting with the fact that an agent can ignore them.
 
 ### A rule is only a request
@@ -497,12 +500,8 @@ It turned out Claude had two instructions. Mine banned the Co-Authored-By line, 
 Did that settle it? Not quite. In December the same conflict came up three times in one day. Then I learned that Claude Code has a setting for attribution. I set it to empty, and the reminder itself changed. There was finally nothing left to argue with.
 
 ### Secrets need more than a rule
-My config says never to list environment variables, because they can hold API keys and sensitive information. In December, Claude listed them anyway to check whether one was set. While it only printed a count, Claude admitted it broke the rule.
+My config said never to list environment variables, because they can hold API keys and sensitive information. In December, Claude listed them anyway to check whether one was set. While it only printed a count, Claude admitted it broke the rule.
 Now env is on the deny list in my settings <https://github.com/pegahcarter/dotfiles/blob/main/.claude/settings.json>, so Claude Code blocks the command itself. It no longer depends on how Claude reads a sentence.
-This is how I split things up today:
-- Put preferences in the config file. How to write a commit, communication style, when to ask me a question.
-- Put the security-critical requirements in settings. Force-pushing, reading SSH keys, listing secrets.
-- Put long procedures in skills. A skill is a set of instructions the agent opens when a task calls for it.
 
 ### Two words took eight versions
 I noticed I had to keep telling an agent to commit, work on a branch, and do basic git commands. So, on December 10, I came up with a rule called "send it" to speed up the workflow, based on the viral phrase "send it" <https://www.dictionary.com/culture/slang/send-it>. "Send it" agrees with what we discussed, executes the change, pushes to a branch, and opens a pull request.
