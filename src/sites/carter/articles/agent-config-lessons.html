@@ -5,7 +5,12 @@ nav: articles
 date: 2026-12-30
 summary: What three months of writing rules for Claude and Codex taught me about agent config files.
 -->
-<p><strong>TL;DR:</strong> Without explicit and precise wording, agents will inevitably circumvent your rules.</p>
+<p><strong>TL;DR:</strong></p>
+<ul>
+  <li><strong>Put preferences in the agent config file.</strong> How to write a commit, communication style, when to ask a question.</li>
+  <li><strong>Put security-critical requirements in settings.</strong> Force-pushing, reading SSH keys, listing secrets.</li>
+  <li><strong>Put long procedures in skills.</strong> A skill is a set of instructions the agent opens when a task calls for it.</li>
+</ul>
 <p>I wrote recently about <a href="{{root}}articles/letting-ai-write-all-the-code/">turning AI failures into rules</a>. This article covers the rules themselves, starting with the fact that an agent can ignore them.</p>
 
 <h2>A rule is only a request</h2>
@@ -14,14 +19,8 @@ summary: What three months of writing rules for Claude and Codex taught me about
 <p>Did that settle it? Not quite. In December the same conflict came up three times in one day. Then I learned that Claude Code has a setting for attribution. I set it to empty, and the reminder itself changed. There was finally nothing left to argue with.</p>
 
 <h2>Secrets need more than a rule</h2>
-<p>My config says never to list environment variables, because they can hold API keys and sensitive information. In December, Claude listed them anyway to check whether one was set. While it only printed a count, Claude admitted it broke the rule.</p>
+<p>My config said never to list environment variables, because they can hold API keys and sensitive information. In December, Claude listed them anyway to check whether one was set. While it only printed a count, Claude admitted it broke the rule.</p>
 <p>Now <code>env</code> is on the deny list in <a href="https://github.com/pegahcarter/dotfiles/blob/main/.claude/settings.json">my settings</a>, so Claude Code blocks the command itself. It no longer depends on how Claude reads a sentence.</p>
-<p>This is how I split things up today:</p>
-<ul>
-  <li><strong>Put preferences in the config file.</strong> How to write a commit, communication style, when to ask me a question.</li>
-  <li><strong>Put the security-critical requirements in settings.</strong> Force-pushing, reading SSH keys, listing secrets.</li>
-  <li><strong>Put long procedures in skills.</strong> A skill is a set of instructions the agent opens when a task calls for it.</li>
-</ul>
 
 <h2>Two words took eight versions</h2>
 <p>I noticed I had to keep telling an agent to commit, work on a branch, and do basic git commands. So, on December 10, I came up with a rule called "send it" to speed up the workflow, based on the viral phrase <a href="https://www.dictionary.com/culture/slang/send-it">"send it"</a>. "Send it" agrees with what we discussed, executes the change, pushes to a branch, and opens a pull request.</p>
