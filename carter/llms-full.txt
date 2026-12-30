@@ -500,7 +500,7 @@ Did that settle it? Not quite. In December the same conflict came up three times
 My config says never to list environment variables, because they can hold API keys and sensitive information. In December, Claude listed them anyway to check whether one was set. While it only printed a count, Claude admitted it broke the rule.
 Now env is on the deny list in my settings <https://github.com/pegahcarter/dotfiles/blob/main/.claude/settings.json>, so Claude Code blocks the command itself. It no longer depends on how Claude reads a sentence.
 This is how I split things up today:
-- Put preferences in the config file. How to write a commit, when to ask me a question.
+- Put preferences in the config file. How to write a commit, communication style, when to ask me a question.
 - Put the security-critical requirements in settings. Force-pushing, reading SSH keys, listing secrets.
 - Put long procedures in skills. A skill is a set of instructions the agent opens when a task calls for it.
 
