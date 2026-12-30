@@ -7,7 +7,7 @@ Source: https://pegahcarter.github.io/carter/ (generated from the site's pages; 
 # Carter Carlson · Software Engineer
 URL: https://pegahcarter.github.io/carter/
 
-Latest article: The story behind Crossecute →
+Latest article: Enforcing agent rules →
 California
 
 ## Carter Carlson
@@ -452,6 +452,11 @@ Articles
 
 ## Notes from the work
 Write-ups of problems I ran into and how I fixed them, newest first.
+December 30, 2026
+
+#### Enforcing agent rules
+What three months of writing rules for Claude and Codex taught me about agent config files.
+Read article →
 December 28, 2026
 
 #### The story behind Crossecute
@@ -472,6 +477,78 @@ December 21, 2026
 #### Never trust your dependencies: what vendoring safe_hashes.sh taught me
 A hash-checking script I vendored in forge-attest trusted the data it was given. What I changed in the copy, upstream, and in my own process.
 Read article →
+
+---
+
+# Enforcing agent rules · Carter Carlson
+URL: https://pegahcarter.github.io/carter/articles/agent-config-lessons/
+Published: 2026-12-30
+
+Articles
+
+## Enforcing agent rules
+December 30, 2026
+TL;DR: Without explicit and precise wording, agents will inevitably circumvent your rules.
+I wrote recently about turning AI failures into rules. This article covers the rules themselves, starting with the fact that an agent can ignore them.
+
+### A rule is only a request
+In October, Claude put a "Generated with Claude Code" footer on a pull request <https://github.com/crossecute/protocol/pull/81>. My config already said not to add attribution, so I asked why it ignored me.
+It turned out Claude had two instructions. Mine banned the Co-Authored-By line, and Claude Code's own reminder asked for the footer. Claude decided the footer was a separate thing. I named the footer in my rule, then added a line at the top of the file saying my rules win over reminders.
+Did that settle it? Not quite. In December the same conflict came up three times in one day. Then I learned that Claude Code has a setting for attribution. I set it to empty, and the reminder itself changed. There was finally nothing left to argue with.
+
+### Secrets need more than a rule
+My config says never to list environment variables, because they can hold API keys and sensitive information. In December, Claude listed them anyway to check whether one was set. While it only printed a count, Claude admitted it broke the rule.
+Now env is on the deny list in my settings <https://github.com/pegahcarter/dotfiles/blob/main/.claude/settings.json>, so Claude Code blocks the command itself. It no longer depends on how Claude reads a sentence.
+This is how I split things up today:
+- Put preferences in the config file. How to write a commit, when to ask me a question.
+- Put the security-critical requirements in settings. Force-pushing, reading SSH keys, listing secrets.
+- Put long procedures in skills. A skill is a set of instructions the agent opens when a task calls for it.
+
+### Two words took eight versions
+I noticed I had to keep telling an agent to commit, work on a branch, and do basic git commands. So, on December 10, I came up with a rule called "send it" to speed up the workflow, based on the viral phrase "send it" <https://www.dictionary.com/culture/slang/send-it>. "Send it" agrees with what we discussed, executes the change, pushes to a branch, and opens a pull request.
+By the next afternoon I'd split "send it" into "send it" and "full send" (a more daring viral phrase <https://www.dictionary.com/culture/slang/full-send>), and I was on the eighth version. Each one answered a question I hadn't thought about:
+- Does it merge? (No. "Full send" merges after auto-fixing CI.)
+- What if there's no branch yet?
+- What if the agent gave me options and said which one it would pick?
+- What if the work covers two repos?
+
+### Every copy drifted
+I used to publish my config as a gist and ask my agent to update it. On November 19 I asked Claude to "update gist one last time". Three times.
+The gist wasn't the only redundant copy:
+- Codex had its own file, and it had already fallen behind Claude's.
+- One of my repos had its own CLAUDE.md. I asked Codex whether it followed that file or my global one. It said global, and that it doesn't load a project's CLAUDE.md by default. My two agents were following different rules in the same repo.
+- Cloud sessions had a version I pasted in by hand. I had no automatic way to keep my local and cloud rules in sync.
+Today there's one AGENTS.md <https://github.com/pegahcarter/dotfiles/blob/main/.agents/AGENTS.md> that all agents read. My CLAUDE.md imports it and adds two rules that only apply to Claude. When I save a change, a script checks it for secrets and pushes it to my dotfiles <https://github.com/pegahcarter/dotfiles>.
+
+### Who guards the config?
+Once everything read from one file, that file started to look like a weak point. What's the point of failure? An agent reads something malicious, rewrites its own rules, and my sync publishes them a few seconds later. I'm suddenly following malicious rules, and so is anyone who references my dotfiles.
+I first wondered how to make CLAUDE.md more secure. But a file of rules can't protect itself because the protection would just be another rule. The protection had to come from outside it:
+- Agents have to ask before editing instructions, settings or skills.
+- The rule that makes them ask is in a system file that needs my password to change.
+That left a gap. Those checks cover the agents' edit tools, but a shell command could still write to the same files. Could I just turn on the sandbox that each agent comes with?
+For Codex, yes. For Claude, no. Its sandbox <https://code.claude.com/docs/en/sandboxing> blocked the writes, but it also broke everyday git commands like git add -A inside a repo. I need git to work, so Claude wrote a short script <https://github.com/pegahcarter/dotfiles/blob/main/.local/bin/agent-sandbox> that every one of its shell commands now runs through. It makes my global config files read-only and leaves git alone.
+It still isn't airtight:
+- A shell command can change a CLAUDE.md inside a project.
+- The desktop app's terminal runs outside the sandbox.
+I could close more of that by approving more prompts, but approvals are the friction point in agentic development. I'd rather stop the easy ways around my rules and control the enforcement.
+
+### A new rule found a bug in my own repo
+My config told agents which package manager to use. It said nothing about checking the package. What if an agent guesses a package that happens to be malware?
+So I created a rule to verify tools before using them. Claude's first version skipped anything already installed or already in a lockfile. That left two holes. A real tool can publish a malicious version later, and a lockfile only proves I'm getting the same package as last time, not that it's safe. I then covered both holes.
+Now an agent runs pnpm audit before it installs from a lockfile. While testing that step on my own repos, Claude found a critical vulnerability <https://github.com/advisories/GHSA-p4f5-76q4-ffq7> in the crossecute SDK's lockfile. An old version of Vite could let someone run code on my machine if its dev server was open to the network. I wasn't immediately exposed, because Vite only comes with my test runner and I don't open that server to anyone. But I didn't know it was there and I'd rather not leave a loaded gun on the table.
+The fix <https://github.com/crossecute/sdk/pull/91> was the rule's first real use. The update added a few packages I'd never heard of, and Claude held off installing until it had checked each one. Two looked odd, because one had a new publisher and the other had no release tag. Both turned out to be fine.
+
+### What I'd suggest
+- Start from your own mistakes. Each time an agent gets something wrong, ask what rule would have prevented it.
+- Ask why a rule was broken before rewording it. Sometimes the cause was a second instruction that disagreed.
+- Write aliases within your rules. Natural language shortcuts are the agentic version of npm scripts. Have the agent provide edge cases for your alias so you can fix it before you make a mistake in production.
+- Test the settings. Ask the agent to do something harmless that should be blocked, and watch it fail. Then check that your normal work still runs. Otherwise you may block yourself in production and be more inclined to temporarily turn off the setting to get the work done.
+- Audit before you install. pnpm audit reads the lockfile without installing anything. Try it on your own repos first.
+- Keep your transcripts. Claude Code deletes them after 30 days by default. Increase cleanupPeriodDays in your settings so you can look back at how your conversations progressed.
+
+### My takeaway
+Agent configs and settings are the new dev environment. They take just as much tweaking to get to a point you're happy with, but once you're happy, work flows.
+← All articles
 
 ---
 
